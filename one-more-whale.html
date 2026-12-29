@@ -759,7 +759,9 @@ function sfx(k,b){
  if(k==='end'){tone(228,57,.8,.18,'triangle');tone(279,41,.91,.085,'sawtooth',.14)}
 }
 function toggle(){muted=!muted;save('mute',+muted);if(!muted){unlock();sfx('click')}}
+let reportScore;
 function start(fusion=g?.fusion===true){
+ try{reportScore=parent.arcadeRanks?.start(document,fusion?'whale_merge':'whale_infinite')}catch{reportScore=null}
  g=game(fusion);oldBest=fusion?fuseBest:best;screen='play';panel='';post=replay=acc=0;drag=null;keys={};shake=0;pauseFrom="";pick(g);warned=false;
  trip++;save('trips',trip);snap();tone(250,525,.2,.09,'triangle')
 }
@@ -808,6 +810,7 @@ function effectStep(){
   if(e==='point'){
    numberFx(b.x,b.y-b.h-10,'+1');
    if(g.peak>best){best=g.peak;save('best',best)}
+   reportScore?.(g.peak)
   }
   if(e==='anchor')toast('비상 닻 투하!',.96);
  }
@@ -825,7 +828,7 @@ function snap(){
 function tick(){
  if(keys.ArrowLeft||keys.ArrowRight)g.aim=clamp(g.aim+((keys.ArrowRight?1:0)-(keys.ArrowLeft?1:0))*3.35,-g.reach,g.reach);
  step(g);effectStep();if(++frame%3===0||g.fail)snap();
- if(g.fail){screen='crash';post=0;drag=null;shake=11;keys={}}
+ if(g.fail){reportScore?.(g.fusion?g.points:g.peak,true);screen='crash';post=0;drag=null;shake=11;keys={}}
 }
 function replayStart(){screen='replay';replay=0;panel='';shake=0}
 function frameAt(ti){
@@ -1448,6 +1451,7 @@ function fuseContacts(q,contacts){
 function fusionEffects(b){
  if(g.whales>whaleBest){whaleBest=g.whales;save("fusion.whales",whaleBest)}
  if(g.points>fuseBest){fuseBest=g.points;save('fusion.score',fuseBest)}
+ reportScore?.(g.points)
  let flag=1<<b.rank;
  if(!(made&flag)){made|=flag;save('fusion.tide.made',made)}
  if(b.k!==10&&!(seen&(1<<b.k))){seen|=1<<b.k;save('seen',seen)}

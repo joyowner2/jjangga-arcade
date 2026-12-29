@@ -880,7 +880,9 @@ function setScene(next){
 function home(){
  active=null;particles=[];flash=0;setScene('title')
 }
+let reportScore;
 function begin(start=0){
+ try{reportScore=parent.arcadeRanks?.start(document,'toast')}catch{reportScore=null}
  returnedCoins=0;
  active={score:0,perfects:0,oldBest:prefs.record,newBest:false,combo:0,tower:Array.from({length:16},(_,i)=>({kind:0,seed:i%4})),cam:0,alt:0,air:0,airborne:false,span:JUMP_TIME,dead:0,spawnIn:.28,toast:null,dir:1,burst:0,boost:0,recover:0,land:0,call:0,nextIn:0,coinPop:0,tip:false,first:!prefs.learned};
  initJourney(start);particles=[];flash=0;tick=0;setScene('run');if(active.first){$('toast').innerHTML=fine.matches?'클릭 또는 스페이스바로 <strong>점프!</strong>':'화면을 탭해서 <strong>점프!</strong>';show('toast',true)}sfx('start')
@@ -993,6 +995,7 @@ function pay(a,amount){
 }
 function addFloor(a,kind,seed){
  a.tower.unshift({kind,seed});a.tower.pop();a.score++;a.cam+=STEP;
+ reportScore?.(a.score);
  pay(a,1);
  if(a.score>prefs.record){prefs.record=a.score;a.newBest=true;bestUI()}
  if(a.score>=a.zone.end){
@@ -1087,6 +1090,7 @@ function lose(a,early,reason=''){
   a.high=false;a.land=.16;a.ward=.49;flash=.24;
   burst(0,-20,14,true,true);sfx('shield');return
  }
+ reportScore?.(a.score>a.start?a.score:0,true);
  a.reason=reason;a.dead=.001;a.early=early;a.launch=a.alt;
  burst(0,-11,11);sfx('ouch');flash=.29
 }
