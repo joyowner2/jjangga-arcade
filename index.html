@@ -125,12 +125,13 @@ main{width:min(1240px,94%)}.cards{grid-template-columns:repeat(8,1fr);gap:clamp(
  #gameRank svg{width:17px;height:17px}
 }
 @media(max-width:460px){
- .brand{font-size:12px;gap:5px}.brand svg{width:33px}.pill.acct span{max-width:70px}
- #play #playBar.ranked #return:before{content:"‹ 오락실";font-size:14px}
+ .brand{font-size:12px;line-height:1.15;gap:6px}.brand svg{width:33px;flex-shrink:0}.pill.acct span{max-width:70px}
+ #playBar.ranked #return span{display:none}
+ #playBar.ranked #return:before{content:"‹ "}
  #rankModal{padding:15px 12px 17px}.rankLine{font-size:16px}.rankLine strong{font-size:15px}
 }
 @media(max-width:380px){.brand{font-size:0;gap:0;letter-spacing:0}.brand svg{width:42px}#rankTabs button{font-size:15px}}
-@media(max-height:540px){#play #playBar{padding:2px 5px;gap:6px}#play #playBar button,#play #gameRank{padding:3px 8px;font-size:12px}#gameRank svg{height:15px}#playBar.ranked #return:before{font-size:12px}}
+@media(max-height:540px){#play #playBar{padding:2px 5px;gap:6px}#play #playBar button,#play #gameRank{padding:3px 8px;font-size:12px}#gameRank svg{height:15px}}
 </style>
 </head>
 <body>
@@ -377,7 +378,7 @@ main{width:min(1240px,94%)}.cards{grid-template-columns:repeat(8,1fr);gap:clamp(
   <p id="rankNote"></p>
   <button id="rankAction" class="action" hidden>로그인</button>
 </dialog>
-<section id="play" hidden><div id="playBar"><button id="return" aria-label="오락실로 돌아가기">오락실로 돌아가기</button><span id="playTitle" aria-live="polite"></span><button id="gameRank" hidden><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#cup"/></svg>랭킹</button><button id="gameLogin" hidden>로그인</button></div><iframe title="게임" allow="autoplay; fullscreen" allowfullscreen></iframe><div id="loading" hidden>불러오는 중…</div></section>
+<section id="play" hidden><div id="playBar"><button id="return" aria-label="오락실로 돌아가기">오락실<span>로 돌아가기</span></button><span id="playTitle" aria-live="polite"></span><button id="gameRank" hidden><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#cup"/></svg>랭킹</button><button id="gameLogin" hidden>로그인</button></div><iframe title="게임" allow="autoplay; fullscreen" allowfullscreen></iframe><div id="loading" hidden>불러오는 중…</div></section>
 <script>
 const $=s=>document.querySelector(s),cards=Array.from(document.querySelectorAll('.tile'))
 let audio,on=true
