@@ -7,7 +7,7 @@ window.entryUI=(()=>{
  let shortcut=null;
  function checkShortcut(){
   if(shortcut&&shortcut.id!==String(getAcct()?.id||''))shortcut=null;
-  $('#backGate').textContent=shortcut?(shortcut.source==='tv'?'‹ 집으로':'‹ 내 마을로'):'‹ 첫 화면';
+  $('#backGate').textContent=shortcut?(shortcut.source==='tv'?'‹ 집으로':shortcut.source==='hall'?'‹ 광장으로':'‹ 내 마을로'):'‹ 첫 화면';
   return shortcut
  }
  function paint(){
@@ -69,12 +69,12 @@ window.entryUI=(()=>{
    if(window.packedTown){
     const background='url('+JSON.stringify($('#villageView').src)+')';
     village.srcdoc=dec(window.packedTown).replace('url("meadow.png")',()=>background);
-   }else village.src='village.html?v=10';
+   }else village.src='village.html?v=11';
   }catch{village.onerror()}
  }
  window.openVillageArcade=(sender,source)=>{
   if(sender!==village.contentWindow||town.hidden||!owner)return;
-  shortcut=['tv','cabinet'].includes(source)?{id:owner.id,source}:null;
+  shortcut=['tv','cabinet','hall'].includes(source)?{id:owner.id,source}:null;
   checkShortcut();go('games')
  };
  window.arcadeVisitor=sender=>{
