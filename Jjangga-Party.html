@@ -85,7 +85,7 @@ aside{display:flex;flex-direction:column;gap:10px;min-width:0}.standings{display
  .middle .card{border-radius:23px;padding:16px}.results>div{font-size:14px}.win .portrait{width:58px}.results .portrait{width:26px}.results>div:first-child{font-size:12px}.payout div{font-size:13px}.btn{padding:12px}.trial .playerTag{font-size:15px}
 }
 @media(max-width:530px){
- .logo span{font-size:0}.logo:after{content:' 대박섬';font-size:15px;color:white}.tool button{padding:6px 9px;font-size:12px}
+ .logo span{font-size:0}.logo:after{content:' ' attr(data-island);font-size:15px;color:white}.tool button{padding:6px 9px;font-size:12px}
  .game{gap:10px}.game.gaming{justify-content:center}.playLayout{width:100%;gap:11px}.talk p{font-size:13px}.seat b{font-size:12px}.control{border-radius:20px}.commands .btn{font-size:16px}
  .readyLine{flex-wrap:wrap;gap:9px}.readyLine .btn{width:100%}.squads{flex-wrap:wrap}.squad .unit{width:clamp(46px,13vw,66px)}.squad{padding:8px 6px;min-width:76px}.unit:only-child{width:70px}.squad:has(.unit:nth-child(5)) .unit{width:28%}
  .squad:has(.unit:nth-child(6)) .unit{width:27%}.squad:has(.unit:nth-child(6)) img{max-width:66px}
@@ -878,6 +878,142 @@ aside{display:flex;flex-direction:column;gap:10px;min-width:0}.standings{display
  body:has(.home,.game,.selectWrap,.match){padding-inline:env(safe-area-inset-left) env(safe-area-inset-right)}
  .match .sticks,.wild .control{padding-bottom:max(7px,env(safe-area-inset-bottom))}
 }
+.phase-fork .wild .commands .path{display:flex;flex-direction:column;gap:2px;justify-content:center;align-items:center}
+.palTip{display:flex;align-items:center;gap:4px;color:#ffe274;font-size:14px}
+.palTip .portrait{width:23px;height:23px}
+@media(max-width:650px){.heldPreview:has(.palTip){display:grid;grid-template-columns:auto 1fr;gap:3px 8px}.palTip{grid-column:1/-1;justify-content:center;font-size:12px}.palTip .portrait{width:18px;height:18px}}
+.phoneLink{background:transparent;border:0;box-shadow:none;color:#1155ae;text-decoration:underline;text-underline-offset:3px;min-height:29px;font-size:14px;padding:4px 8px;margin:0 auto;display:block}
+.rivalRow.major{display:flex;align-items:center;justify-content:flex-start;gap:9px;min-height:39px;padding:4px 12px;font-size:17px}
+.rivalRow>span{margin-left:auto;font-size:14px}
+.rivalRow .portrait,#overlay .sheet p .portrait{width:38px;height:38px;vertical-align:middle}
+.stage3D:has(.assistShow,.takeScene,.cabScene,.auditSpin) :is(.maptools,.targetHint,.placeName,.starquote,.heldPreview){visibility:hidden}
+.assistShow,.takeScene,.auditSpin,.cabScene{position:absolute;inset:0;z-index:5;pointer-events:none;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2cqh;background:radial-gradient(ellipse at 50% 35%,#265daeaa,#0a1b4df5);text-align:center}
+.assistShow h3,.takeScene h3{margin:0 0 2cqh;color:#fffbdd;text-shadow:0 .09em #132b61;font-size:clamp(15px,min(6vw,7cqh),42px)}
+.assistTeam,.takeLine,.assistPal,.takeLine>div:not(.haul){display:flex;justify-content:center;align-items:center;gap:2cqh}
+.assistPal,.takeLine>div:not(.haul){flex-direction:column;width:min(31vw,32cqh);gap:1.5cqh;position:relative}
+.assistPal .puppet,.takeLine .puppet{width:min(26cqh,23vw);margin:auto}
+.assistPal .diceWrap{--size:min(15cqh,15vw)}
+#dicebox .assistPal .cube{animation-duration:calc(.6s * var(--pace));animation-delay:calc(var(--j)*.1s * var(--pace))}
+.assistPal b,.takeLine b{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:#102952;color:white;border-radius:2em;padding:.2em .7em;border:2px solid var(--tone,#fff8da);font-size:clamp(11px,min(3.5vw,4cqh),22px)}
+.assistPal em{display:inline-block;color:#ffde23;font-style:normal;animation:pop13 .26s calc(.62s * var(--pace)) both}
+#dicebox .assistShow strong,#dicebox .takeScene strong{padding:.26em .8em;background:linear-gradient(#fff08f,#ffc129);color:#552c12;border:2px solid #fff8bd;border-radius:2em;box-shadow:0 .13em #bc6d0d;font-size:clamp(14px,min(5vw,6cqh),36px);animation:pop13 .3s calc(.85s * var(--pace)) both}
+@keyframes pop13{0%{opacity:0;transform:scale(.5) translateY(15%)}70%{opacity:1;transform:scale(1.1)}100%{opacity:1;transform:none}}
+.haul{position:relative;width:min(23vw,32cqh);font-size:min(12cqh,12vw);color:#ffffff85}
+.haul i{position:absolute;left:50%;top:50%;color:#ffdf27;text-shadow:0 .09em #a6570b;font-style:normal;animation:haul13 calc(.89s * var(--pace)) cubic-bezier(.25,.64,.46,1) both}
+@keyframes haul13{0%{transform:translate(-190%,10%) scale(.25);opacity:0}20%{opacity:1}60%{transform:translate(-40%,-150%) scale(1.3)}100%{transform:translate(70%,-20%) scale(.72)}}
+.cabScene{justify-content:flex-start;background:none;border-block:3cqh solid #0a2040;overflow:hidden}
+.cabScene b{margin-top:3cqh;position:relative;background:#ffda38;color:#182337;padding:.3em 1.25em .5em;font-size:clamp(15px,min(5vw,6cqh),33px);border:2px solid #162344;border-radius:12px;overflow:hidden;animation:pop13 .18s both}
+.cabScene b:after,.alarm13:after{content:"";position:absolute;bottom:0;left:0;width:100%;height:.23em;background:repeating-linear-gradient(110deg,#152142 0 10px,#ffda38 10px 20px)}
+.cabScene i{position:absolute;inset:-5% -22%;background:repeating-linear-gradient(110deg,#192337 0 6%,#ffdb31 6% 12%);animation:ride13 calc(.46s * var(--pace,1)) ease-in both}
+.cabScene.beat3 i{animation-name:arrive13;animation-duration:calc(.45s * var(--pace,1));animation-timing-function:ease-out}
+@keyframes ride13{from{transform:translateX(-105%)}to{transform:translateX(0)}}
+@keyframes arrive13{from{transform:translateX(0)}to{transform:translateX(105%)}}
+.wheelStage{display:flex;align-items:center;justify-content:center;gap:clamp(15px,4vw,60px);margin:clamp(14px,2.6dvh,35px) auto;color:#fff}
+.wheelStage>div:last-child{max-width:45%;word-break:keep-all}
+.wheelStage>div>b{display:block;color:#ffe153;text-shadow:0 .09em #121e47;font-size:clamp(17px,3vw,36px)}
+.wheelFrame{--wheel:min(38dvh,49vw,340px);width:var(--wheel);height:var(--wheel);position:relative;flex-shrink:0;filter:drop-shadow(0 5px 0 #401849)}
+.spinner13{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from -45deg,#1276d9 0 25%,#d52661 25% 50%,#00896e 50% 75%,#773ac6 75% 100%);box-shadow:inset 0 0 0 calc(.024 * var(--wheel)) #ffda42,inset 0 0 0 calc(.033 * var(--wheel)) #fff1b1,0 0 0 3px #be6604;transform:rotate(var(--end))}
+.spinner13 b{position:absolute;left:50%;top:50%;white-space:nowrap;color:white;font-size:calc(.086 * var(--wheel));line-height:1.1;text-shadow:0 .08em #20244f;transform:translate(-50%,-50%) rotate(var(--sector)) translateY(calc(var(--wheel) * -.3))}
+.spinner13:after{content:"★";position:absolute;inset:38%;border-radius:50%;display:grid;place-items:center;color:#ac5911;background:linear-gradient(#fff077,#ffbd17);border:3px solid #fff7bc;font-size:calc(.14 * var(--wheel))}
+.wheelFrame>i{position:absolute;left:50%;top:0;transform:translate(-50%,-56%);color:#ffeb54;text-shadow:0 .07em #923700;font-size:calc(.13 * var(--wheel));font-style:normal;-webkit-text-stroke:1px #a14600}
+.spinner13.ready{animation:ready13 1.2s linear infinite}
+.spinner13.landed{animation:spin13 1.75s cubic-bezier(.15,.52,.15,1) both}
+@keyframes ready13{to{transform:rotate(1800deg)}}
+@keyframes spin13{from{transform:rotate(0)}to{transform:rotate(var(--end))}}
+.announceSpin,.finalSpin:has(.landed) .major{animation:pop13 .28s 1.72s both}
+.auditSpin .wheelFrame{--wheel:min(61cqh,41vw,264px)}
+.auditSpin .wheelStage{max-width:96%;animation:pop13 .26s .78s both}
+.auditSpin .wheelStage>div>b{font-size:clamp(15px,min(6cqh,4vw),34px)}
+.auditSpin .announceSpin{font-size:clamp(13px,min(4cqh,3.6vw),25px);margin:1cqh 0 0;color:#fff;animation-delay:2.5s}
+.auditSpin .landed{animation-delay:.78s}
+.auditorIntro{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:3cqh;font-size:min(8cqh,8vw);animation:intro13 .84s both}
+.auditorIntro .puppet{width:min(49cqh,40vw)}
+@keyframes intro13{0%{opacity:0;transform:translateY(-50%) scale(1.6)}33%,84%{opacity:1;transform:none}100%{opacity:0;transform:scale(.6)}}
+.alertBoss,.surprise.audit,.auditSpin{background:radial-gradient(ellipse at 50% 95%,#c4304afc,#301835f9 72%);animation:siren13 .6s alternate 3}
+@keyframes siren13{from{box-shadow:inset 4vw 0 9vw #e02136af}to{box-shadow:inset -4vw 0 9vw #ff7032a6}}
+.alertBoss .puppet,.surprise.audit .puppet{animation:dropBoss13 .62s both}
+@keyframes dropBoss13{0%{transform:translateY(-125%) scale(1.5)}55%{transform:scale(1.18,.8)}75%{transform:scale(.92,1.07)}}
+.alarm13{position:absolute;top:20%;left:-3%;right:-3%;transform:rotate(-7deg);background:#ae1739;color:#fe6475;padding:.15em 0;font-size:min(9vw,8dvh);font-weight:1000;white-space:nowrap}
+.alertBoss .badge{position:relative;z-index:2}
+@media(max-width:580px) and (orientation:portrait){.finalSpin .wheelStage{flex-direction:column}.finalSpin .wheelStage>div:last-child{max-width:100%}.finalSpin .wheelFrame{--wheel:min(33dvh,59vw)}.finalSpin .wheelStage p{font-size:15px;margin:5px 0}}
+.awardsShow{isolation:isolate;padding-block:clamp(12px,3dvh,35px);background:radial-gradient(ellipse at 50% 105%,#8f45bc,#203e95 50%,#091739)}
+.spotlight13{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:-1}
+.spotlight13:before,.spotlight13:after{content:"";position:absolute;top:-12%;width:47%;height:143%;clip-path:polygon(46% 0,54% 0,100% 100%,0 100%);background:linear-gradient(#fffdc270,#ffe58608 90%);transform-origin:center top;animation:beam13 4s ease-in-out infinite alternate}
+.spotlight13:before{left:-13%}.spotlight13:after{right:-13%;animation-direction:alternate-reverse;animation-name:beamOther13}
+@keyframes beam13{from{transform:rotate(-9deg)}to{transform:rotate(-33deg)}}
+@keyframes beamOther13{from{transform:rotate(33deg)}to{transform:rotate(9deg)}}
+.awardsShow h2{color:#fff3b0;font-size:clamp(21px,min(6vw,5dvh),46px);margin:1.4dvh auto .6dvh;line-height:1.18}
+.awardsShow p{color:#d3eaff;word-break:keep-all;font-size:clamp(13px,2.4dvh,20px)}
+.podium{margin:3dvh auto 1.5dvh;display:grid;grid-template-columns:repeat(var(--seats),minmax(0,1fr));gap:clamp(4px,1vw,14px);max-width:calc(var(--seats) * 225px)}
+.pod{position:relative;display:flex;flex-direction:column;align-items:center;background:linear-gradient(#061f5220,#071e52cb);border-radius:24px;padding:.7em .1em;border:2px solid #b6dbff50;box-shadow:0 5px #08173688;min-width:0}
+.pod .puppet{width:min(80%,17dvh,144px);margin:auto}
+.pod b{padding:.15em .54em;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin:.22em 0;color:white;background:var(--shade);border-radius:30px;font-size:clamp(12px,1.6vw,20px);text-shadow:0 1px 3px #152549}
+.pod.gotIt{animation:gold13 .35s var(--delay) both}
+@keyframes gold13{to{border-color:#fff292;background-color:#993773;box-shadow:0 4px #ea950f,0 0 21px #ffdb689c;transform:translateY(-5%)}}
+.prize{font-size:clamp(16px,3.1dvh,30px);line-height:1.22;height:1.22em;font-weight:1000;color:#c6e8ff;text-shadow:0 .1em #081635;animation:prize13 .4s var(--delay) both}
+.gotIt .prize,.awardCash em,.awardCheer h3{color:#ffe240;font-style:normal}
+@keyframes prize13{from{opacity:0;transform:translateY(-190%) scale(1.5)}65%{opacity:1;transform:translateY(14%) scale(.95)}}
+.awardCash{font-size:clamp(13px,1.8vw,22px);font-weight:900;white-space:nowrap;color:#fffaf2}
+.awardCash .goldPiece{font-size:.8em;margin-left:.28em}
+.awardCash .was{position:absolute;animation:was13 .05s var(--delay) forwards}
+@keyframes was13{to{opacity:0}}
+.awardCash .now{display:inline-block;animation:pop13 .38s var(--delay) both}
+.awardCheer h3{font-size:clamp(17px,3.4dvh,30px);text-shadow:0 3px #301151;margin:.3em 0;animation:pop13 .32s var(--cue) both}
+.awardCheer .rain{animation:conf13 .2s var(--cue) both}
+@keyframes conf13{from{opacity:0}}
+.awardsShow .major{animation:pop13 .2s var(--cue) both}
+.final .resultRow{animation:pop13 .35s both}
+.final .resultRow:nth-child(2n){animation-delay:.14s}
+@media(max-width:680px) and (orientation:portrait){
+ .podium{grid-template-columns:repeat(min(3,var(--seats)),minmax(0,1fr));row-gap:1.6dvh;margin:2dvh auto 1.2dvh}
+ .podium:has(>:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+ .pod{padding:.4em .1em;border-radius:14px}
+ .pod .puppet{width:min(86%,11dvh)}
+ .awardsShow .major{margin-block:6px;min-height:40px}
+ .awardCheer h3{font-size:clamp(14px,2.3dvh,20px)}
+}
+@media(max-height:480px){
+ .phoneLink{font-size:12px;min-height:21px;padding:1px 0}
+ .awardsShow{padding:6px 10px}.awardsShow h2,.finalSpin h2{font-size:20px;margin:3px}
+ .awardsShow p,.awardCash,.pod b{font-size:12px}.awardCheer h3{font-size:14px;margin:2px 0}
+ .podium{margin:10px auto 6px;gap:5px}.pod{padding:2px 0;border-radius:12px}
+ .pod .puppet{width:min(76%,14dvh)}.prize{font-size:14px}
+ .awardCash .goldPiece{margin-left:1px}.wheelStage{margin:9px 0}.alertBoss .puppet{width:13dvh}
+}
+@media(prefers-reduced-motion:reduce){
+ :is(.assistShow,.cabScene,.takeScene,.alertBoss,.auditSpin,.finalSpin,.awardsShow,.surprise.audit,.final) *{animation:none!important}
+ .awardCash .was,.auditorIntro,.cabScene i{display:none}
+ .pod.gotIt{border-color:#ffde36}.spinner13.landed{transform:rotate(var(--end))}
+}
+.walkChoice{margin-top:12px;gap:8px}
+.walkChoice .pills{margin:0;flex:1;max-width:70%;grid-template-columns:1fr 1fr}
+.walkChoice .pills button{padding:6px;font-size:15px;min-height:33px}
+@media(max-height:480px){.walkChoice{margin-top:4px}.walkChoice .pills button{padding:3px;font-size:13px;min-height:25px}}
+.gala .awardCheer{position:static}
+.sticks:has(.padGroup:nth-child(3)) .onlyKeys:not(:has(.k2)){grid-template-columns:repeat(2,minmax(0,1fr))}
+.sticks:has(.padGroup:nth-child(3)) .onlyKeys:not(:has(.k2)) .moveKey{max-width:none;overflow:hidden}
+.sticks:has(.padGroup:nth-child(3)) .onlyKeys:not(:has(.k1:not([hidden]))) .k0{grid-column:1/-1}
+.sticks .padGroup:not(:only-child) .moveKey b{display:block;font-size:clamp(10px,1vw,13px);white-space:nowrap}
+.sticks .padGroup:not(:only-child) .moveKey em{flex-shrink:0}
+.sticks .padGroup:not(:only-child) .moveKey em:has(+span:empty){margin:0}
+.sticks .padGroup:not(:only-child) .moveKey span:empty{display:none}
+@media(max-width:1100px) and (min-height:561px){
+ .sticks:has(.padGroup:nth-child(3)) .onlyKeys .moveKey{flex-direction:column}
+}
+@media(max-height:560px){
+ .sticks .padGroup:not(:only-child) .moveKey b{font-size:10px}
+ .sticks .padGroup:not(:only-child) .moveKey{gap:2px}
+}
+@media(max-width:630px){
+ .rehearsal .sticks .padGroup:not(:only-child) .onlyKeys .stick,.rehearsal .sticks .padGroup.onlyKeys:not(:only-child) .stick{display:flex;min-height:20px}
+ .sticks .padGroup:not(:only-child) .moveKey b{font-size:10px}
+ .sticks:not(:has(.padGroup:nth-child(3))) .onlyKeys:not(:only-child){display:grid;grid-template-columns:repeat(4,1fr);gap:2px}
+ .sticks .padGroup.onlyKeys:not(:only-child) .stick{grid-column:1/-1;min-height:20px;flex-direction:row;padding:2px}
+ .sticks .padGroup.onlyKeys:not(:only-child) .stick span{display:none}
+ .sticks:not(:has(.padGroup:nth-child(3))) .onlyKeys:not(:only-child):not(:has(.k2)){grid-template-columns:repeat(2,1fr)}
+ .sticks .padGroup.onlyKeys:not(:only-child) .moveKey{min-width:0;padding:2px;overflow:hidden}
+ .sticks .padGroup.onlyKeys:not(:only-child):not(:has(.k1)) .k0{grid-column:1/-1;max-width:none}
+}
 </style></head><body><div id="root"></div><div id="network" hidden role="status"></div><div id="overlay"></div><div id="toast" role="status"></div><script>'use strict';
 const people=['깅과장','셩차장','쏘사원','코대리','짱부장','호사장','삐인턴'],colors=['#179788','#ea4148','#9555c5','#496de7','#efa511','#fb7222','#169cd4'];
 // One More Whale – six equiprobable faces, total 21 on every die.
@@ -915,11 +1051,15 @@ function allowedChoice(g,p,d){
    (d.bonus===0||d.bonus===3&&!d.fixed)
 }
 const dieValues=(p,d)=>d.fixed?Array(6).fill(d.fixed):diceFor(p,d.key);
+const aidSum=d=>sum((d.aids||[]).map(a=>a.value));
+const aidTotals=(p,fixed=false)=>fixed?[0]:p.allies.reduce(v=>v.flatMap(x=>[x+1,x+2]),[0]);
 function rollConsistent(g,p){
  const d=p.lastDie;
  if(!d||d.turn!==g.turn)return true; // saved games made before roll records
+ const crew=p.allies.slice(0,p.allies.length-(g.motion?.join!=null?1:0));
+ if(d.aids!==undefined&&(!Array.isArray(d.aids)||d.aids.length!==(d.fixed?0:crew.length)||!d.aids.every((a,j)=>a&&a.id===crew[j]&&(a.value===1||a.value===2))))return false;
  return allowedChoice(g,p,d)&&Number.isInteger(d.index)&&d.index>=0&&d.index<6&&
-  dieValues(p,d)[d.index]===d.value&&g.roll===d.value+d.bonus&&
+  dieValues(p,d)[d.index]===d.value&&g.roll===d.value+d.bonus+aidSum(d)&&
   Number.isInteger(g.left)&&g.left>=0&&g.left<=g.roll&&
   p.steps-d.before===g.roll-g.left&&
   (g.motion?.die==null||g.motion.die===d.value)
@@ -942,17 +1082,17 @@ const rules=[
  '초록 원에서 탈출 버튼을 꾹! 네 번 합쳐 18명이 탈출하면 성공.',
  '우리 색 원으로 금고를 끌어. 노란 장애물은 둘이 함께 뛰어넘어!',
  '사장님은 도장을 찍어! 직원은 찍히기 직전 방패로 튕겨내!',
- '초록불에 A를 꾹! 노란불에 손을 떼. 빨간불에 움직이면 뒤로 밀려!',
- '반짝이는 사람이 A로 노를 저어! 둘이 번갈아 저으면 배가 빨라져.',
- 'A, B를 번갈아 눌러 줄을 당겨! 가운데 깃발을 우리 쪽으로 당겨 와.',
- '공격은 위아래로 겨냥해 슛! 골키퍼는 움직여서 막고 A로 두 팔을 쫙!',
- '찌가 쏙 들어가면 A! B로 감되 줄이 빨개지면 손을 떼.',
+ '초록불에 Z를 꾹! 노란불에 손을 떼. 빨간불에 움직이면 뒤로 밀려!',
+ '반짝이는 사람이 Z로 노를 저어! 둘이 번갈아 저으면 배가 빨라져.',
+ 'Z, X를 번갈아 눌러 줄을 당겨! 가운데 깃발을 우리 쪽으로 당겨 와.',
+ '공격은 위아래로 겨냥해 슛! 골키퍼는 움직여서 막고 Z로 두 팔을 쫙!',
+ '찌가 쏙 들어가면 Z! X로 감되 줄이 빨개지면 손을 떼.',
  '가장 가까운 상대에게 던져! 상대가 던진 눈덩이는 방패로 막아.',
- '불에 다가가 A를 꾹 눌러 물을 뿌려! B로 물을 채우며 다 같이 20개를 꺼.',
- '바늘이 초록 칸에 오면 A! 둘이 하나씩 잠금을 풀면 1점.',
- '시작은 20점! 쌀 때 A로 사고 비쌀 때 B로 팔아. 끝나면 자동으로 팔려.',
+ '불에 다가가 Z를 꾹 눌러 물을 뿌려! X로 물을 채우며 다 같이 20개를 꺼.',
+ '바늘이 초록 칸에 오면 Z! 둘이 하나씩 잠금을 풀면 1점.',
+ '시작은 20점! 쌀 때 Z로 사고 비쌀 때 X로 팔아. 끝나면 자동으로 팔려.',
  '보안실은 위·아래 빔을 발사! 직원은 낮은 빔을 넘고 높은 빔에 숙여.',
- 'A를 누른 만큼 멀리 가! 힘을 맞춰 손을 떼고 표적 안에 멈춰 봐.'
+ 'Z를 누른 만큼 멀리 가! 힘을 맞춰 손을 떼고 표적 안에 멈춰 봐.'
 ];
 const miniSeconds=miniNames.map(()=>18);
 const format=k=>k<8?k%4:[4,2,3,1,0,4,1,2,0,4,2,3,1,4,0,4][k-8];
@@ -966,8 +1106,15 @@ const goods=[
  ['허위 공시',3,'스타값을 5코인 올려.','📈'],
  ['사원 할인권',6,'다음 스타를 반값에 사.','🎟️'],
  ['복사기',5,'친구의 첫 물건을 복사해. 원본은 그대로!','🕵️'],
- ['자리 교환권',6,'고른 친구와 서 있는 자리를 바꿔.','🔄']
+ ['자리 교환권',6,'고른 친구와 서 있는 자리를 바꿔.','🔄'],
+ ['회식비 청구서',5,'고른 친구에게서 5~10코인을 가져와.','🧾']
 ];
+const finalFees=[18,22,26,30];
+const raidFee=g=>g.finalFee??30;
+const hasStarTarget=(g,p)=>g.p.some(q=>q!==p&&q.stars>0&&q.raided!==round(g));
+const offerRaid=(g,p)=>finalLap(g)&&!p.raidUsed;
+const canRaid=(g,p)=>offerRaid(g,p)&&!g.used&&p.cash>=raidFee(g)&&hasStarTarget(g,p);
+const richTarget=(g,p)=>g.p.filter(q=>q!==p&&q.cash>0).sort((a,b)=>b.cash-a.cash||b.stars-a.stars)[0];
 const shopAt=x=>x<64&&[2,10].includes(x%16);
 const gateAt=x=>x<64&&x%16===6;
 const buddyAt=x=>x<64&&x%8===4;
@@ -1004,6 +1151,7 @@ function landingText(g,p,id){
  if(kind==='good'||kind==='buddy'&&p.allies.length>=2)return '+'+base+'코인';
  if(kind==='bad')return '−'+base+'코인';
  if(kind==='gift')return '+6코인';
+ if(kind==='audit'&&finalLap(g))return '감사 룰렛';
  if(['snack','arcade','box','home'].includes(kind))return '+5코인';
  return landing(kind)||'도착'
 }
@@ -1204,17 +1352,22 @@ function land(g,p){
    str='동료가 둘이라 대신 월급!'
  }else if(kind==='audit'){
    p.fines++;
-   const draw=finalLap(g)?random(g,3):0;
+   const draw=finalLap(g)?random(g,4):0;
    const fine=Math.min(p.cash,finalLap(g)?12:5);
    let victim=g.p.filter(q=>q!==p).sort((a,b)=>a.stars-b.stars||a.cash-b.cash)[0];
-   if(draw===1){
+   const behind=p.stars>victim.stars||p.stars===victim.stars&&p.cash>victim.cash;
+   const pass=p.stars>0&&behind&&p.raided!==round(g);
+   if(draw===3){
+     if(pass){p.stars--;p.raided=round(g);victim.stars++;str='★ 1개가 '+victim.name+'에게 넘어갔어!'}
+     else {p.cash+=6;str='구제금 +6코인!'}
+   }else if(draw===1){
      const a=targets.filter(x=>x!==g.star&&!g.p.some(q=>q.pos===x));
      g.star=a[random(g,a.length)];g.p.forEach(q=>q.hold=0);str='스타 이사! '+districts[spots[g.star][4]]+'에서 다시 찾아봐!'
    }else if(draw===2){
      g.marketEvent=5;str='긴급 속보! 다음 차례 스타값 최대 +5'
    }else if(!fine){str='빈 지갑 발견! 벌금 면제'}
    else{p.cash-=fine;victim.cash+=fine;str=victim.name+'에게 '+fine+'코인 지급!'}
-   g.incident={type:'audit',detail:str};str='감사팀장 출동! '+str;v=0
+   g.incident={type:'audit',detail:str,...(finalLap(g)?{draw,pass}:{})};str='감사팀장 출동! '+str;v=0
  }else if(kind==='swap'){
    const arr=g.p.filter(q=>q.pos!==p.pos);
    if(arr.length){
@@ -1282,8 +1435,17 @@ function play(g,i,a){
  if(a.kind==='hold'&&canHold(g,p)){
    p.hold=price(g);g.msg=p.hold+'코인에 찜! 더 싸지면 싼 값으로 사.';g.motion=null;return
  }
- if(a.kind==='item'&&g.phase==='roll'&&!g.used&&p.bag.includes(k)){
-  let q=a.q,str=goods[k][0],old=p.pos;
+ if(a.kind==='raid'&&g.phase==='roll'){
+   const target=Number.isInteger(a.q)?g.p[a.q]:null,fee=raidFee(g);
+   if(!canRaid(g,p)||!target||target===p||target.stars<1||target.raided===round(g))return '지금은 스타를 가져올 수 없어.';
+   p.cash-=fee;p.spent+=fee;p.attacks++;p.raidUsed=true;g.used=true;
+   target.stars--;target.raided=round(g);p.stars++;
+   g.msg=target.name+'에게서 스타 1개 인수! · −'+fee+'코인';
+   g.motion={i,path:[p.pos],transfer:{from:a.q,star:true,amount:1,fee},caption:g.msg};return
+ }
+ if(a.kind==='item'&&g.phase==='roll'&&!g.used&&p.bag.includes(k)&&goods[k]){
+  let q=a.q,str=goods[k][0],old=p.pos,transfer;
+  if(k===8&&(!Number.isInteger(q)||q===i||!g.p[q]||g.p[q].cash<1))return '코인이 있는 다른 친구를 골라 줘.';
   if(k===1&&(!Number.isInteger(q)||q<1||q>6))return '숫자를 골라 줘.';
   if(k===7&&(!ids(g.p.length).includes(q)||g.p[q].pos===p.pos))return '다른 칸에 있는 친구를 골라 줘.';
   if(k===5&&p.half)return '이미 반값이야!';
@@ -1297,12 +1459,17 @@ function play(g,i,a){
   if(k===5)p.half=true;
   if(k===6){let v=g.p[q].bag[0];p.bag.push(v);str+=' · '+g.p[q].name+'의 '+goods[v][0]+' 복사!'}
   if(k===7){exchange(p,g.p[q]);str=g.p[q].name+'와 자리 교환!'}
-  g.msg=str;g.motion={i,path:[p.pos],item:k,old,caption:str};return
+  if(k===8){
+    const target=g.p[q],amount=Math.min(target.cash,5+random(g,6));
+    target.cash-=amount;p.cash+=amount;p.attacks++;
+    transfer={from:q,amount};str=target.name+'에게서 '+amount+'코인을 가져왔어!'
+  }
+  g.msg=str;g.motion={i,path:[p.pos],item:k,old,caption:str,...(transfer?{transfer}:{})};return
  }
  if(a.kind==='recruit'&&g.phase==='recruit'&&spots[p.pos][2]==='buddy'&&g.left===0&&p.allies.length<2&&g.pals.length){
    // Only the room owner has the shuffled deck. Ignore client-supplied indices.
    const j=g.pals.pop();p.allies.push(j);
-   g.motion={i,path:[p.pos],join:j};g.phase='act';g.msg=troupe[j][0]+' 합류! 다음 차례부터 주사위를 쓸 수 있어.';return
+   g.motion={i,path:[p.pos],join:j};g.phase='act';g.msg=troupe[j][0]+' 합류! 다음부터 같이 굴려서 +1~2칸!';return
  }
  if(a.kind==='lower'&&g.phase==='hit'&&!g.fixed){g.heldDie=null;g.phase='roll';g.motion=null;return}
  if(a.kind==='lift'&&g.phase==='roll'){
@@ -1316,8 +1483,9 @@ function play(g,i,a){
    const d=g.heldDie??dieChoice(g,p); // legacy save at the hit screen
    if(!allowedChoice(g,p,d)||a.dice!==undefined&&a.dice!==d.key)return '주사위를 다시 확인해 줘.';
    const values=dieValues(p,d),index=d.fixed?0:random(g,values.length);
-   p.lastDie={...d,index,value:values[index],before:p.steps};
-   g.roll=p.lastDie.value+d.bonus;g.left=g.roll;g.heldDie=null;
+   const aids=d.fixed?[]:p.allies.map(id=>({id,value:1+random(g,2)}));
+   p.lastDie={...d,index,value:values[index],before:p.steps,aids};
+   g.roll=p.lastDie.value+d.bonus+aidSum(p.lastDie);g.left=g.roll;g.heldDie=null;
    g.motion={i,die:p.lastDie.value,path:[p.pos]};advancePath(g);return
  }
  if(a.kind==='buy'&&g.phase==='shop'&&(k===-1||g.offer.includes(k))){
@@ -1346,10 +1514,14 @@ function botAction(g,keepBag=false){
  let p=g.p[actor(g)];
  if(g.phase==='roll'){
   if(visitAvailable(g,p)&&p.cash>=visitFee(g,p))return {kind:'visit'};
+  if(!keepBag&&canRaid(g,p)){
+   const target=g.p.filter(q=>q!==p&&q.stars>0&&q.raided!==round(g)).sort((a,b)=>b.stars-a.stars||b.cash-a.cash)[0];
+   if(target.stars>=p.stars||round(g)===g.total)return {kind:'raid',q:target.id}
+  }
   if(!keepBag&&!g.used&&p.rescue&&p.cash>=costFor(g,p)&&dist(g,p)>3)return {kind:'rescue'};
   if(!keepBag&&!g.used&&p.bag.length){
-   const it=p.bag.find(k=>k===7?g.p.some(q=>q.pos!==p.pos&&dist(g,q)<dist(g,p)):k===2?dist(g,p)>6:k===5?!p.half:k===6?g.p.some(q=>q!==p&&q.bag.length):k===3?g.quote>16:k!==4||g.quote<26&&dist(g,p)>7);
-   if(it!=null)return {kind:'item',k:it,q:it===7?g.p.filter(q=>q.pos!==p.pos).sort((a,b)=>dist(g,a)-dist(g,b))[0].id:it===1?Math.min(dist(g,p),6):it===6?g.p.find(q=>q!==p&&q.bag.length).id:0}
+   const it=p.bag.find(k=>k===8?!!richTarget(g,p):k===7?g.p.some(q=>q.pos!==p.pos&&dist(g,q)<dist(g,p)):k===2?dist(g,p)>6:k===5?!p.half:k===6?g.p.some(q=>q!==p&&q.bag.length):k===3?g.quote>16:k!==4||g.quote<26&&dist(g,p)>7);
+   if(it!=null)return {kind:'item',k:it,q:it===8?richTarget(g,p).id:it===7?g.p.filter(q=>q.pos!==p.pos).sort((a,b)=>dist(g,a)-dist(g,b))[0].id:it===1?Math.min(dist(g,p),6):it===6?g.p.find(q=>q!==p&&q.bag.length).id:0}
   }
   if(canHold(g,p)&&price(g)<=18)return {kind:'hold'};
   if(g.fixed)return {kind:'lift'};
@@ -1360,7 +1532,7 @@ function botAction(g,keepBag=false){
     const kind=spots[route[n+g.plus-1]]?.[2];
     return kind==='audit'?-4:kind==='bad'?-2:kind==='gift'?2:0
   };
-  const choices=dieKeys(p).map(dice=>({dice,v:sum(diceFor(p,dice).map(utility))}));
+  const choices=dieKeys(p).map(dice=>({dice,v:sum(diceFor(p,dice).flatMap(x=>aidTotals(p).map(a=>utility(x+a))))}));
   const value=Math.max(...choices.map(o=>o.v)),best=choices.filter(o=>o.v===value);
   return {kind:'lift',dice:best[random(g,best.length)].dice}
  }
@@ -1512,12 +1684,17 @@ function step(g){
  }
  if(g.phase==='lineup'){newTurn(g);return}
  if(g.phase==='meeting'){if(++g.reveal>g.final.awards.length)g.phase='end';return}
+ if(g.phase==='sprint'&&round(g)===g.total){
+   if(!g.finalFee)g.finalFee=finalFees[random(g,finalFees.length)];
+   else g.phase='roll';return
+ }
  if(g.phase==='sprint'){if(!g.alarm)g.alarm=true;else g.phase='roll';return}
  if(g.phase==='reward'){
   if(g.practice>=0){g.phase='end';return}
   if(g.mini.flash){g.flash=false;g.mini=null;finishTurn(g);return}
   if(round(g)>=g.total){settle(g);return}
-  handoff(g);if(round(g)===g.total-2){
+  handoff(g);if(round(g)===g.total){g.phase='sprint';return}
+  if(round(g)===g.total-2){
    const tail=shuffle(g,g.p.slice()).sort((a,b)=>a.stars-b.stars||a.cash-b.cash)[0];
    g.helpId=tail.id;tail.rescue=true;g.phase='sprint'
   }
@@ -1555,9 +1732,10 @@ function validState(d){
  if(d.options.stage!=='cast'||d.options.map!==g.map)return false;
  const seats=g.p?.length;if(!Array.isArray(g.p)||seats!==g.n&&seats!==6||seats<2)return false;
  if(g.version!==10||!Number.isInteger(g.map)||!plans[g.map]||!stages.includes(g.phase)||g.n!==d.members.length||g.total!==d.options.rounds||!Number.isInteger(g.turn)||g.turn<0||g.turn>=seats*g.total||!targets.includes(g.star))return false;
+ if(g.finalFee!==undefined&&(!finalFees.includes(g.finalFee)||round(g)!==g.total))return false;
  if(!Number.isInteger(g.quote)||g.quote<16||g.quote>26||!Number.isSafeInteger(g.saleRound))return false;
  if(!Array.isArray(g.throws)||g.practice<0&&g.throws.length!==seats||!['order','p'].every(k=>Array.isArray(g[k])&&g[k].length===seats))return false;
- if(!ids(seats).every(i=>g.order.includes(i)&&g.p[i]?.id===i&&facesAll().includes(g.p[i].face)&&Array.isArray(g.p[i].allies)&&g.p[i].allies.length<=2&&g.p[i].allies.every(j=>Number.isInteger(j)&&troupe[j])&&typeof g.p[i].name==='string'&&Number.isSafeInteger(g.p[i].cash)&&Number.isInteger(g.p[i].pos)&&plans[g.map].spots[g.p[i].pos]&&Number.isInteger(g.p[i].hold)))return false;
+ if(!ids(seats).every(i=>g.order.includes(i)&&g.p[i]?.id===i&&facesAll().includes(g.p[i].face)&&Array.isArray(g.p[i].allies)&&g.p[i].allies.length<=2&&g.p[i].allies.every(j=>Number.isInteger(j)&&troupe[j])&&typeof g.p[i].name==='string'&&Number.isSafeInteger(g.p[i].cash)&&g.p[i].cash>=0&&Number.isSafeInteger(g.p[i].stars)&&g.p[i].stars>=0&&Number.isInteger(g.p[i].pos)&&plans[g.map].spots[g.p[i].pos]&&Number.isInteger(g.p[i].hold)))return false;
  const guests=g.p.flatMap(p=>p.allies);
  if(new Set(guests).size!==guests.length||new Set(g.p.map(p=>p.face)).size!==seats||phases.includes(g.phase)&&!dieKeys(g.p[actor(g)]).includes(g.dieKey))return false;
  if(phases.includes(g.phase)){
@@ -3456,6 +3634,46 @@ function transform(cam){
    return [.5+l/(size*aspect*w),.5-b/(size*w),d,w]
  }}
 }
+// Open-top company cab. Model coordinates are relative to the road under the wheels.
+let cab,smoke;
+function companyCar(){
+ if(cab)return;
+ soft(0,.26,0,4.56,.54,2.11,'d97706');
+ soft(0,.56,0,4.78,.66,2.2,'ffbc09');
+ soft(1.46,1.1,0,1.53,.31,2.08,'ffce19');
+ soft(-1.78,1.1,0,.92,.28,2.06,'ffce19');
+ soft(-.16,1.18,0,2.11,.14,1.71,navy);
+ soft(-.89,1.2,0,.41,.64,1.69,'d25328');
+ for(const side of [-1,1]){
+  const z=side*1.07;
+  for(let j=0;j<9;j++)for(let b=0;b<2;b++)block((j-4)*.23,.96-b*.21,z,.233,.21,.085,(j+b)%2?navy:milk);
+  for(const x of [-1.46,1.46]){
+   ell(x,.49,z,.491,.493,.22,'192843',18,12);
+   ell(x,.49,z*1.147,.305,.305,.085,'e2eeef',16,9);
+   ell(x,.49,z*1.226,.155,.155,.065,navy,12,8)
+  }
+  ell(2.335,.926,side*.686,.108,.226,.245,'fffcdc');
+  ell(-2.345,.92,side*.677,.1,.2,.214,red);
+  link([1.12,1.18,side*.91],[.81,1.97,side*.91],.063,navy);
+  ell(.95,1.48,side*1.17,.193,.136,.16,'ff8a00')
+ }
+ soft(2.32,.483,0,.2,.23,1.74,navy);
+ block(2.414,.79,0,.026,.29,.68,'543f3b');
+ block(.896,1.68,0,.11,.57,1.77,'81defc');
+ block(.82,1.97,0,.135,.136,1.98,navy);
+ soft(.82,2.01,0,.31,.32,.83,'fff9bb');
+ cab=pack();ell(0,0,0,.9,.59,.68,'ecfaff');smoke=pack()
+}
+function showCar(use,m,t){
+ companyCar();
+ let c=m.cab;
+ use(cab,c.x,c.y,c.z,1,c.a);
+ if(c.dust>.03)for(let j=0;j<6;j++){
+  let f=(t*.0026+j/6)%1;
+  use(smoke,c.x-2.22-f*1.68,c.y+.34+f*.54,c.z+(j%2?1:-1)*.69,.016+.33*c.dust*(1-f))
+ }
+}
+
 function list(g,active,move,cam,t=0){
  useBoard(g.map);init();
  let queue=[],tr=transform(cam),actors=bodies(g,active,move);
@@ -3500,7 +3718,8 @@ function list(g,active,move,cam,t=0){
   use(star,x,y+(p.x===x&&p.z===z?4.936:2.182)+.152*sin(t*.0026)+(1-size)*6.5,z,(cam.over?1.571:1.23)*(.77+.23*size),cam.yaw+.264*sin(t*.0016)+(1-size)*T*1.5);
   for(let j=0;j<3;j++)use(highlight,x,y+.462+j*.046,z,1.05+j*.094+(1-size)*1.24)
  }
- use(highlight,p.x,p.y-(move?.lift||0),p.z,cam.over?1.53:1.063);
+ if(move?.cab)showCar(use,move,t);
+ else use(highlight,p.x,p.y-(move?.lift||0),p.z,cam.over?1.53:1.063);
  const cur=g.p[active];
  if(!move&&g.phase==='roll'){
    for(let [j,u] of routeTo(g,cur).entries()){
@@ -3514,13 +3733,16 @@ function list(g,active,move,cam,t=0){
   if(!s.turn&&!cam.over&&!move&&g.phase==='fork'&&branches(g,cur).includes(g.p[s.id].pos)){s.x+=1.11;s.sc=.314}
   if(!s.turn&&(!cam.over&&(at[3]<.2||at[0]<-.16||at[0]>1.16||at[1]<-.4||at[1]>1.4)))continue;
   let scale=s.sc*(cam.over?1.174:1);
-  if(s.turn&&!cam.over)cur.allies.forEach((j,n)=>{
+  if(s.turn&&!cam.over&&!move?.cab)cur.allies.forEach((j,n)=>{
 
    const d=n?1:-1,off=1.328*d;
    use(token(guestFace(j)),s.x+off*cos(cam.yaw)+.68*sin(cam.yaw),s.y+.067+.119*sin(.006*t+n*PI),s.z+.68*cos(cam.yaw)-off*sin(cam.yaw),.325,cam.yaw-.25*d)
   });
   if(!s.turn&&abs(at[0]-.5)<.084&&at[1]>.632&&!cam.over)scale*=.657;
-  if(s.turn&&move&&move.stride)queue.push(...pose(s.f,s.x,s.y-.286*scale,s.z,scale,move.dir??s.ang+cam.yaw,'run',move.stride));
+  if(s.turn&&move?.cab){
+    scale*=1-.32*move.ride;
+    queue.push(...pose(s.f,s.x,s.y-.28*scale,s.z,scale,move.angle,'cheer',t*.008))
+  }else if(s.turn&&move&&move.stride)queue.push(...pose(s.f,s.x,s.y-.286*scale,s.z,scale,move.dir??s.ang+cam.yaw,'run',move.stride));
   else use(token(s.f),s.x,s.y,s.z,scale,s.ang+cam.yaw)
  }
  return queue
@@ -4170,7 +4392,7 @@ function mountWorld(holder){
   surface=document.createElement('canvas');
   try{drawGL=island3D.makeGPU(surface)}catch{surface=document.createElement('canvas')}
   if(!drawGL)ctx2=surface.getContext('2d',{alpha:false});
-  surface.setAttribute('aria-label','대박섬 3D 말판. 좌우로 끌어 돌리고 휠로 확대하거나 축소해.');
+  surface.setAttribute('aria-label','3D 말판. 좌우로 끌어 돌리고 휠로 확대하거나 축소해.');
   let drag=null;
   surface.addEventListener('pointerdown',e=>{
    if(e.isPrimary===false||game?.phase==='hit'||game?.phase==='shop'||game?.phase==='tour'||busy)return;
@@ -4239,20 +4461,57 @@ function rollLabel(p,d){
  return (d.fixed?'조작':dieName(p,d.key))+' 주사위'
 }
 function rollReadout(p,d){
- return rollLabel(p,d)+' '+d.value+(d.bonus?' + '+d.bonus+' = '+(d.value+d.bonus):'')+'칸'
+ const add=[...(d.bonus?['킥보드 3']:[]),...(d.aids||[]).map(o=>troupe[o.id][0]+' '+o.value)];
+ return rollLabel(p,d)+' '+d.value+(add.length?' + '+add.join(' + ')+' = '+(d.value+d.bonus+aidSum(d)):'')+'칸'
 }
 function stepReadout(g,m,j){
  const left=g.left+m.path.length-1-j;
  return '<div class="steps"><small>남은 이동</small> '+left+'칸</div>'
 }
+function cabRide(g,m,box,rev){
+ const [x,z,,h]=spots[m.old],dest=spots[m.path[0]],start=performance.now(),i=m.i;
+ let last=-1;
+ const ramp=(t,n,len)=>clampNum((t-n)/len,0,1);
+ function drive(now){
+  if(rev!==serial||!busy)return;
+  const t=(now-start)*speed;if(t>=3400)return endMotion(rev);
+  const phase=t<610?0:t<1190?1:t<1660?2:t<2250?3:t<2760?4:5;
+  const arriving=phase>=3,[X,Z,,H]=arriving?dest:spots[m.old];
+  if(last!==phase){
+   last=phase;
+   const label=[m.caption?.startsWith('막차')?'막차 택시!':'법인 택시!',nm(i)+' 탑승!','스타 앞으로!','도착합니다!','여기서 내릴게!','★ 스타까지 1칸'][phase];
+   box.innerHTML='<div class="cabScene beat'+phase+'" style="--pace:'+1/speed+'"><b>'+label+'</b>'+(phase===2||phase===3?'<i></i>':'')+'</div>';
+   if(phase===0||phase===3)sfx(1);if(phase===1||phase===4)sfx(0);
+   const mark=$('placename');if(mark)mark.textContent=zone(arriving?m.path[0]:m.old)
+  }
+  const fadeIn=arriving?ramp(t,1660,590):ramp(t,0,610),fadeOut=arriving?ramp(t,2760,640):ramp(t,1190,470);
+  const travel=-12*(1-fadeIn)**2+12*fadeOut**2;
+  const leap=arriving?ramp(t,2250,510):ramp(t,610,580);
+  const riding=arriving?1-leap:leap,arc=Math.sin(leap*Math.PI),follow=travel*riding;
+  const c={x:X+travel,y:H+.415+.04*Math.sin(t*.028),z:Z+.88,a:.147,dust:Math.min(1,Math.abs(travel)*.62)};
+  const move={x:X+follow-.29*riding,z:Z+.88*riding,h:H,lift:1.07*riding+arc*1.22,angle:.26+.6*riding,cab:c,ride:riding};
+  const aspect=surface.clientWidth/Math.max(1,surface.clientHeight);
+  const cam=island3D.camera(g,i,move,aspect,{tilt:.49,yaw:-.16});
+  cam.x=X+.2*follow;cam.y=H+1.98;cam.z=Z+.7;cam.size=Math.max(7.85,8.2/aspect);cam.range=cam.size*4;
+  drawWorld(g,i,move,now,null,1,cam);ani=requestAnimationFrame(drive)
+ }
+ drive(start)
+}
+
 function animateMove(g,m){
  const rev=serial,i=m.i,box=$('dicebox'),hops=m.path.length-1;
  if(!surface?.isConnected||!box||reduced()){
   if(m.join!=null)toast(g.p[i].name+' · '+troupe[m.join][0]+' 합류!');
   return endMotion(rev)
  }
+ if(m.item===2)return cabRide(g,m,box,rev);
  if(m.join!=null)return slowReel(g,m,box,rev);
  let [x,z,,h]=spots[m.path[0]],wait=m.die?(hops?2060:1190):m.bought?(m.visit?1650:4600):m.item!=null?900:m.receipt>=0?740:0,unit=231;
+ const dice=g.p[i].lastDie,assisted=m.die&&dice?.aids?.length;
+ const leadTime=assisted?2640:1110;
+ if(assisted)wait+=leadTime-1110;
+ if(m.transfer)wait=1880;
+ let assisting=false;
  const trip=moveRoutes(g,m);let previewed=false,paidAt=null,lastWallet=null;
  const lead=document.querySelector('.lead'),mark=$('placename');
  if(mark)mark.textContent=zone(m.path[0]);
@@ -4271,7 +4530,8 @@ function animateMove(g,m){
    el.dataset.pose='punch';el.className='puppet punch';stageCast();
    lead.style.setProperty('--dur',1/speed+'s')
  }
- if(m.bought){
+ if(m.transfer){box.innerHTML=transferShow(g,m);stageCast();sfx(3)}
+ else if(m.bought){
   box.innerHTML='<div class="starShow"><div class="wheelLight"></div><b>★</b>'+puppet(g.p[i].face,'cheer')+'<div>'+nm(i)+'　스타 획득!<small>−'+m.paid+'코인　·　지금 ★ '+g.p[i].stars+'개</small></div></div>'+sparks();stageCast()
  }
  else if(m.receipt>=0||m.item!=null)box.innerHTML='<strong>'+esc(m.caption||goods[m.receipt][3]+' '+goods[m.receipt][0]+' 획득!')+'</strong>';
@@ -4280,16 +4540,23 @@ function animateMove(g,m){
   const tm=(t-start)*speed;let dt=tm-wait;
   if(dt<0&&m.die&&tm>315&&!hit){
     const p=g.p[i],d=p.lastDie?.turn===g.turn?p.lastDie:{...dieChoice(g,p),value:m.die};
-    hit=true;box.innerHTML='<div class="popNumber"><small>'+rollLabel(p,d)+'</small>'+d.value+'<span>칸</span>'+(d.bonus?'<small>킥보드 +3칸 · 총 '+g.roll+'칸</small>':'')+'</div>'+sparks();
-    const status=$('castReport');if(status)status.textContent=rollReadout(p,d);
+    hit=true;box.innerHTML='<div class="popNumber"><small>'+rollLabel(p,d)+'</small>'+d.value+'<span>칸</span>'+(assisted?'<small>동료도 함께!</small>':d.bonus?'<small>킥보드 +3칸 · 총 '+g.roll+'칸</small>':'')+'</div>'+sparks();
+    const status=$('castReport');if(status)status.textContent=assisted?rollLabel(p,d)+' '+d.value+'칸':rollReadout(p,d);
     sfx(3)
   }
-  if(dt<0&&m.die&&hops&&tm>=1110){
+  if(assisted&&!assisting&&tm>888&&dt<0){
+    assisting=true;if(lead)lead.hidden=true;
+    box.innerHTML=buddyRoll(g.p[i],dice);stageCast();sfx(1)
+  }
+  if(assisting&&tm>=1830&&assisting!==2){
+    assisting=2;const status=$('castReport');if(status)status.textContent=rollReadout(g.p[i],dice);sfx(3)
+  }
+  if(dt<0&&m.die&&hops&&tm>=leadTime){
    if(!previewed){
     previewed=true;if(lead)lead.hidden=true;
     box.innerHTML=stepReadout(g,m,0)
    }
-   drawWorld(g,i,origin,t,from,clampNum((tm-1110)/315,0,1),null,trip)
+   drawWorld(g,i,origin,t,from,clampNum((tm-leadTime)/315,0,1),null,trip)
   }
   if(dt<0&&reveal&&tm>=1450){
    let step=tm<3090?1:tm<4060?2:3;
@@ -4302,7 +4569,7 @@ function animateMove(g,m){
    origin.hideStar=tm<2590;origin.arrival=ease((tm-2590)/500);
    drawWorld(g,i,origin,t,null,1,cam)
   }
-  if(dt<0&&(m.item===2||m.item===7)){
+  if(dt<0&&m.item===7){
    drawWorld(g,i,origin,t,null,1,island3D.blend(camAt(m.old),from,clampNum(tm/810,0,1)))
   }
   if(dt>=0){
@@ -4344,7 +4611,7 @@ function recruitStage(g,p,win){
 }
 function joinStage(g,p,j){
  const [name,line,die,c]=troupe[j],freq=die.filter(x=>die.filter(n=>n===x).length>1);
- return '<div class="recruitScene welcome" role="status" style="--guest:#'+c+'"><h2>새 동료 <em>'+name+'</em> 합류!</h2><div class="hello"><div class="arrival">'+puppet(guestFace(j),'cheer')+'</div><b>'+line+'</b>'+puppet(p.face,'cheer')+'</div><div class="palGift"><b>'+name+' 주사위</b>'+rowDie(die)+'<small>'+[...new Set(freq)].join('·')+' 눈이 자주 나와!</small></div></div>'+(reduced()?'':sparks())
+ return '<div class="recruitScene welcome" role="status" style="--guest:#'+c+'"><h2>새 동료 <em>'+name+'</em> 합류!</h2><div class="hello"><div class="arrival">'+puppet(guestFace(j),'cheer')+'</div><b>'+line+'</b>'+puppet(p.face,'cheer')+'</div><div class="palGift"><b>'+name+' 주사위</b>'+rowDie(die)+'<small>매번 같이 굴려서 +1~2칸!</small></div></div>'+(reduced()?'':sparks())
 }
 function slowReel(g,m,box,rev){
  const pool=palPool(g,m.join),n=pool.length,target=pool.indexOf(m.join),start=performance.now();
@@ -4371,7 +4638,7 @@ const rowDie=a=>'<span class="dieRow">'+a.map(x=>'<i class="'+(a.indexOf(x)!==a.
 function book(tab=1){
  const opts=tab?troupe.map(([n,q,a],j)=>[palIcon(j),n,a]):facesAll().map(j=>[avatar(j),people[j],playerDice[j]]);
  pop('주사위 도감',pills('book',[0,1],['내 캐릭터 7명','원모어 웨일 '+troupe.length+'종'],tab)+
-  '<p>'+(tab?'분홍 발바닥 칸에 딱 멈추면 동료를 뽑아. 두 마리까지 함께 다니며 주사위를 빌릴 수 있어.':'기본 주사위와 내 전용 주사위 중 골라 봐. 순서를 정할 땐 모두 기본 주사위 두 개를 써.')+
+  '<p>'+(tab?'분홍 발바닥 칸에 딱 멈추면 동료를 뽑아. 두 마리까지 함께 다녀. 주사위를 빌릴 수 있고, 이동 때마다 한 마리당 1~2칸을 더해 줘!':'기본 주사위와 내 전용 주사위 중 골라 봐. 순서를 정할 땐 모두 기본 주사위 두 개를 써.')+
   ' 모든 주사위는 평균 3.5칸이야.</p><div class="handbook">'+opts.map(([ic,n,a])=>'<div>'+ic+'<span><b>'+n+'</b>'+rowDie(a)+'</span></div>').join('')+'</div>','book')
 }
 function gearFor(g,p){
@@ -4384,10 +4651,10 @@ function gearFor(g,p){
 }
 function diceMenu(){
  const g=game,p=g.p[actor(g)],goal=dist(g,p),extra=g.plus;
- let detail='가까운 길로 가면 스타까지 '+goal+'칸'+(extra?' · 킥보드 +3칸':'');
+ let detail=(p.allies.length?'동료 '+p.allies.length+'마리도 각자 +1~2칸! ':'')+'가까운 길로 가면 스타까지 '+goal+'칸'+(extra?' · 킥보드 +3칸':'');
  pop('어떤 주사위를 쓸까?','<p>'+detail+'</p><div class="dieChoices">'+dieKeys(p).map(k=>{
-   const a=diceFor(p,k),hit=a.filter(x=>x+extra>=goal).length;
-   let txt=hit?'★ 도착 '+Math.round(100*hit/6)+'%':'';
+   const a=diceFor(p,k),cases=a.flatMap(x=>aidTotals(p).map(v=>v+x+extra)),hit=cases.filter(v=>v>=goal).length;
+   let txt=hit?'★ 도착 '+Math.round(100*hit/cases.length)+'%':'';
    return B('liftDie',(k===-2?'<span class="basicDie">⚄</span>':k===-1?avatar(p.face):palIcon(k))+'<span><b>'+dieName(p,k)+'</b>'+rowDie(a)+'</span><small>'+txt+'</small>','',k,false,dieName(p,k)+' 주사위')
  }).join('')+'</div><p>원하는 주사위를 눌러서 들어 봐. 화면을 누르거나 스페이스바를 한 번 더 누르면 굴러!</p>','dice')
 }
@@ -4462,16 +4729,101 @@ function stageLine(g,winning=[],opts={}){
   return '<div class="sleeve" style="--co:'+colors[p.face]+';--j:'+j+'">'+(ctl?B('orderHit',card,cls,i,false,p.name+' 주사위 치기'):'<div class="'+cls+'">'+card+'</div>')+'</div>'
  }).join('')+'</div>'
 }
+function buddyRoll(p,d){
+ const allies=d.aids||[];
+ const total=d.value+d.bonus+aidSum(d);
+ return '<section class="assistShow" role="status" style="--pace:'+1/speed+'"><h3>'+rollLabel(p,d)+' '+d.value+(d.bonus?' · 킥보드 +3':'')+'</h3><div class="assistTeam">'+allies.map(({id,value},j)=>
+  '<div class="assistPal" style="--j:'+j+';--tone:#'+troupe[id][3]+'">'+
+  cube(value,[1,2,1,2,1,2],value-1)+puppet(guestFace(id),'punch')+'<b>'+troupe[id][0]+' <em>+'+value+'</em></b></div>'
+ ).join('')+'</div><strong>다 같이 '+total+'칸!</strong></section>'
+}
+function transferShow(g,m){
+ const t=m.transfer;
+ const first=g.p[t.from],other=g.p[m.i];
+ return '<div role="status" class="takeScene" style="--pace:'+1/speed+'"><h3>'+(t.star?'스타 인수 성공!':'회식비 받았다!')+'</h3>'+
+ '<div class="takeLine"><div>'+puppet(first.face,'idle')+'<b>'+nm(first.id)+'</b></div><div class="haul"><i class="'+(t.star?'takeStar':'goldPiece')+'">'+(t.star?'★':'')+'</i><span>→</span></div><div>'+puppet(other.face,'cheer')+'<b>'+nm(other.id)+'</b></div></div>'+
+ '<strong>'+(t.star?'★ 1개 이동 · '+t.fee+'코인 지불':nm(other.id)+' +'+t.amount+'코인')+'</strong></div>'
+}
+function wheel(options,draw){
+ const moving=draw==null;
+ return '<div class="wheelFrame"><div class="spinner13 '+(moving?'ready':'landed')+'" style="--end:'+(1440-90*(draw||0))+'deg">'+options.map((label,j)=>'<b style="--sector:'+(90*j)+'deg">'+label+'</b>').join('')+'</div><i>▼</i></div>'
+}
+function endWheel(g){
+ const fee=g.finalFee;
+ return '<section class="gala finalSpin"><div class="badge">마지막 라운드</div><h2>스타 인수 룰렛</h2>'+
+ '<div class="wheelStage">'+wheel(finalFees.map(x=>x+'코인'),fee?finalFees.indexOf(fee):null)+
+ '<div><b class="'+(fee?'announceSpin':'')+'">'+(fee?'★ 1개에 '+fee+'코인!':'오늘은 얼마일까?')+'</b><p>모두 같은 가격이야.<br>아직 스타를 뺏지 않았다면<br>내 차례에 가방을 열어 봐!</p></div></div>'+
+ hostButton(fee?'마지막 라운드 시작!':'멈춰!')+'</section>'
+}
+function auditWheel(a){
+ return '<section class="auditSpin" role="status"><div class="auditorIntro">'+puppet(7)+'<b>특별 감사!</b></div><div class="wheelStage">'+wheel(['벌금','스타 이사','값 올리기',a.pass?'★ 이전':'구제금'],a.draw)+'<div><b>특별 감사 룰렛</b><p class="announceSpin">'+esc(a.detail)+'</p></div></div></section>'
+}
+function pickRival(raid){
+ const g=game,p=g.p[actor(g)],cost=raidFee(g);
+ let rows=g.p.filter(q=>q!==p).map(q=>{
+   const safe=raid&&q.raided===round(g);
+   const label=raid?'★ '+q.stars:q.cash+'코인';
+   return btn(raid?'pickRaid':'collect',pic(q.id)+'<b>'+nm(q.id)+'</b><span>'+(safe?'이번 라운드 보호 중':label)+'</span>','rivalRow soft major',q.id,safe||!(raid?q.stars:q.cash))
+ }).join('');
+ pop(raid?'누구의 스타를 가져올까?':'누구에게 청구할까?', '<p>'+(raid?cost+'코인을 내고 스타 1개를 가져와. 한 판에 한 번!':'5~10코인을 가져와. 모자라면 가진 만큼만 받아.')+'</p>'+rows+btn('bag','‹ 가방으로','navy major'),'bag')
+}
+function confirmRival(raid,i){
+ const g=game,q=g.p[i];if(!q)return;
+ pop(raid?'스타를 인수할까?':'청구서를 보낼까?', '<p>'+pic(i)+' '+nm(i)+(raid?'에게서 스타 1개를 가져와. 내 지갑에서 '+raidFee(g)+'코인이 빠져.':'에게서 최대 '+Math.min(10,q.cash)+'코인을 가져와.')+'</p>'+
+ act(btn(raid?'raidMenu':'use','다시 고르기','soft',8),btn(raid?'raidNow':'takeNow',raid?'인수하기':'받기','primary',i)),'bag')
+}
+
+// Reveal only the bonuses already announced, preserving ties and the original turn order.
+function showAwards(g){
+ const f=g.final,a=f.awards[g.reveal],winner=!a;
+ const winners=winner?f.rows.filter(r=>r.rank===1).map(r=>r.id):a.ids;
+ const title=winner?'올해의 대표이사는?':a.title;
+ const note=winner?'스타가 같으면 코인이 많은 사람이 우승!':a.why+' · '+a.desc;
+ const labels=g.order.map(i=>{
+   const r=f.rows.find(q=>q.id===i),total=r.stars+f.awards.slice(0,g.reveal).filter(q=>q.ids.includes(i)).length;
+   const hits=winners.includes(i),newStar=!winner&&hits;
+   const nBefore=f.rows.filter(q=>q.rank>r.rank).length;
+   const delay=winner?.48+nBefore*.27:.94;
+   return '<div class="pod '+(hits?'gotIt':'')+'" style="--delay:'+delay+'s;--shade:'+colors[g.p[i].face]+'">'+
+    '<div class="prize">'+(winner?(r.rank===1?'♛ ':'')+r.rank+'위':newStar?'★ +1':'')+'</div>'+
+    puppet(g.p[i].face,'idle')+'<b>'+nm(i)+'</b><div class="awardCash"><em>★ </em>'+
+    (newStar?'<span class="was">'+total+'</span><span class="now">'+(total+1)+'</span>':total)+
+    ' <i class="goldPiece"></i> '+r.cash+'</div></div>'
+ }).join('');
+ return '<section class="gala awardsShow '+(winner?'crowned':'roundAward')+'" style="--seats:'+g.p.length+';--cue:'+(winner?.55+(g.p.length-winners.length)*.27:1.04)+'s"><div class="spotlight13"></div>'+
+ '<div class="badge">'+(winner?'최종 순위':'연말 주주총회 · 보너스 '+(g.reveal+1)+' / '+f.awards.length)+'</div><h2>'+title+'</h2><p>'+note+'</p>'+
+ '<div class="podium">'+labels+'</div><div class="awardCheer">'+sparks()+'<h3>'+winners.map(nm).join(' · ')+(winner?(winners.length>1?' 공동 우승!':' 우승!'):' ★ +1')+'</h3></div>'+
+ hostButton(winner?'최종 정산표':g.reveal===f.awards.length-1?'대표이사 발표':'다음 상 보기')+'</section>'
+}
+function playReveal(g){
+ if(reduced())return;
+ const version=serial;
+ function after(delay,fn){setTimeout(()=>{if(game===g&&serial===version&&!overlayType)fn()},delay)}
+ if(g.phase==='meeting'){
+  const f=g.final,winners=f.rows.filter(r=>r.rank===1),award=f.awards[g.reveal];
+  const time=award?1040:550+(g.p.length-winners.length)*270;
+  sfx(0);
+  if(!award)for(let j=0;j<g.p.length-winners.length;j++)after(480+j*270,()=>sfx(0));
+  after(time,()=>{
+   for(const el of document.querySelectorAll('.gotIt .puppet')){el.dataset.pose='cheer';el.classList.add('cheer')}
+   stageCast();sfx(3)
+  })
+ }else if(g.phase==='sprint'&&g.alarm&&round(g)!==g.total||g.phase==='act'&&g.incident?.type==='audit'){
+   sfx(2);after(625,()=>sfx(2))
+ }
+ if(g.phase==='sprint'&&g.finalFee||g.phase==='act'&&g.incident?.draw!=null){
+   const off=g.phase==='act'?780:0;
+   for(const ms of [60,190,350,560,850,1240,1750])after(ms+off,()=>sfx(ms===1750?3:0))
+ }
+}
+
 function introView(g){
+ if(g.phase==='sprint'&&round(g)===g.total)return endWheel(g);
  if(g.phase==='tour')return '<section class="tour"><div id="viewport3d"></div><div class="announce"><small>짱가오락실 · '+g.total+'라운드</small><h2>'+islands[g.map]+'에 오신 걸 환영해요!</h2><b id="tourNote">'+mapHints[g.map]+'</b></div><div class="tourFoot">'+hostButton('순서 정하러 가기')+'</div></section>';
  if(g.phase==='sprint')return g.alarm?
- '<section class="gala sprint alertBoss"><div class="badge">마지막 3라운드</div>'+puppet(7)+'<h2>감사팀장 출동!</h2><p>검정 ! 칸을 조심해. 12코인까지 뺏기거나 스타가 이사하거나 값이 올라!</p><p>파랑 +6　빨강 −6　·　스타가 없으면 출장 판매도 열려.</p>'+hostButton('막판 뒤집기!')+'</section>':
+ '<section class="gala sprint alertBoss"><div class="alarm13">!　!　!　!　!　!</div><div class="badge">마지막 3라운드</div>'+puppet(7)+'<h2>감사팀장 출동!</h2><p>검정 ! 칸은 감사 룰렛! 내 스타가 꼴찌에게 갈 수도 있어.</p><p>파랑 +6 · 빨강 −6 · 가방에서 30코인으로 스타 뺏기!</p>'+hostButton('막판 뒤집기!')+'</section>':
  '<section class="gala sprint">'+sparks()+'<div class="badge">마지막 3라운드</div><h2>따라잡을 기회!</h2>'+raceTable(g)+'<p>'+nm(g.helpId)+'에게 막차 택시 선물! 한 번만 스타 바로 앞으로 갈 수 있어.</p>'+hostButton('그런데 잠깐…')+'</section>';
- if(g.phase==='meeting'){
-  let a=g.final.awards[g.reveal],win=a?a.ids:g.final.rows.filter(r=>r.rank===1).map(r=>r.id);
-  return '<section class="gala galaEnd">'+sparks()+'<div class="badge">연말 주주총회　·　'+(a?'보너스 '+(g.reveal+1)+' / '+g.final.awards.length:'최종 발표')+'</div><h2>'+(a?a.title:'올해의 대표이사')+'</h2><p>'+(a?a.why+' · '+a.desc:'가장 많은 스타를 모은 사람은…')+'</p>'+stageLine(g,win,{dim:true})+
-  '<h3 class="revealed">'+win.map(nm).join(' · ')+(a?'　★ +1':'　우승!')+'</h3>'+hostButton(!a?'최종 정산표':g.reveal===g.final.awards.length-1?'대표이사 발표':'다음 상 보기')+'</section>'
- }
+ if(g.phase==='meeting')return showAwards(g);
  const line=g.phase==='lineup',j=getSeat(g);
  return '<section class="gala '+(line?'rankIn':'')+'"><div class="badge">'+(line?'출발 준비 완료':'순서 정하기 전용 · 기본 주사위 2개')+'</div><h2>'+(line?'오늘의 출발 순서':'누가 먼저 갈까?')+'</h2><p>'+(line?'모두 10코인으로 출발! 첫 스타는 '+zone(g.star)+'에 있어.':'여기선 모두 1~6이 나와. 합이 크면 먼저 출발해!')+'</p>'+
  stageLine(g,line?[g.order[0]]:[],{order:true,pick:line?-1:j,sorted:line})+
@@ -4511,11 +4863,13 @@ function marketPanel(g){
 }
 function bagMenu(){
  const p=game.p[actor(game)];
- pop('내 가방 · '+p.bag.length+'/2','<p>주사위를 들기 전에 하나만 쓸 수 있어.</p>'+p.bag.map(k=>btn('use',goods[k][3]+' '+goods[k][0]+'<small>'+goods[k][2]+'</small>','packRow soft major',k,game.used||k===3&&game.quote===16||k===4&&game.quote===26||k===7&&!game.p.some(q=>q.pos!==p.pos)||k===5&&p.half||k===6&&!game.p.some(q=>q!==p&&q.bag.length))).join('')+(!p.bag.length?'<div class="cashBox">빨간 줄무늬 매점을 지나면 물건을 살 수 있어.</div>':'')+btn('close','돌아가기','navy major'),'bag')
+ const raid=offerRaid(game,p)?btn('raidMenu','★ 스타 뺏기 · '+raidFee(game)+'코인<small>'+(!hasStarTarget(game,p)?'지금은 가져올 스타가 없어':p.cash<raidFee(game)?(raidFee(game)-p.cash)+'코인 더 모아야 해':'한 판에 한 번 · 원하는 상대를 골라!')+'</small>','packRow primary major',0,!canRaid(game,p)):'';
+ pop('내 가방 · '+p.bag.length+'/2','<p>주사위를 들기 전에 하나만 쓸 수 있어.</p>'+raid+p.bag.map(k=>btn('use',goods[k][3]+' '+goods[k][0]+'<small>'+goods[k][2]+'</small>','packRow soft major',k,game.used||k===8&&!richTarget(game,p)||k===3&&game.quote===16||k===4&&game.quote===26||k===7&&!game.p.some(q=>q.pos!==p.pos)||k===5&&p.half||k===6&&!game.p.some(q=>q!==p&&q.bag.length))).join('')+(!p.bag.length?'<div class="cashBox">빨간 줄무늬 매점을 지나면 물건을 살 수 있어.</div>':'')+btn('close','돌아가기','navy major'),'bag')
 }
 function useItem(k){
  let p=game.p[actor(game)];
  if(!p.bag.includes(k)||game.used)return;
+ if(k===8)return pickRival(false);
  if(k===1)return pop('몇 칸을 갈까?',act(...ids().map(i=>btn('fix',i+1,'navy',i+1))),'bag');
  if(k===7)return pop('누구와 바꿀까?',game.p.filter(q=>q.pos!==p.pos).map(q=>btn('swapWith',nm(q.id)+' · '+zone(q.pos)+' · ★ '+dist(game,q)+'칸','soft major',q.id)).join(''),'bag');
  if(k===6)return pop('누구의 물건을 복사할까?',game.p.filter(q=>q!==p&&q.bag.length).map(q=>btn('spy',nm(q.id)+' · '+goods[q.bag[0]][0],'soft major',q.id)).join(''),'bag');
@@ -4530,13 +4884,14 @@ function actorStage(g){
  if(!busy&&g.phase==='star')return '<div class="starSale"><span class="prizeStar">★</span><div><small>스타 판매소</small><b>'+costFor(g,p)+'코인</b></div></div>';
  if(!busy&&g.phase==='act'&&g.incident){
    const a=g.incident,isBoss=a.type==='audit';
+   if(isBoss&&Number.isInteger(a.draw))return auditWheel(a);
    return '<div class="surprise '+a.type+'">'+(isBoss?puppet(7):'<div>'+pic(p.id)+' ⇄ '+pic(a.to)+'</div>')+'<b>'+(isBoss?'감사팀장 출동!':'인사 발령!')+'</b><span>'+esc(a.detail)+'</span></div>'
  }
  if(!ready&&!rolling)return visitAvailable(g,p)&&!busy&&g.phase==='roll'&&round(g)===visitRound(g)?'<div class="tourTicket">★ 첫 스타 출장 판매 도착!</div>':'';
  const show=ready||rolling,d=g.heldDie??dieChoice(g,p),values=dieValues(p,d);
  return '<div class="lead '+(show?'casting':'')+'">'+(show?'<div class="floatingDie '+(g.dieKey!==-2?'customCube':'')+'" style="--accent:'+(g.dieKey>=0?'#'+troupe[g.dieKey][3]:colors[p.face])+'">'+cube(rolling||values[0],values,rolling?p.lastDie?.index:0)+'</div>':'')+
  puppet(p.face,show?'ready':'idle')+'<b>'+nm(p.id)+'</b></div>'+
- (ready?'<div class="heldPreview"><b>'+rollLabel(p,d)+'</b>'+rowDie(values)+'</div>':'')
+ (ready?'<div class="heldPreview"><b>'+rollLabel(p,d)+'</b>'+rowDie(values)+(!d.fixed&&p.allies.length?'<small class="palTip">'+p.allies.map(j=>palIcon(j)+' +1~2').join(' ')+'</small>':'')+'</div>':'')
 }
 function rollText(g){
  const p=g.p[actor(g)];return g.fixed?g.fixed+'칸 치기':dieName(p,g.dieKey)+' 주사위 치기'
@@ -4544,7 +4899,7 @@ function rollText(g){
 function rollControls(g,i){
  const p=g.p[i];
  const visit=visitAvailable(g,p)?btn('tourShop','★ 출장 '+visitFee(g,p),'trip','',p.cash<visitFee(g,p)):'';
- return visit+(p.rescue?btn('rescue','막차 택시','trip','',g.used):'')+btn('bag','가방 '+p.bag.length,'soft','',g.used)+(canHold(g,p)?btn('hold',price(g)+'에 찜','blue'):'')+(g.fixed?btn('lift',g.fixed+'칸 들기','primary big'):btn('diceMenu','주사위 비교','navy'))
+ return visit+(p.rescue?btn('rescue','막차 택시','trip','',g.used):'')+btn('bag','가방 '+p.bag.length+(offerRaid(g,p)?' · ★':''),canRaid(g,p)?'primary':'soft','',g.used)+(canHold(g,p)?btn('hold',price(g)+'에 찜','blue'):'')+(g.fixed?btn('lift',g.fixed+'칸 들기','primary big'):btn('diceMenu','주사위 비교','navy'))
 }
 
 const host=()=>!net||net.host,reduced=()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -4558,11 +4913,11 @@ function home(){
  stopMotion();cancelMini();closePop();lastCam=null;Object.assign(lens,{over:false,zoom:1,yaw:0});game=null;phaseView='home';setBanner('');
  const s=settings,old=recent(),saved=offlineSave()?.game;
  let login='<div class="tabs">'+B('mode','한 기기로',onlineMode?'':'selected',0)+B('mode','온라인 방',onlineMode?'selected':'',1)+'</div>';
- let local='<div class="field"><div class="between"><b>사람 몇 명?</b><small>'+(s.n===1?'혼자 하면 AI 5명과 대결!':'선택한 '+s.n+'명만 말판에 서요.')+'</small></div>'+pills('humans',[1,2,3,4,5,6],['혼자','2명','3명','4명','5명','6명'],s.n)+'</div>';
+ let local='<div class="field"><div class="between"><b>사람 몇 명?</b><small>'+(s.n===1?'혼자 하면 AI 5명과 대결!':s.n===2?'1P WASD + ZXCV · 2P 방향키 + UIOP':'키보드 하나면 자동 이동 추천!')+'</small></div>'+pills('humans',[1,2,3,4,5,6],['혼자','2명','3명','4명','5명','6명'],s.n)+'</div>';
  let setup='<div class="field nameField"><div class="between"><b>내 이름</b><input data-slot="0" id="nickname" maxlength="8" aria-label="내 이름" value="'+esc(s.names[0])+'" placeholder="내 이름"></div></div>';
  let join='<div class="joinRow"><input id="code" value="'+esc(codeDraft)+'" maxlength="6" inputmode="numeric" aria-label="방 번호 6자리" placeholder="방 번호 6자리">'+btn('enterRoom','입장','navy')+'</div>';
  let option=onlineMode?(old?btn('resumeRoom','이전 방 돌아가기 · '+old.code,'plain'):''):(saved?.version===10&&saved.phase!=='end'&&saved.practice<0?btn('resume','이어하기 · '+round(saved)+'라운드','plain'):'');
- root.innerHTML='<main class="home"><div class="sceneTitle"><div class="badge">짱가오락실　★　2~6인 파티</div><h1>망해라<br><em>주식회사</em></h1><p>쌀 때 찜하고, 먼저 달려가서 스타를 사자!</p><div class="starPod">'+puppet(s.face,'pick')+'<b>'+people[s.face]+'</b></div></div><section class="card setup">'+login+setup+(onlineMode?'':local)+
+ root.innerHTML='<main class="home"><div class="sceneTitle"><div class="badge">짱가오락실　★　2~6인 파티</div><h1>망해라<br><em>주식회사</em></h1><p>쌀 때 찜하고, 먼저 달려가서 스타를 사자!</p><div class="starPod">'+puppet(s.face,'pick')+'<b>'+people[s.face]+'</b></div></div><section class="card setup">'+login+setup+(onlineMode?'':local)+(!onlineMode&&s.n>=3?'<div class="between walkChoice"><b>미니게임</b>'+pills('steering',[1,0],['자동 이동','직접 이동'],+(s.autoWalk!==false))+'</div>'+btn('mode','각자 폰으로 · 방 번호로 모이기 ›','phoneLink',1):'')+
  btn(onlineMode?'createRoom':'start',onlineMode?'방 만들기':'맵 고르기 ›','primary major')+(onlineMode?join:'')+option+
  '<div class="actions">'+btn('practice','미니게임만 하기','soft')+btn('book','주사위 도감','soft',0)+btn('help','게임 방법','soft')+'</div></section></main>';stageCast()
 }
@@ -4578,7 +4933,9 @@ function beginLocal(practice=-1){
 }
 function startLocal(){
  const s=settings;saveName();localStep='';closePop();
- accept(makeGame(s.names,onlineMode?1:s.n,s.rounds,rand(),s.faces,s.practice,s.map),true)
+ const next=makeGame(s.names,onlineMode?1:s.n,s.rounds,rand(),s.faces,s.practice,s.map);
+ if(next.n>=3)next.autoWalk=s.autoWalk!==false;
+ accept(next,true)
 }
 function changeSeat(cmd,k){
  if(net||localStep!=='cast')return;
@@ -4657,7 +5014,7 @@ function pickScreen(){
  stageCast()
 }
 function help(){
- pop('스타를 제일 많이 모으면 우승!','<div class="guide"><b>① 캐릭터를 눌러 순서 정하기</b><p>순서는 모두 기본 주사위 2개(1~6)로 정해. 합이 크면 먼저 출발해. 내 차례에 기본 주사위(숫자키 1)나 캐릭터 주사위(숫자키 2)를 골라. 화면이나 스페이스바로 쳐! 말판에 표시된 도착 칸을 보고 갈림길에서 같은 번호를 골라. 상단 얼굴을 누르면 최근 주사위 결과를 볼 수 있어. 분홍 발바닥 칸에 딱 멈추면 동료 뽑기! 최대 두 마리와 함께 다니고, 동료 주사위도 쓸 수 있어.</p><b>② 가방은 두 칸, 한 번에 하나!</b><p>줄무늬 매점을 지나면 살 수 있어. 다음 내 차례부터 주사위를 꺼내기 전에 써. 지도에서 섬 전체를 볼 수 있고, 급행섬은 보라색 문으로 건너뛸 수도 있어.</p><b>③ 스타가 쌀 때 무료로 찜!</b><p>차례가 넘어올 때 스타 기본값이 16~26코인 안에서 바뀌어. 주사위를 쳐도 그 값 그대로야. 찜한 가격과 지금 가격 중 싼 쪽으로 사. 누가 스타를 사면 모두의 찜이 풀리고 다음 차례에 최대 2코인 올라. 시세 아이템은 바로 적용돼. 마지막 3라운드에 스타가 없으면 내 차례에 출장 스타를 최대 10코인에 살 수 있어. 마지막 라운드에는 모자라면 가진 코인만 내도 돼. 최소 1코인이 필요해.</p><b>④ 2~6명이 함께!</b><p>혼자 시작하면 AI 5명과 겨뤄. 두 명부터는 참가한 사람끼리만 돌아가며 주사위를 쳐. 미니게임은 짝이 모자랄 때만 AI가 잠깐 도와줘. 파랑 +3, 빨강 −3, 초록 +6, 노랑은 깜짝 사건! 검정 칸은 감사팀장이 5코인(막판 최대 12코인)을 다른 친구에게 줘. 복사기는 친구의 아이템을 복사하고 원본을 남겨. 보라색 ⇄ 칸에서는 무작위로 자리를 바꿔. 한 판에서 24종 중 같은 종목은 한 번만 나와. 매 라운드 18초 미니게임에서 이기면 5코인, 지면 1코인. 1 대 다수에서는 1등이 혼자 도전해. 협동 성공 시 다음 라운드에 모두 3코인 할인! 노랑 칸에서 열리는 돌발 경기는 승리 팀만 4코인이야.</p><b>⑤ 마지막 3라운드는 파랑·빨강 두 배!</b><p>꼴찌는 막차 택시를 받아. 감사팀장이 스타를 옮기거나 값을 올릴 수도 있어! 연말 주주총회에서 두 부문을 뽑아 각각 스타 하나를 더 줘. 스타가 같으면 남은 코인으로 정해.</p></div>'+btn('close','알겠어!','primary major'))
+ pop('스타를 제일 많이 모으면 우승!','<div class="guide"><b>① 캐릭터를 눌러 순서 정하기</b><p>순서는 모두 기본 주사위 2개(1~6)로 정해. 합이 크면 먼저 출발해. 내 차례에 기본 주사위(숫자키 1)나 캐릭터 주사위(숫자키 2)를 골라. 화면이나 스페이스바로 쳐! 말판에 표시된 도착 칸을 보고 갈림길에서 같은 번호를 골라. 상단 얼굴을 누르면 최근 주사위 결과를 볼 수 있어. 분홍 발바닥 칸에 딱 멈추면 동료 뽑기! 최대 두 마리와 함께 다니고, 동료 주사위를 빌릴 수도 있어. 한 마리당 매번 +1~2칸! 순서 정하기와 숫자를 고르는 조작 주사위는 예외야.</p><b>② 가방은 두 칸, 한 번에 하나!</b><p>줄무늬 매점을 지나면 살 수 있어. 다음 내 차례부터 주사위를 꺼내기 전에 써. 지도에서 섬 전체를 볼 수 있고, 급행섬은 보라색 문으로 건너뛸 수도 있어.</p><b>③ 스타가 쌀 때 무료로 찜!</b><p>차례가 넘어올 때 스타 기본값이 16~26코인 안에서 바뀌어. 주사위를 쳐도 그 값 그대로야. 찜한 가격과 지금 가격 중 싼 쪽으로 사. 누가 스타를 사면 모두의 찜이 풀리고 다음 차례에 최대 2코인 올라. 시세 아이템은 바로 적용돼. 마지막 3라운드에 스타가 없으면 내 차례에 출장 스타를 최대 10코인에 살 수 있어. 마지막 라운드에는 모자라면 가진 코인만 내도 돼. 최소 1코인이 필요해.</p><b>④ 2~6명이 함께!</b><p>혼자 시작하면 AI 5명과 겨뤄. 두 명부터는 참가한 사람끼리만 돌아가며 주사위를 쳐. 미니게임은 짝이 모자랄 때만 AI가 잠깐 도와줘. 파랑 +3, 빨강 −3, 초록 +6, 노랑은 깜짝 사건! 검정 칸에서는 감사팀장이 내 코인 5개를 다른 친구에게 줘. 회식비 청구서로 고른 친구의 코인을 5~10개 가져올 수 있어. 복사기는 친구의 아이템을 복사하고 원본을 남겨. 보라색 ⇄ 칸에서는 무작위로 자리를 바꿔. 한 판에서 24종 중 같은 종목은 한 번만 나와. 매 라운드 18초 미니게임에서 이기면 5코인, 지면 1코인. 1 대 다수에서는 1등이 혼자 도전해. 협동 성공 시 다음 라운드에 모두 3코인 할인! 노랑 칸에서 열리는 돌발 경기는 승리 팀만 4코인이야.</p><b>⑤ 마지막 3라운드는 파랑·빨강 두 배!</b><p>꼴찌는 막차 택시를 받아. 가방에서 30코인을 내고 고른 친구의 스타 1개를 가져올 수 있어. 한 판에 한 번이고 그 차례의 아이템 사용을 대신해. 스타를 뺏긴 사람은 그 라운드 동안 보호돼. 마지막 라운드는 룰렛으로 모두의 인수 가격을 정해! 검정 칸은 감사 룰렛으로 변해. 벌금, 스타 이사, 가격 상승, 꼴찌에게 스타 1개 전달 중 하나야. 보낼 수 없을 때는 구제금 6코인이 나와. 연말 주주총회에서 두 부문을 뽑아 각각 스타 하나를 더 줘. 스타가 같으면 남은 코인으로 정해.</p></div>'+btn('close','알겠어!','primary major'))
 }
 function menu(){
  if(net)return onlineMenu();
@@ -4672,7 +5029,7 @@ function practiceMenu(){
  pop('미니게임 고르기 · '+games().length+'종','<p>'+(onlineMode?'혼자서 AI 5명과 연습해. 친구들과 하려면 온라인 방을 만들고 대기실에서 미니게임을 골라.':settings.n===1?'AI 5명과 연습해.':settings.n+'명이 함께해. 짝이 모자라면 AI가 도와줘.')+'</p>'+gameShelf('quick'),'practice')
 }
 function toolbar(g,title=''){
- return '<header><b class="logo">★ <span>망해라 주식회사</span></b><b class="round">'+(title||('라운드 '+round(g)+' / '+g.total))+'</b><div class="tool">'+(net?btn('who',net.code,'sub'):btn('fast',speed===1?'1배속':'2배속','sub'))+btn('menu','메뉴','sub')+'</div></header>'
+ return '<header><b class="logo" data-island="'+islands[g.map]+'">★ <span>망해라 주식회사</span></b><b class="round">'+(title||('라운드 '+round(g)+' / '+g.total))+'</b><div class="tool">'+(net?btn('who',net.code,'sub'):btn('fast',speed===1?'1배속':'2배속','sub'))+btn('menu','메뉴','sub')+'</div></header>'
 }
 function hostButton(text){return host()?btn('next',text,'primary major'):'<p>방장이 다음으로 넘어가면 시작해.</p>'}
 function standings(g){
@@ -4685,13 +5042,15 @@ function choices(g){
  let line=g.msg||(p.half?'다음 스타 반값! ':'')+'스타까지 '+dist(g,p)+'칸 · 찜하면 값이 올라도 이 가격!';
  if(g.phase==='roll'&&p.hold)line='찜한 값 '+p.hold+'코인 · 더 싸지면 싼 값으로!';
  if(visitAvailable(g,p)&&p.cash<visitFee(g,p))line=round(g)===g.total?'첫 스타를 사려면 1코인이 필요해.':'출장 스타까지 '+(visitFee(g,p)-p.cash)+'코인! 다음 차례에도 살 수 있어.';
- if(g.phase==='hit')line=(g.plus?'킥보드 +3칸 · ':'')+(active?'화면을 누르거나 스페이스바로 쳐!':rollLabel(p,dieChoice(g,p))+' 준비 중');
+ if(g.phase==='hit')line=(!g.fixed&&p.allies.length?'동료도 각자 +1~2칸! ':'')+(g.plus?'킥보드 +3칸 · ':'')+(active?'화면을 누르거나 스페이스바로 쳐!':rollLabel(p,dieChoice(g,p))+' 준비 중');
  if(g.phase==='roll'&&g.used)line=g.msg+(g.fixed?' · '+g.fixed+'칸':g.plus?' · +3칸':'');
  if(g.phase==='star'&&p.cash<cost)line='스타를 사려면 '+(cost-p.cash)+'코인이 더 필요해.';
  else if(g.phase==='star')line=(cost<price(g)?'할인으로 '+(price(g)-cost)+'코인 절약! ':'')+'지갑에 '+p.cash+'코인이 있어.';
  if(g.phase==='star')line+=' · '+(g.left?'남은 길 → ':'도착 ')+previewPath(g,p);
  if(g.phase==='fork')line='번호를 보고 도착할 칸을 골라!';
- if(busy)line=g.motion?.join!=null?'동료를 뽑고 있어!':g.motion?.bought?'★ '+g.motion.paid+'코인에 구매!':g.motion?.die?'주사위를 쳤어!':'이동 중…';
+ if(!busy&&g.phase==='act'&&g.incident?.draw!=null)line='감사팀장이 룰렛을 돌려!';
+ if(!busy&&g.phase==='roll'&&canRaid(g,p)&&!g.msg)line='가방에서 ★ 스타 뺏기! · '+raidFee(g)+'코인';
+ if(busy)line=g.motion?.item===2?'택시로 스타 앞으로!':g.motion?.transfer?'거래 중…':g.motion?.join!=null?'동료를 뽑고 있어!':g.motion?.bought?'★ '+g.motion.paid+'코인에 구매!':g.motion?.die?'주사위를 쳤어!':'이동 중…';
  const d=p.lastDie;
  const showRoll=d?.turn===g.turn&&g.roll>0;
  const label=busy&&g.motion?.die?'':showRoll?rollReadout(p,d):g.roll>0?'총 '+g.roll+'칸':'';
@@ -4705,7 +5064,7 @@ function choices(g){
  else if(g.phase==='shop')commands=btn('buy','그냥 갈래','navy',-1);
  else if(g.phase==='fork')commands=branches(g,p).map((v,k)=>{
   const n=1+travel(g,v,p.pos);
-  return btn('path',(k?'② ':'① ')+(k?(g.map===1&&gateAt(p.pos)?'급행문':'다리'):'큰길')+' · ★ '+n+'칸<small>'+'도착 '+previewPath(g,p,v)+'</small>','path p'+k+(n===dist(g,p)?' closest':''),v)
+  return btn('path',(k?'② ':'① ')+(k?(g.map===1&&gateAt(p.pos)?'급행문':'다리'):'큰길')+' · ★ '+n+'칸<small>'+previewPath(g,p,v)+'</small>','path p'+k+(n===dist(g,p)?' closest':''),v)
  }).join('');
  else if(g.phase==='star')commands=btn('star','지나갈래','soft',0)+btn('star','★ '+cost+'코인에 사기','primary',1,p.cash<cost);
  else if(g.phase==='act')commands=btn('finish',g.motion?.join!=null?'같이 가자!':g.flash?'돌발 경기!':'다음으로 ›','primary big');
@@ -4724,7 +5083,7 @@ function finalView(g){
  let f=g.final,first=f.rows.filter(r=>r.rank===1);
  return '<section class="card final"><div class="confetti" aria-hidden="true">'+ids(32).map(i=>'<i style="left:'+(i*37%100)+'%;animation-delay:'+((i*71%127)/100)+'s;background:'+colors[i%6]+'"></i>').join('')+'</div><div class="win"><div>'+first.map(p=>pic(p.id)).join('')+'</div><div><small>연말 주주총회 · 최종 정산</small><h2>'+first.map(p=>nm(p.id)).join(' · ')+' '+(first.length>1?'공동 ':'')+'우승!</h2></div></div>'+
  '<div class="awards">'+f.awards.map(a=>'<div><b>★ '+a.title+' · '+a.desc+'</b><div>'+a.ids.map(nm).join(', ')+' +1</div></div>').join('')+'</div>'+
- '<div class="results"><div><b>순위</b><b>이름</b><b>구매 + 상</b><b>최종 스타</b><b>절약</b><b>코인</b></div>'+
+ '<div class="results"><div><b>순위</b><b>이름</b><b>보유 + 상</b><b>최종 스타</b><b>절약</b><b>코인</b></div>'+
  f.rows.map(p=>'<div class="resultRow '+(p.rank===1?'top':'')+'"><b>'+p.rank+'</b><b>'+pic(p.id)+nm(p.id)+'</b><span>'+p.stars+' + '+p.extra+'</span><b>★ '+p.total+'</b><span>'+p.saved+'</span><b>'+p.money+'</b></div>').join('')+'</div>'+
  '<p>스타가 같을 땐 남은 코인이 많은 순이야.</p>'+act(btn('scores','라운드 기록','soft'),net?(host()?btn('again','대기실로','primary'):btn('quitRoom','나가기','primary')):btn('leave','처음으로','soft')+btn('again','한 판 더','primary'))+'</section>'
 }
@@ -4737,7 +5096,7 @@ function stopMotion(){
 }
 function endMotion(rev){
  if(rev!==serial)return;
- busy=false;ani=null;renderScreen();auto()
+ busy=false;ani=null;renderScreen();playReveal(game);auto()
 }
 function renderScreen(){
  if(!game)return;
@@ -4758,7 +5117,7 @@ function auto(){
  const g=game,rev=serial;
  if(g.phase==='act'){
    if(g.motion?.join!=null&&actor(g)<g.n)return;
-   timer=setTimeout(()=>{if(rev!==serial||game!==g||busy)return;if(overlayType){auto();return}submit({kind:'finish'})},(g.motion?.join!=null?2950:g.incident?3100:actor(g)>=g.n?1130:1960)/speed)
+   timer=setTimeout(()=>{if(rev!==serial||game!==g||busy)return;if(overlayType){auto();return}submit({kind:'finish'})},(g.motion?.join!=null?2950:g.incident?.draw!=null?Math.max(4300,3550*speed):g.incident?3100:actor(g)>=g.n?1130:1960)/speed)
  }else if(phases.includes(g.phase)&&actor(g)>=g.n){
    timer=setTimeout(()=>{if(rev===serial&&game===g&&!busy)(overlayType?auto():submit(botAction(g)))},(g.phase==='roll'?690:g.phase==='hit'?990:g.phase==='shop'?1600:1100)/speed)
  }
@@ -4776,7 +5135,7 @@ function accept(next,initial=false){
   busy=true;renderScreen();sfx(next.motion.bought?3:1);animateMove(next,next.motion)
  }else{
   if(!keep&&['reward','end','star'].includes(next.phase))sfx(3);
-  renderScreen();auto()
+  renderScreen();if(!initial)playReveal(game);auto()
  }
 }
 function commit(next){
@@ -4807,7 +5166,7 @@ function handle(cmd,i=0){
  if(cmd==='menu'){if(!trial||trial.warm){clearHeld();menu()}return}
  if(cmd==='fast'){if(!busy){speed=speed===1?2:1;renderScreen();auto()}return}
  if(cmd==='leave'&&!net){if(localStep)saveName();home();return}
- if(!game&&!net&&['face','humans','length','mode','practice','quick','localGo','start','resume','createRoom','enterRoom','invited','resumeRoom'].includes(cmd)){
+ if(!game&&!net&&['face','humans','steering','length','mode','practice','quick','localGo','start','resume','createRoom','enterRoom','invited','resumeRoom'].includes(cmd)){
   let set=settings;codeDraft=$('code')?.value||codeDraft;saveName();
   if(['mode','createRoom','enterRoom','invited','resumeRoom'].includes(cmd)){enterUi(cmd,i);return}
   if(cmd==='face'){
@@ -4816,7 +5175,7 @@ function handle(cmd,i=0){
    const a=[...facesAll().filter(v=>v!==i)];for(let j=1;j<6;j++)set.names[j]=people[a[j-1]];
    setLocal('party.face',i)
   }
-  if(cmd==='humans')set.n=i;if(cmd==='length')set.rounds=i;
+  if(cmd==='steering')set.autoWalk=i===1;if(cmd==='humans')set.n=i;if(cmd==='length')set.rounds=i;
   if(cmd==='start'){beginLocal();return}
   if(cmd==='quick'){beginLocal(i);return}
   if(cmd==='localGo'&&localStep==='cast'){rehearsal=i===1;startLocal();return}
@@ -4826,7 +5185,7 @@ function handle(cmd,i=0){
  }
  if(net&&['pickRoom','miniRoom','rematch','roomStart','exitNow','quitRoom','kick','who','force','share','retryNet','ready','again'].includes(cmd)){if(!trial||trial.warm)netCommand(cmd,i);return}
  if(!game)return;
- if(cmd==='again'&&!net){accept(makeGame(game.p.map(p=>p.name),game.n,game.total,rand(),game.p.map(p=>p.face),game.practice,game.map),true);return}
+ if(cmd==='again'&&!net){const next=makeGame(game.p.map(p=>p.name),game.n,game.total,rand(),game.p.map(p=>p.face),game.practice,game.map);next.autoWalk=!!game.autoWalk;accept(next,true);return}
  if(cmd==='orderHit'&&game.phase==='order'&&i>=0&&i<game.n&&(!net||me===i)){
    if(game.throws[i]||net?.pending)return;
    const id=game.stamp,ack=()=>{if(game?.phase==='order'&&game.stamp===id&&!game.throws[i])submit({kind:cmd,k:i,stamp:id})};
@@ -4859,6 +5218,9 @@ function handle(cmd,i=0){
  if(cmd==='liftDie'){closePop();return submit({kind:'lift',dice:i})}
  if(cmd==='chooseDie'){closePop();return submit({kind:'chooseDie',k:i})}
  if(cmd==='bag'){bagMenu();return}
+ if(cmd==='raidMenu')return pickRival(true);
+ if(cmd==='pickRaid'||cmd==='collect')return confirmRival(cmd==='pickRaid',i);
+ if(cmd==='raidNow'||cmd==='takeNow'){closePop();return submit(cmd==='raidNow'?{kind:'raid',q:i}:{kind:'item',k:8,q:i})}
  if(cmd==='use'){useItem(i);return}
  if(cmd==='swapWith'||cmd==='spy'||cmd==='fix'){closePop();submit({kind:'item',k:cmd==='spy'?6:cmd==='swapWith'?7:1,q:i});return}
  if(cmd==='roll'&&game.phase==='hit')return submit({kind:'roll',dice:game.dieKey});
@@ -4908,7 +5270,8 @@ function showLanes(t,s,tr){
  for(let [j,o] of s.orders.entries()){
   let mark=$('lane'+j);if(!mark)continue;
   const sender=s.person[o.from],catcher=s.person[o.to],target=o.life>=0?catcher:sender;
-  const text=o.wait>0?'교대':o.life<0?(o.pack===1?'A 상자':'B 편지'):o.life>=.74?'A 받기!':o.x<o.lane?'← 왼쪽':'오른쪽 →';
+  const ctrl=j=>t.local.includes(target.i)?keyName(t.local.indexOf(target.i),j)+' ':'';
+  const text=o.wait>0?'교대':o.life<0?(o.pack===1?ctrl(0)+'상자':ctrl(1)+'편지'):o.life>=.74?ctrl(0)+'받기!':o.x<o.lane?'← 왼쪽':'오른쪽 →';
   mark.textContent=text;
   mark.className='laneHint '+(o.life>=.74?'bright':'');
   let [x,y]=tr.at(o.lane,0,target.z<0?-1.51:1.73);
@@ -4922,27 +5285,28 @@ function extraDraw(t,s,tr){
  const a=s.person,solo=t.local.length===1,k=s.k,p=a[t.local[0]],b=$('extraStrip');
  if(!b)return;
  let say='',lit=false;
- if(k===13){say=['달려! A 꾹','손 떼!','멈춰!'][s.light];lit=!s.light}
- if(k===14&&solo){lit=s.boats[p.g].who===p.i;say=lit?'내 차례 · A':'짝꿍 차례'}
+ if(k===13){say=[solo?'달려! Z 꾹':'달리기 꾹!','손 떼!','멈춰!'][s.light];lit=!s.light}
+ if(k===14&&solo){lit=s.boats[p.g].who===p.i;say=lit?'내 차례 · Z':'짝꿍 차례'}
  if(k===15)say='깃발을 당겨!　깃발 3점 · 끝날 때 우세 +1점';
- if(k===16&&solo)say=p.g?'↑ ↓ 조준　·　A 슛':'막으면 1점　·　A 넓게';
+ if(k===16&&solo)say=p.g?'↑ ↓ 조준　·　Z 슛':'막으면 1점　·　Z 넓게';
  if(k===17&&solo)say=p.hook==='line'?'잡기 '+Math.round(100*p.windup/1.37)+'%':p.hook==='bite'?'지금 낚아!':'찌를 지켜봐';
  if(k===19)say='불 끄기　'+s.score[0]+' / '+coopGoal(k,a.length);
  if(k===20)say='초록 칸에서 멈춰!';
  if(k===21)say='지금 '+s.rate+'점'+(solo?(p.buy?'　산 값 '+p.buy:'　한 주 살 수 있어'):'');
- if(k===22){let q=s.dots[0];say=q?(q.high?'높다! B 꾹':'낮다! A 점프'):'낮은 빔은 A · 높은 빔은 B';if(solo&&!p.g)say='낮게 A　·　높게 B　·　맞히면 2점'}
+ if(k===22){let q=s.dots[0];say=solo?(q?(q.high?'높다! X 꾹':'낮다! Z 점프'):'낮은 빔은 Z · 높은 빔은 X'):'낮으면 점프 · 높으면 숙이기';if(solo&&!p.g)say='낮게 Z　·　높게 X　·　맞히면 2점'}
  if(k===23)say=(s.roundNo+1)+' / 5　·　'+(s.clock>=2.49?'결과':solo&&p.sent?'어디까지 갈까?':'노란 원을 맞춰!');
  b.textContent=s.t<0?'':say;b.classList.toggle('glow',lit);
  for(let q of a){
   let el=$('tip8'+q.i);if(!el)continue;
   let label='',bright=false,red=false;
   let x=q.x,z=q.z,y=2.34,local=t.local.includes(q.i);
-  if(k===14&&s.boats[q.g].who===q.i){x+=x>6?-2.78:2.78;y=0;label='A';bright=true}
-  if(k===15){label=q.need===1?'A':'B';y=0;z=q.g?2.69:-3.08;bright=q.need===1}
+  const key=j=>local?keyName(t.local.indexOf(q.i),j):'';
+  if(k===14&&s.boats[q.g].who===q.i){x+=x>6?-2.78:2.78;y=0;label=key(0)||'!';bright=true}
+  if(k===15){label=key(q.need===1?0:1);y=0;z=q.g?2.69:-3.08;bright=q.need===1}
   if(k===16&&q.g&&local){x=-6.74;z=q.aim;y=.4;label=solo?'◎':q.i+1+'P';bright=!q.skill}
   if(k===17&&local){
     x=2.3;y=.07;red=q.hook==='line'&&q.tension>.74;
-    label=q.hook==='wait'?'기다려':q.hook==='bite'?'A 낚아!':(red?'쉬어 ':'B 감아 ')+Math.round(q.tension*100)+'%';bright=q.hook==='bite'
+    label=q.hook==='wait'?'기다려':q.hook==='bite'?key(0)+' 낚아!':(red?'쉬어 ':key(1)+' 감아 ')+Math.round(q.tension*100)+'%';bright=q.hook==='bite'
   }
   if(k===19&&local){y=.05;z+=.99;label='물 '+Math.ceil(q.tank*100)+'%';red=q.tank<.2;bright=q.refill}
   if(k===21&&q.buy){label=q.buy+'에 삼';z+=1.32;y=.03}
@@ -4962,8 +5326,13 @@ const actionCodes=[
  ['Numpad7','Numpad9','Numpad1','Numpad3'],['Digit1','Digit2','Digit3','Digit4']
 ];
 const buttonsOnly=k=>[3,13,14,15,17,20,21,22,23].includes(k);
-const faceKeys=['A','B','X','Y'];
-function keyName(i,j){return actionCodes[i][j].replace('Numpad','패드').replace('Digit','').replace('Key','')}
+const pairKeys=['KeyU','KeyI','KeyO','KeyP'];
+const duoLocal=()=>!net&&game?.n===2;
+const shortKeys=[actionCodes[0],pairKeys,['KeyQ','KeyW','KeyE','KeyR'],['KeyH','KeyJ','KeyK','KeyL'],['KeyA','KeyS','KeyD','KeyF'],['Digit7','Digit8','Digit9','Digit0']];
+const sharedKeys=()=>!net&&game?.n>=3&&game.autoWalk;
+const actionRow=n=>sharedKeys()?shortKeys[n]:duoLocal()&&n===1?pairKeys:actionCodes[n];
+const padIndex=n=>duoLocal()?1-n:n;
+function keyName(i,j){return actionRow(i)[j].replace('Numpad','N').replace('Digit','').replace('Key','')}
 function moves(k,g){
  return [g?['회피','반격']:['돌진'],['상자','편지'],['넓게','십자'],['','','',''],['받기','스매시'],['손뼉'],['슛','패스'],['충격파'],['점프','우산'],['돌진','제동'],['꾹 누르기'],['뛰어넘기'],g?['반사']:['도장'],
  ['달리기'],['젓기'],['당겨','당겨'],g?['슛']:['펼치기'],['낚기','감기'],['던지기','방패'],['뿌리기','물 충전'],['멈춰'],['사기','팔기'],g?['점프','숙이기']:['낮게','높게'],['힘 모으기']][k]
@@ -4972,9 +5341,9 @@ function actionBar(g,locals){
  const k=g.mini.kind,multi=locals.length>1;
  return locals.map((i,n)=>{
   let side=team(g.mini,i),buttons=k===6&&g.p.length===2?['슛']:moves(k,side),player=(multi?(i+1)+'P ':'')+nm(i);
-  let pad='<div class="stick" id="pad'+i+'"><i id="stick'+i+'">'+pic(i)+'</i><div><b>'+player+'</b><span>'+(buttonsOnly(k)?'버튼만':multi?padNames[i]:'<span class="keyboardHint">방향키 · WASD · </span>드래그')+'</span></div></div>';
-  return '<div class="padGroup '+(buttonsOnly(k)?'onlyKeys':'')+'" style="--side:'+teamPaint[side]+'">'+pad+
-   buttons.map((move,j)=>'<button type="button" class="moveKey k'+j+'" id="move'+i+'x'+j+'" aria-label="'+(multi?(i+1)+'P ':'')+faceKeys[j]+' '+move+' '+keyName(n,j)+'"><em>'+faceKeys[j]+'</em><span>'+(move?'<b>'+move+'</b>':'')+'<kbd>'+keyName(n,j)+'</kbd></span><i></i></button>').join('')+'</div>'
+  let pad='<div class="stick" id="pad'+i+'"><i id="stick'+i+'">'+pic(i)+'</i><div><b>'+player+'</b><span>'+(buttonsOnly(k)?'버튼만':sharedKeys()?'자동 이동':multi?padNames[padIndex(n)]:'<span class="keyboardHint">방향키 · WASD · </span>드래그')+'</span></div></div>';
+  return '<div class="padGroup '+(buttonsOnly(k)||sharedKeys()?'onlyKeys':'')+'" style="--side:'+teamPaint[side]+'">'+pad+
+   buttons.map((move,j)=>'<button type="button" class="moveKey k'+j+'" id="move'+i+'x'+j+'" aria-label="'+(multi?(i+1)+'P ':'')+keyName(n,j)+' '+move+'"><em>'+keyName(n,j)+'</em><span>'+(move?'<b>'+move+'</b>':'')+'</span><i></i></button>').join('')+'</div>'
  }).join('')
 }
 function controls(t){
@@ -4987,7 +5356,7 @@ function controls(t){
 }
 function sample(t,i,n){
  let c=t.controls[i],bits=c.joy;
- actionCodes[n].forEach((code,j)=>{if(t.keys.has(code))bits|=1<<j});
+ actionRow(n).forEach((code,j)=>{if(t.keys.has(code))bits|=1<<j});
  if(!n&&t.keys.has('Space'))bits|=1;
  for(let a of t.touches.values())if(a.i===i)bits|=1<<a.j;
  const edges=bits&~c.down;
@@ -5035,7 +5404,7 @@ function readKeys(t,s){
  if(!t.controls)return;
  if(s.k===3&&t.beatEl){
   const p=s.person[t.local[0]],multi=t.local.length>1,done=s.resolved,live=s.beat>=.85&&!done;
-  let line=done?(s.sync>=syncGoal(s.person.length)?'방어 성공!':'아깝다!'):live?(multi?'다 같이 '+faceKeys[s.cue]+' !':p.reply?(p.reply>0?'성공!':'다음 기회에'):'지금 '+faceKeys[s.cue]+'  ·  '+keyName(0,s.cue)):'준비';
+  let line=done?(s.sync>=syncGoal(s.person.length)?'방어 성공!':'아깝다!'):live?(multi?'다 같이 빛나는 버튼!':p.reply?(p.reply>0?'성공!':'다음 기회에'):'지금 '+keyName(0,s.cue)+'!'):'준비';
   t.beatEl.textContent=s.t<0?'':line+(s.t>=0?'　'+s.sync+'/'+s.person.length:'');
   t.beatEl.className='beatText '+(live?'lit':'')
  }
@@ -5075,14 +5444,15 @@ const controllerSeats=g=>net?[me]:ids(g.n);
 const ruleFor=(k,n=game.p.length)=>rules[k].replace('5명이 맞히면',syncGoal(n)+'명이 맞히면').replace('작은 채 5명','작은 채 '+(n-1)+'명').replace('18명이 탈출하면','누적 '+coopGoal(10,n)+'회 탈출하면').replace('20개를 꺼',coopGoal(19,n)+'개를 꺼').replace('친구가 앞에 있으면 패스해.',n===2?'직접 공을 몰고 가!':'친구가 앞에 있으면 패스해.');
 const scoreLabel=(k,j,v)=>k===19?'진화 '+v+' / '+coopGoal(k,game.p.length):k===13||k===14?v+'m':k===10?'탈출 '+v+' / '+coopGoal(k,game.p.length):k===7?'금고 ♥ '+v:k===3?'방어 '+v+' / 4':v+(['','','칸','','','','골'][k]||'점');
 function mission(k,g){
- if(k===16)return g?'위아래로 조준하고 A로 슛! 공이 차면 또 쏠 수 있어.':'위아래로 움직여 공을 막아! A로 잠깐 팔을 넓게 펼쳐.';
- if(k===22)return g?'낮은 노란 선에는 점프! 높은 보라 선에는 꾹 숙여.':'A로 낮게, B로 높게! 닿은 직원마다 2점이야.';
+ if(k===16)return g?'위아래로 조준하고 Z로 슛! 공이 차면 또 쏠 수 있어.':'위아래로 움직여 공을 막아! Z로 잠깐 팔을 넓게 펼쳐.';
+ if(k===22)return g?'낮은 노란 선에는 점프! 높은 보라 선에는 꾹 숙여.':'Z로 낮게, X로 높게! 닿은 직원마다 2점이야.';
  if(k===0)return g?'잡히기 직전 반격하면 2점! 빨간 돌진선은 옆으로 피해.':'직원을 잡으면 1점! 반격하는 직원은 피해서 돌진해.';
  if(k===4)return (g?'작은 채로 오른쪽을 지켜!':'왕라켓 혼자 왼쪽을 지켜!')+' 원이 초록일 때 받아쳐. 방향키로 조준!';
  if(k===12)return g?'원 안에서 도장이 찍힐 때 반사하면 2점!':'직원을 조준하고 도장을 찍어. 한 명당 1점!';
  if(k===6)return g?'왼쪽 파란 골대로 슛! ←':'오른쪽 분홍 골대로 슛! →';
  return ruleFor(k)
 }
+const multiRule=k=>(sharedKeys()&&k===16?'조준점이 움직여! 공격은 슛, 골키퍼는 팔을 펼쳐.':sharedKeys()&&k===1?'주문에 맞춰 보내고, 초록 원에서 받아!':ruleFor(k)).replaceAll('Z','첫 버튼').replaceAll('X','둘째 버튼').replaceAll('버튼로','버튼으로').replaceAll('버튼를','버튼을');
 let rouletteKey='';
 function warmScore(k,j){
  return format(k)===4?nm(game.mini.groups[j][0]):teamTitle(k,j)
@@ -5101,9 +5471,9 @@ function warmMarkup(g){
  const show=rouletteKey!==trialKey(g)&&g.practice<0&&!reduced();
  rouletteKey=trialKey(g);
  const multi=locals.length>1;
- const title=(f===0&&g.practice<0?'<small>1등 '+nm(m.groups[0][0])+' 대 '+(g.p.length-1)+'명</small>':'')+(multi?ruleFor(k):mission(k,team(m,locals[0])));
+ const title=(f===0&&g.practice<0?'<small>1등 '+nm(m.groups[0][0])+' 대 '+(g.p.length-1)+'명</small>':'')+(multi?multiRule(k):mission(k,team(m,locals[0])));
  return '<section class="rehearsal"><div class="warmMain"><div class="miniTitle"><span class="badge">'+(m.flash?'돌발 · ':'')+modeName(f,g.p.length)+' · '+(miniSeconds[k])+'초</span><h2>'+miniNames[k]+'</h2></div><div class="matchArea"><div id="pitch"></div>'+indicators+(k>=13?extraPanel(k):'')+(k===1?ids(m.groups.length).map(j=>'<b id="lane'+j+'" class="laneHint"></b>').join(''):'')+(k===3?'<strong id="beatText" class="beatText"></strong>':'')+'<span class="practiceTag">연습 중</span><span id="countdown"></span></div><div class="warmHUD">'+hud+'</div><div class="sticks '+(locals.length>3?'many':'')+'">'+chips+'</div></div>'+
- '<aside><h3>'+title+'</h3><div class="roster '+(f===4?'ffa':'')+'">'+roster+'</div><p>'+(multi?'각자 표시된 키나 화면 버튼을 써 봐.':buttonsOnly(k)?'움직일 필요 없어. 화면 버튼이나 표시된 키를 눌러.':'드래그로 이동하고 버튼을 눌러 봐!')+'</p>'+
+ '<aside><h3>'+title+'</h3><div class="roster '+(f===4?'ffa':'')+'">'+roster+'</div><p>'+(sharedKeys()?'이동은 자동! 내 번호 아래 버튼만 눌러 봐.':multi?'각자 표시된 키나 화면 버튼을 써 봐.':buttonsOnly(k)?'움직일 필요 없어. 화면 버튼이나 표시된 키를 눌러.':'드래그로 이동하고 버튼을 눌러 봐!')+'</p>'+
  (net?'<small>준비한 친구 '+m.submitted.slice(0,g.n).filter(Boolean).length+' / '+g.n+'명</small>':'')+
  btn('challenge',net?(m.submitted[me]?'친구 기다리는 중…':'준비 완료!'):'본게임 시작!','primary major','',net&&(!net.live||!!net.pending||m.submitted[me]))+
  (g.practice>=0&&!net?act(btn('practiceExit','종목 바꾸기','soft'),f===0?btn('swapRole','역할 바꾸기','blue'):''):'')+'</aside></section>'+(show?reel(g):'')
@@ -5133,12 +5503,36 @@ function miniView(g){
  const winners=m.winners.flatMap(j=>m.groups[j]);
  return '<section class="card challenge payoutCard">'+(winners.length?sparks():'')+'<span class="badge">'+modeName(f,g.p.length)+' · '+miniNames[k]+'</span><h2>'+title+'</h2>'+stageLine(g,winners,{dim:true})+'<p class="rule">'+line+'</p><div class="bonusGrid">'+m.groups.map((t,j)=>'<div style="--side:'+teamPaint[j]+'"><b>'+warmScore(k,j)+' · '+scoreLabel(k,j,m.totals[j])+'</b><span>+'+m.pay[t[0]]+'코인</span></div>').join('')+'</div>'+controls+'</section>'
 }
+// A crowded keyboard needs room only for the action keys. Steering never writes a button bit.
+function sharedSteering(s,i){
+ const p=s.person[i],k=s.k;
+ if(s.t<0||buttonsOnly(k))return [0,0];
+ const unit=(x,z)=>{const n=Math.max(.85,Math.hypot(x,z));return [x/n,z/n]};
+ if(k===16){
+   if(p.g)return [0,Math.cos(s.t*1.9+i)*.98];
+   const closest=s.dots.reduce((a,b)=>!a||b.x<a.x?b:a,null);
+   return [0,closest&&closest.x<.5?clampNum(closest.to-p.z,-.56,.56):clampNum(-p.z,-.3,.3)]
+ }
+ if(k===18)return unit((p.g?1:-1)*(5+Math.sin(s.t*1.52+i)*2.8)-p.x,(p.j-(s.groups[p.g].length-1)/2)*2.85+Math.cos(3*s.t+i)*1.6-p.z);
+ if(k===19){
+   const dist=f=>Math.hypot(f.x-p.x,f.z-p.z);
+   const cost=f=>dist(f)+s.person.filter(q=>q!==p&&q.jet===f.id).length*3;
+   const q=s.dots.reduce((a,b)=>!a||cost(b)<cost(a)?b:a,null);
+   return q&&dist(q)>1.85?unit(q.x-p.x,q.z-p.z):[0,0]
+ }
+ if(!p.steer||s.ticks-p.steer.tick>=8){
+   p.steer={tick:s.ticks,dir:unit(...arena.ai(s,p))}
+ }
+ return p.steer.dir
+}
+
 function localDirection(t,i){
  let pad=t.pads[i];
  if(pad)return pad;
  const dir=code=>Number(t.keys.has(code));
  if(t.controls?.[i]?.axis)return t.controls[i].axis;
- let keys=controlCodes[net?0:i];
+ if(sharedKeys())return sharedSteering(t.state,i);
+ let keys=controlCodes[net?0:padIndex(i)];
  const read=k=>[dir(k[3])-dir(k[1]),dir(k[2])-dir(k[0])];
  let v=read(keys);
  if(!(v[0]||v[1])&&(net||game.n===1))v=read(controlCodes[1]);
@@ -5153,7 +5547,7 @@ function clearHeld(){
 }
 window.addEventListener('blur',clearHeld);
 document.addEventListener('keydown',e=>{
- if(!trial||overlayType||e.ctrlKey||e.altKey||e.metaKey||e.code!=='Space'&&![...controlCodes,...actionCodes].some(row=>row.includes(e.code)))return;
+ if(!trial||overlayType||e.ctrlKey||e.altKey||e.metaKey||e.code!=='Space'&&![...controlCodes,...actionCodes,...shortKeys].some(row=>row.includes(e.code)))return;
  e.preventDefault();trial.keys.add(e.code);controls(trial);trial.local.forEach((i,n)=>sample(trial,i,n))
 });
 document.addEventListener('keyup',e=>{if(trial){trial.keys.delete(e.code);if(trial.controls)trial.local.forEach((i,n)=>sample(trial,i,n))}});
@@ -5256,7 +5650,7 @@ function beginTrial(){
  const indicators=g.p.map((p,i)=>'<b class="marker '+(locals.includes(i)?'mine':'')+'" id="mark'+i+'" style="--side:'+teamPaint[team(m,i)]+'">'+(locals.includes(i)?locals.length===1?'나':(i+1)+'P':f===0&&team(m,i)===0?teamTitle(k,0):nm(i))+'</b>').join('');
  let hud=m.groups.map((group,j)=>'<div class="teamCount" style="--side:'+teamPaint[j]+'">'+warmScore(k,j)+' <b id="teampts'+j+'"></b></div>').join('');
  const pads=actionBar(g,locals);
- root.innerHTML='<main class="match '+(f===4?'allSingles':'')+'"><div class="gameHUD"><b>'+miniNames[k]+'</b><div class="counts">'+hud+'</div><strong id="sec">'+miniSeconds[k]+'초</strong>'+(g.practice>=0&&!net?btn('practiceExit','나가기','tiny'):'')+'</div><div class="matchTime"><i id="timefill"></i></div><div class="fieldFrame"><div class="matchArea"><div id="pitch"></div>'+indicators+(k>=13?extraPanel(k):'')+(k===1?ids(m.groups.length).map(j=>'<b id="lane'+j+'" class="laneHint"></b>').join(''):'')+(k===3?'<strong id="beatText" class="beatText"></strong>':'')+'<div id="countdown">3</div></div></div><div class="matchHint">'+(locals.length>1?ruleFor(k):mission(k,team(m,locals[0])))+'</div><div class="sticks '+(locals.length>3?'many':'')+'">'+pads+'</div></main>';
+ root.innerHTML='<main class="match '+(f===4?'allSingles':'')+'"><div class="gameHUD"><b>'+miniNames[k]+'</b><div class="counts">'+hud+'</div><strong id="sec">'+miniSeconds[k]+'초</strong>'+(g.practice>=0&&!net?btn('practiceExit','나가기','tiny'):'')+'</div><div class="matchTime"><i id="timefill"></i></div><div class="fieldFrame"><div class="matchArea"><div id="pitch"></div>'+indicators+(k>=13?extraPanel(k):'')+(k===1?ids(m.groups.length).map(j=>'<b id="lane'+j+'" class="laneHint"></b>').join(''):'')+(k===3?'<strong id="beatText" class="beatText"></strong>':'')+'<div id="countdown">3</div></div></div><div class="matchHint">'+(locals.length>1?multiRule(k):mission(k,team(m,locals[0])))+'</div><div class="sticks '+(locals.length>3?'many':'')+'">'+pads+'</div></main>';
  mountPitch(t);pitchDraw(t,t.state,0);t.raf=requestAnimationFrame(runMatch)
 }
 function receiveStick(s,i,d){
@@ -5350,7 +5744,7 @@ function recent(){
 }
 function joinLink(){
  if(!net||!/^https?:$/.test(location.protocol))return '';
- const url=new URL(location.href);url.search='';url.hash='';url.searchParams.set('v','12');url.searchParams.set('room',net.code);return url.href
+ const url=new URL(location.href);url.search='';url.hash='';url.searchParams.set('v','13');url.searchParams.set('room',net.code);return url.href
 }
 async function copyInvite(){
  const url=joinLink(),value=url||net.code;

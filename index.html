@@ -442,7 +442,7 @@ const GAMES={bluff:{title:'뻥카클럽',tile:'#practice',src:'PCFkb2N0eXBlIGh0b
 GAMES.omw={title:'원모어웨일',tile:'#whaleTile',url:'one-more-whale.html?fusion=12wide'}
 GAMES.toast={title:'토스트홉',tile:'#toastTile',url:'toast-hop.html?rank=1'}
 const bustRoom=new URLSearchParams(location.search).get('bust')||''
-GAMES.bust={title:'망해라 주식회사',tile:'#bustTile',url:location.hash==='#bust'&&/^[0-9]{6}$/.test(bustRoom)?'Bust-Inc.html?arcade=1&room='+bustRoom:'Jjangga-Party.html?arcade=1&v=12'}
+GAMES.bust={title:'망해라 주식회사',tile:'#bustTile',url:location.hash==='#bust'&&/^[0-9]{6}$/.test(bustRoom)?'Bust-Inc.html?arcade=1&room='+bustRoom:'Jjangga-Party.html?arcade=1&v=13'}
 GAMES.club={title:'코인클럽',tile:'#clubTile',url:'coin-club.html?v=1'}
 let current=''
 // Keep old bookmarks and room invitations usable after the move.
@@ -475,7 +475,7 @@ $('#clubTile').onclick=()=>openGame('club')
 $('#practice').onclick=()=>openGame('bluff')
 $('#whaleTile').onclick=()=>openGame('omw')
 $('#toastTile').onclick=()=>openGame('toast')
-$('#bustTile').onclick=()=>{GAMES.bust.url='Jjangga-Party.html?arcade=1&v=12';openGame('bust')}
+$('#bustTile').onclick=()=>{GAMES.bust.url='Jjangga-Party.html?arcade=1&v=13';openGame('bust')}
 $('#return').onclick=()=>{try{history.replaceState(null,'',location.href.split(/[?#]/)[0])}catch{}sync('')}
 addEventListener('hashchange',()=>sync())
 </script>
