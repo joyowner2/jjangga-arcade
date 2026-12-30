@@ -443,6 +443,56 @@ aside{display:flex;flex-direction:column;gap:10px;min-width:0}.standings{display
 .stage3D:has(.lead.casting) .maptools{display:none}
 .stage3D.isMap .placeName{display:none}
 @media(max-height:580px) and (min-width:575px){.lead.casting{width:min(50%,37cqh)}.floatingDie{bottom:100%}.flyRank{padding:2px 10px}.flyRank .raceTable{margin:4px}.flyRank .raceTable span{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:3px;font-size:11px;padding:4px 9px}.flyRank .raceTable img{display:none}.flyRank .raceTable strong{grid-column:1/3}}
+
+/* Keep the six seats, game choices and room controls on screen together. */
+@media(max-height:835px){
+ .lobbyWrap{padding:8px 2vw 15px}.lobbyWrap .party{padding:14px}
+ .party .pinPanel{padding:7px;margin:8px auto}.party .lobbyActions{margin-top:6px}
+ .party .seatRow{margin:4px 0;padding:3px 8px;gap:6px}.party .portrait{height:37px}
+ .party .btn{padding:8px 5px;min-height:37px}.party .major{min-height:40px;margin-bottom:0;font-size:17px}
+ .party .faces button{padding:3px 0}.party .faces .portrait{height:37px}
+}
+@media(max-height:695px){
+ .party .pinPanel b{font-size:20px}.party .playerChip .portrait{height:30px;width:34px}.party .pinPanel{margin:5px auto;padding:5px}
+ .party .seatRow{font-size:14px;margin:3px 0;padding:2px 6px}.party .tag,.party .lobbyLabel{font-size:12px}
+ .party .faces .portrait{height:31px}.party .btn{min-height:34px;padding:6px 3px;font-size:14px}
+ .party .between h2{font-size:18px}.party .capsule{padding:5px 9px}
+}
+@media(max-height:735px) and (orientation:portrait){
+ .home .starPod{width:min(22vw,12vh)}.home .sceneTitle h1{margin-bottom:4px;font-size:min(8.5vw,5vh)}
+ .home .setup .faces .portrait{height:37px}.home .setup .faces{padding:0}
+ .home .setup .actions button,.home .joinRow button{padding:7px 4px;min-height:36px}
+ .home .joinRow{margin:3px 0}.home .joinRow input,.home .between input{padding:5px 10px}
+ .home .setup .major{margin:8px 0 6px}.home .field .between{margin-bottom:4px}
+}
+@media(max-height:615px) and (orientation:portrait){
+ .home .sceneTitle{flex-direction:row;gap:11px}.home .sceneTitle .starPod{width:9vh}
+ .home .setup{padding:8px}.home .setup .faces .portrait{height:29px}
+ .home .setup .field{margin-top:4px}.home .setup .between{font-size:13px}
+}
+@media(orientation:landscape) and (max-height:610px) and (min-width:520px){
+ .home{display:grid;grid-template-columns:minmax(0,1fr) min(58vw,465px);width:97vw;gap:1vw;padding:5px 0 12px}
+ .home .sceneTitle{padding:0}.home .badge,.home .sceneTitle p,.home .starPod b{display:none}
+ .home .sceneTitle h1{font-size:min(7.5vw,15dvh);margin:0 0 4dvh}.home h1 br{display:block}
+ .home .starPod{width:min(26vw,34dvh);margin:0}
+ .home .setup{padding:8px 12px;border-radius:20px;font-size:14px;border-width:3px}
+ .home .setup .faces{padding:0}.home .setup .faces button{padding:1px 0;border-radius:11px}
+ .home .setup .faces .portrait{height:clamp(29px,9.2dvh,45px)}
+ .home .setup .field{margin-top:4px}.home .field .between{margin-bottom:3px}
+ .home .between input,.home .joinRow input{padding:3px 8px}
+ .home .setup .pills,.home .setup .tabs{padding:2px}.home .setup .tabs button,.home .setup .pills button{padding:3px 1px;min-height:clamp(24px,7dvh,34px);font-size:14px}
+ .home .setup .major{min-height:clamp(31px,9dvh,44px);font-size:17px;margin:6px 0 4px;padding:3px}
+ .home .setup .actions,.home .joinRow{margin:4px 0 0}.home .setup .joinRow button,.home .setup .actions button,.home .setup .plain{font-size:13px;padding:4px 2px;min-height:clamp(24px,7.9dvh,39px)}
+ .home .maps small{font-size:11px}.home .field small{font-size:11px}
+ .lobbyWrap .party:has(.seats){display:grid;width:min(96vw,820px);grid-template-columns:1fr 1.15fr;column-gap:10px;align-items:center;padding:10px}
+ .party .lobbyLabel{grid-area:1/2}.party .seats{grid-area:2/2/7/3}
+ .party .pinPanel,.party .faces,.party .lobbyActions,.party .major{grid-column:1;width:100%}
+ .party .capsule{font-size:10px}.party .lobbyActions button{font-size:13px}.party .lobbyLabel small{font-size:11px}
+}
+@media(orientation:landscape) and (max-height:370px) and (min-width:520px){
+ .home .setup{padding:5px 8px}.home .setup .field{margin-top:3px}
+ .home .setup .field:has(#nickname){display:flex;gap:6px}.home .setup .field:has(#nickname) .between{width:34%;margin:0}.home .setup .field:has(#nickname) b{display:none}.home #nickname{width:100%}.home .setup .faces{flex:1;gap:1px}
+}
 </style></head><body><div id="root"></div><div id="network" hidden role="status"></div><div id="overlay"></div><div id="toast" role="status"></div><script>'use strict';
 const people=['모카','불주먹','보라','코대리','짱가','한라봉'],colors=['#179788','#ea4148','#9555c5','#496de7','#efa511','#fb7222'];
 const modes=['1 vs 5','2 vs 2 vs 2','3 vs 3','6인 협동','개인전'];
@@ -818,6 +868,7 @@ function init(m){
  if(k===2)s.paint=ids(96).map(()=>-1);
  if(k===5)for(let i=0;i<9;i++)s.dots.push({x:(i%3-1)*6.45+(rnd(s)-.5)*1.3,z:(floor(i/3)-1)*4,wait:0});
  if(k===6)serve(s);
+ if(f===0)s.score[1]=k===0?7:8;
  if(k===7)s.score[0]=5;
  if(k===9)s.person.forEach(p=>{p.x=(p.g?1:-1)*5.2;p.z=(m.groups[p.g].indexOf(p.i)-1)*3.22});
  if(k===10)s.next=0;
@@ -2988,12 +3039,13 @@ function paintRoom(){
  const waiting=!s.live;
  const my=s.members.find(m=>m.id===s.id);
  const launch=s.members.length>1&&s.members.every(m=>m.here&&m.ready);
+ const unclaimed=ids().filter(f=>!s.members.some(m=>m.face===f));
  let guests=ids().map(i=>{
  const a=s.members[i],label=a?!a.here?'연결 끊김':i===0?'방장':a.ready?'준비 완료':'준비 중':'AI';
- return '<div class="seatRow '+(a?'':'empty')+'"><span class="playerChip" style="background:'+colors[i]+'">'+avatar(a&&a.face>=0?a.face:i)+'</span><b class="grow ellipsis">'+(a?esc(a.name)+(a.id===s.id?' (나)':''):'빈자리')+'</b><span class="tag '+(a?.ready&&a.here?'hot':'')+'">'+label+'</span>'+(s.host&&a&&i?B('kick',icon('close'),'removeSeat',i,false,'이 친구 내보내기'):'')+'</div>'
+ return '<div class="seatRow '+(a?'':'empty')+'"><span class="playerChip" style="background:'+colors[i]+'">'+avatar(a&&a.face>=0?a.face:unclaimed[i-s.members.length]??i)+'</span><b class="grow ellipsis">'+(a?esc(a.name)+(a.id===s.id?' (나)':''):'빈자리')+'</b><span class="tag '+(a?.ready&&a.here?'hot':'')+'">'+label+'</span>'+(s.host&&a&&i?B('kick',icon('close'),'removeSeat',i,false,'이 친구 내보내기'):'')+'</div>'
  }).join('');
  const error=s.problem||'';
- let title=error?'연결 확인':waiting?'연결하는 중…':'대박섬 대기실';
+ let title=error?'연결 확인':waiting?'연결하는 중…':islands[s.options.map||0]+' 대기실';
  let msg=error||(waiting?s.status:islands[s.options.map||0]+' · 얼굴을 눌러 선택');
  let content=waiting?'<div class="connectArt">'+avatar(0)+avatar(1)+avatar(2)+'</div><div class="panel popcenter">'+esc(msg)+'</div>'+act(btn('quitRoom','나가기'),error?btn('retryNet','다시 연결','primary'):''):
  '<div class="pinPanel"><div><small>방 번호</small><b>'+s.code+'</b></div>'+btn('share',joinLink()?'초대 링크 복사':'방 번호 복사','tiny soft')+'</div>'+
