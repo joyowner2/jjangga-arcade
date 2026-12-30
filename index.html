@@ -371,7 +371,7 @@ main{width:min(1450px,96%)}
     <p class="am-desc">보관해 둔 예비 코드를 입력해 주세요.<br>없다면 오락실 운영자에게 본인 확인 후<br>15분 동안 쓸 수 있는 복구 코드를 받으세요.</p>
     <label>아이디<input id="rcName" name="username" autocomplete="username" maxlength="12" autocapitalize="none" spellcheck="false" required></label>
     <label>복구 코드 또는 예비 코드<input id="rcCode" type="password" autocomplete="one-time-code" placeholder="코드를 붙여 넣어 주세요" maxlength="80" spellcheck="false" required></label>
-    <label>새 비밀번호<input id="rcNew" type="password" autocomplete="new-password" placeholder="8~64자 · 한글만 쓰면 최대 24자" maxlength="64" required></label>
+    <label>새 비밀번호<input id="rcNew" type="password" autocomplete="new-password" placeholder="4~64자 · 한글만 쓰면 최대 24자" maxlength="64" required></label>
     <label>새 비밀번호 확인<input id="rcConfirm" type="password" autocomplete="new-password" placeholder="한 번 더 입력해 주세요" maxlength="64" required></label>
     <p class="am-note">변경하면 모든 기기에서 로그아웃돼요.<br>코인과 게임 기록은 그대로 남아요.</p>
     <p class="am-err" role="alert" id="rcError"></p>
@@ -521,7 +521,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)acctRefres
 matchMedia('(max-width:760px)').addEventListener('change',acctPaint)
 acctRefresh()
 </script>
-<script src="recovery.js?v=1"></script>
+<script src="recovery.js?v=2"></script>
 <script src="rankings.js?v=1"></script>
 <script>
 // Coin Club is an iframe on the same origin. Only the arcade handles the account token.

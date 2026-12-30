@@ -3,7 +3,7 @@ do $test$
 declare
   n text := 'r'||encode(extensions.gen_random_bytes(5),'hex');
   oldpw text := gen_random_uuid()::text;
-  newpw text := gen_random_uuid()::text;
+  newpw text := left(gen_random_uuid()::text,4);
   acc json;
   uid1 uuid;
   sess text;
@@ -45,6 +45,7 @@ begin
   bad:=c;
   c:=arcade_private.issue_code(n);
   if public.arcade_reset_password(n,bad,newpw)->>'error' is distinct from 'invalid_code' then raise exception 'rotation'; end if;
+  if public.arcade_reset_password(n,c,left(newpw,3))->>'error' is distinct from 'new_pw' then raise exception 'too short'; end if;
   if public.arcade_reset_password(n,c,repeat('가',25))->>'error' is distinct from 'new_pw' then raise exception 'length'; end if;
   if public.yut_uid(sess) is distinct from uid1 then raise exception 'premature logout'; end if;
   if public.arcade_reset_password(upper(n),lower(c),newpw)->>'ok' is distinct from 'true' then raise exception 'redeem'; end if;

@@ -3,7 +3,7 @@
   const modal = $('#recovery'), reset = $('#rcForm'), backup = $('#rcBackup')
   const result = $('#rcResult'), key = $('#rcKey'), copy = $('#rcCopy'), back = $('#rcBack')
   const invalid = '아이디와 코드를 확인해 주세요. 만료됐거나 이미 사용한 코드는 쓸 수 없어요.'
-  const lengthHint = '새 비밀번호는 8~64자, 한글을 포함해 최대 72바이트까지 쓸 수 있어요.'
+  const lengthHint = '새 비밀번호는 4~64자, 최대 72바이트까지 쓸 수 있어요.'
   let busy = false, generation = 0, owner = null
 
   function clear() {
@@ -85,7 +85,8 @@
     const pw = $('#rcNew').value, error = $('#rcError')
     if (!/^[A-Za-z0-9가-힣_]{2,12}$/.test(name)) return error.textContent = '가입할 때 사용한 아이디를 확인해 주세요.'
     if (!/^[0-9a-f]{32}$/i.test(code)) return error.textContent = '코드의 영문과 숫자 32자리를 모두 입력해 주세요.'
-    if (!pw.trim() || [...pw].length < 8 || pw.length > 64 || new TextEncoder().encode(pw).length > 72)
+    if (!pw.trim() || [...pw].length < 4) return error.textContent = '새 비밀번호는 4자 이상 입력해 주세요.'
+    if (pw.length > 64 || new TextEncoder().encode(pw).length > 72)
       return error.textContent = lengthHint
     if (pw !== $('#rcConfirm').value) return error.textContent = '두 비밀번호가 달라요. 다시 확인해 주세요.'
     send(reset, 'arcade_reset_password', {p_name:name, p_code:code, p_new_pw:pw}, data => {
