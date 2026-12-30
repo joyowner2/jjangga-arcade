@@ -9,7 +9,7 @@ html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#53cff7;ove
 body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 canvas{display:block;width:100%;height:100%;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none}
 </style></head><body>
-<canvas aria-label="원모어웨일 1키 균형 모드, 2키 합성 모드. 클릭하거나 드래그해서 동물을 태우세요. 방향키로 움직이고 스페이스바로 떨어뜨리기, A로 비상 닻, P로 일시 정지, M으로 음소거."></canvas>
+<canvas aria-label="원모어웨일 동물 도감 12종. 1키 균형 모드, 2키 합성 모드. 클릭하거나 드래그해서 동물을 태우세요. 방향키로 움직이고 스페이스바로 떨어뜨리기, A로 비상 닻, P로 일시 정지, M으로 음소거."></canvas>
 <script>
 'use strict';
 // Positions are in deck units, positive y points down. Fixed-step rigid bodies.
@@ -25,7 +25,7 @@ const zoo=[
  ['원숭이','남 탓의 달인','옆에 있는 한 마리를 던져요.',69,68,1,.54,'#b07149','네가 내려!'],
  ['고라니','급발진','내린 직후 한쪽으로 돌진해요.',71,81,1.1,.45,'#da975b','끼에에에엑!'],
  ['나무늘보','착 붙는 녀석','착지 후 4초간 그 자리에 매달려요.',76,67,1.15,.86,'#bc9878','여기서 살래'],
- ['고래','바다로 출항','출항할 때 하트를 하나 회복해요.',160,116,3,.6,'#68c7ff','먼저 간다!'],
+ ['고래','한 턴만 탈게','다음 동물이 안착하면 바다로 돌아가요.',126,78,2.4,.6,'#68c7ff','한 턴만 탈게!'],
  ['병아리','첫 승객','두 마리가 모이면 펭귄이 돼요.',43,44,.34,.62,'#ffde44','삐약!']
 ].map(([name,tag,info,w,h,m,fr,color,say],id)=>({id,name,tag,info,w,h,m,fr,color,say}));
 const edge=264, dt=1/100, water=78;
@@ -93,18 +93,26 @@ function game(fusion=false){
   r.w=8;r.h=12;r.side=side;
   return r
  }):[];
- return {deck,rails,reach,fusion,points:0,merges:0,streak:0,comboBest:0,lastFuse:-5,whales:0,highest:0,visits:0,escapes:0,raid:null,bag:[],previous:-1,rest:0,lastImpact:-10,lastVisitor:-1,animals:[],time:0,turn:0,seq:[],lastDraw:-1,drawRun:0,lives:3,landings:0,score:0,peak:0,aim:0,ready:0,last:0,charge:5,anchor:0,angle:0,speed:0,bob:0,heave:0,over:0,fail:'',culprit:0,latest:0,incident:'',when:-10,events:[],record:[],fx:[],flash:0,chain:0,maxTilt:0,waiting:false};
+ return {deck,rails,reach,fusion,points:0,merges:0,streak:0,comboBest:0,lastFuse:-5,whales:0,lastWhale:-99,returns:0,highest:0,visits:0,escapes:0,raid:null,bag:[],previous:-1,rest:0,lastImpact:-10,lastVisitor:-1,animals:[],time:0,turn:0,seq:[],lastDraw:-1,drawRun:0,lives:3,landings:0,score:0,peak:0,aim:0,ready:0,last:0,charge:5,anchor:0,angle:0,speed:0,bob:0,heave:0,over:0,fail:'',culprit:0,latest:0,incident:'',when:-10,events:[],record:[],fx:[],flash:0,chain:0,maxTilt:0,waiting:false};
 }
 // Pig, penguin, elephant, giraffe, cow, lion, kangaroo, monkey, deer, sloth.
 // All ten can appear immediately. Ease in disruptive abilities over ten drops.
 const firstWeights=[23,20,10,12,3,3,6,2,2,19];
 const normalWeights=[15,14,9,9,9,9,9,8,8,10];
+const whaleChance=.10;
 function drawPassenger(g){
- const t=Math.min(1,(g.turn+g.seq.length)/10);
+ const slot=g.turn+g.seq.length,t=Math.min(1,slot/10);
+ // Count preview slots too, so a whale cannot be queued twice.
+ const chance=slot>=4&&slot-g.lastWhale>=7?whaleChance:0;
+ const roll=Math.random();
+ if(roll<chance){
+  g.lastWhale=slot;g.lastDraw=10;g.drawRun=1;
+  return 10
+ }
  const weight=i=>g.drawRun>=2&&g.lastDraw===i?0:firstWeights[i]*(1-t)+normalWeights[i]*t;
  let total=0;
  for(let i=0;i<firstWeights.length;i++)total+=weight(i);
- let ticket=Math.random()*total,chosen=0;
+ let ticket=(roll-chance)/(1-chance)*total,chosen=0;
  for(let i=0;i<firstWeights.length;i++){
   const w=weight(i);
   if(!w)continue;
@@ -139,6 +147,7 @@ function anchor(g){
 }
 function ability(g,b){
  b.done=true; const k=b.k;
+ if(k===10){b.talk=1.1;return}
  if(![4,5,6,7,8,9].includes(k))return;
  let neighbors=g.animals.filter(o=>o!==b&&o.land>=0).sort((a,c)=>Math.hypot(a.x-b.x,a.y-b.y)-Math.hypot(c.x-b.x,c.y-b.y));
  b.talk=1.05;
@@ -147,15 +156,15 @@ function ability(g,b){
    let d=Math.hypot(o.x-b.x,o.y-b.y),amt=clamp(1-d/(k===5?245:164),0,1);
    if(amt<=0)continue;
    let dir=Math.sign(o.x-b.x)||1;
-   o.vx+=dir*amt*(k===5?224:195)/Math.sqrt(o.m);
+   o.vx+=dir*amt*(k===5?203:195)/Math.sqrt(o.m);
    o.vy-=(k===4?345:130)*amt/Math.sqrt(o.m);
    o.spin+=amt*dir*1.2;o.fright=1;
   }
  }else if(k===6){b.vy=-338;b.vx+=b.face*79;b.spin=b.face*.9}
  else if(k===7&&neighbors.length){
   let v=neighbors[0];
-  if(Math.hypot(v.x-b.x,v.y-b.y)<148){v.vx+=(Math.sign(v.x-b.x)||-1)*137/Math.sqrt(v.m);v.vy-=260/Math.sqrt(v.m);v.spin+=2.1;v.fright=1}
- }else if(k===8){b.vx=b.face*247;b.vy-=80;b.spin=b.face*1.9}
+  if(Math.hypot(v.x-b.x,v.y-b.y)<148){v.vx+=(Math.sign(v.x-b.x)||-1)*127/Math.sqrt(v.m);v.vy-=248/Math.sqrt(v.m);v.spin+=2.1;v.fright=1}
+ }else if(k===8){b.vx=b.face*262;b.vy-=96;b.spin=b.face*1.9}
  else if(k===9){b.hold=4;b.bindAngle=b.a-g.angle;b.bindX=b.x*cos(g.angle)+(b.y-g.bob)*sin(g.angle);b.bindY=(b.y-g.bob)*cos(g.angle)-b.x*sin(g.angle)}
  g.culprit=k;g.incident=zoo[k].tag;g.when=g.time;g.events.push(['skill',b])
 }
@@ -171,6 +180,11 @@ function overboard(q,b){
  if(b.y<=water-4)return false;
  let d=q.deck,dy=b.y-q.bob;
  return abs(b.x*d.c+dy*d.s)>d.w+4 || dy*d.c-b.x*d.s>1
+}
+// A whale scores while aboard. It leaves before the next passenger scores.
+function returnWhale(g,i,diving){
+ const [b]=g.animals.splice(i,1);
+ g.returns++;g.events.push(['return',b,diving])
 }
 function step(g){
  if(g.fail)return;
@@ -233,8 +247,16 @@ function step(g){
  for(let i=A.length-1;i>=0;i--){
   let b=A[i];
   if(g.fusion?overboard(g,b):b.y>water-4||abs(b.x)>460){
+   if(!g.fusion&&b.k===10){returnWhale(g,i,false);continue}
    A.splice(i,1);g.lives--;g.events.push(['swim',b]);
    if(g.lives<=0){g.lives=0;fail(g,g.fusion?'하트 소진':'세 번째 입수')}
+  }
+ }
+ if(!g.fusion){
+  const i=A.findIndex(b=>b.k===10&&b.id<g.turn);
+  if(i>=0){
+   const next=A.find(b=>b.id===g.turn);
+   if(!next||(next.land>=0&&g.time-next.land>.32))returnWhale(g,i,true)
   }
  }
  let aboard=0;
@@ -251,7 +273,12 @@ function step(g){
  if(!g.waiting&&blocked(g)&&g.turn>10){
   let aim=g.aim,full=true;
   for(let x=-g.reach;x<=g.reach;x+=g.fusion?6:14){g.aim=x;if(!blocked(g)){full=false;break}}
-  g.aim=aim;if(full)fail(g,'정원 초과')
+  g.aim=aim;
+  if(full){
+   const i=g.fusion?-1:A.findIndex(b=>b.k===10);
+   if(i>=0){if(A[i].scored)g.score--;returnWhale(g,i,true)}
+   else fail(g,'정원 초과')
+  }
  }
 }
 
@@ -299,9 +326,13 @@ function feet(w,y,c,n=1){
  pair(s=>{at(w,y,sin(t*6+s)*.11,n);rect(-8,-8,16,18,6,c,I,3);back()})
 }
 function blush(x,y){pair(()=>oval(x,y,6,3.2,'#fd7667b0'))}
-function critter(k,x,y,a,scale=1,flip=1,panic=false,seed=0,squash=0){
+function critter(k,x,y,a,scale=1,flip=1,panic=false,seed=0,squash=0,spout=true){
  let z=zoo[k],u=k*9+seed,f=z.color;
  at(x,y,a,scale*flip*(1+squash*.09),scale*(1-squash*.11));
+ if(k===10){
+  // Center the torso over its collider. The spout is decorative.
+  at(0,0,0,z.w/214,z.h/116);whale(20,9,0,1,spout);back();back();return
+ }
  let jump=sin(t*3.7+u),flap=sin(t*(panic?21:5)+u),q=panic||k===8;
  switch(k){
  case 11:
@@ -704,25 +735,40 @@ function fleet(x,y,s){
  at(x,y,a,s);
  let p=(k,x,y,ang,s,fl=1,h=false,seed=0)=>critter(k,x,y+2*sin(t*2.68+k),ang+.031*sin(t*3+seed+k),s,fl,h,seed);
  // red pennant
- at(-192,-6,-.18);
+ at(-217,-6,-.09);
  line(0,0,0,-166,I,10);line(0,0,0,-166,'#bf7346',4.2);
  dot(0,-168,8,Y,I,3.6);
  at(0,-159,sin(t*3)*.055);
  shape('M-3 0C-45 -12 -48 9 -93 -3L-73 21L-93 40C-48 54 -42 29 -3 44Z','#f54848',I,4.2);
  shape('M-7 3Q-34 -4 -58 6L-56 14Q-29 3 -7 10Z','#ff9071');
  at(-37,20,-.1);icon('anchor',0,0,.75,W);back();back();back();
- p(3,139,-118,.225,1.84,-1,true);
- p(5,-9,-159,-.09,1.44,1,true);
- p(7,-97,-180,-.22,1.12,-1);
- p(2,-120,-68,-.11,1.61,1,true);
- p(4,64,-65,.164,1.66,-1,false,2);
- p(1,194,-39,.25,1.27,-1,true);
- p(0,-23,-49,.025,1.38,1);
- p(11,79,-144,.135,1.16,-1,false,16);
- if(!portrait){
-  at(227,-191,.16+sin(t*2)*.02);shape('M-5 0L-8 -29L6 -28L2 0ZM-5 7H3V15H-5Z',Y,I,3);back()
- }
+ // Front row rests on the deck. The chick rides the lion's mane.
+ p(3,161,-107,.185,1.55,-1,true);
+ p(8,-163,-125,-.12,.96,1);
+ p(5,2,-133,-.035,1.16,1,true);
+ p(7,-81,-147,-.16,.97,1);
+ p(9,87,-121,.105,1.08,-1);
+ p(2,-112,-56,-.065,1.29,1,true);
+ p(4,102,-44,.115,1.34,-1,false,2);
+ p(6,-215,-43,-.115,1.13,1,true);
+ p(1,210,-42,.13,1.19,-1,true);
+ p(0,-4,-44,.032,1.33,1);
+ p(11,5,-200,.105,1.14,-1,false,16);
+ at(237,-169,.16+sin(t*2)*.02);shape('M-5 0L-8 -29L6 -28L2 0ZM-5 7H3V15H-5Z',Y,I,3);back();
  boat(0,0,0,1.045);back()
+}
+function homeWhale(s){
+ // Stay alongside the port bow even on narrow phones.
+ const drift=sin(t*.82),rise=sin(t*2.69+.48);
+ const offset=Math.min(width/2-115*s,Math.max(225*s,width*.282));
+ const size=Math.min(.84*s,(width/2-offset)/126,(height*.841-63-seaY)/81);
+ at(mid-offset+9*drift*s,seaY+Math.min(73*s,(height*.841-65-seaY)*.45)+4*rise,0,size);
+ oval(-8,32,120,16,'#0b83b288','#b3fafa',3);
+ whale(5,0,-.105+.052*rise);
+ shape('M-130 32Q-108 20 -88 31Q-65 41 -50 35Q-33 29 -11 37Q14 45 38 32Q57 24 87 32L73 43Q32 58 -34 55Q-100 56 -130 32Z','#2bcddc');
+ shape('M-143 26Q-119 21 -98 28Q-69 40 -48 32Q-31 28 -7 36Q18 45 40 31Q60 22 97 33',null,'#ebfff8',6);
+ oval(-118,13+rise*3,8,4,'#fff');dot(88,17-rise*4,6,W);
+ back()
 }
 function home(){
  let tall=height/width>1.63;
@@ -732,7 +778,7 @@ function home(){
  sky(seaY-64*s,0);
  wave(seaY-22,6,40,t,'#26cfcd','#96ffec',3);
  fleet(mid,deckY+bob,s);
- frontSea(seaY,s);
+ frontSea(seaY,s);homeWhale(s);
  logo(mid,signY+sin(t*1.85)*3,signS,tall);
  if(tall){twinkle(mid+136,signY+110,1.02);twinkle(mid-141,signY+81,1.4)}
  else{twinkle(mid+247*signS,signY-76*signS,.98);twinkle(mid-215*signS,signY+100*signS,.93)}
@@ -796,9 +842,15 @@ function numberFx(x,y,txt,color=Y,life=.68){g.fx.push({x,y,vx:0,vy:-89,life,ttl:
 function effectStep(){
  for(let f of g.fx){f.life-=dt;f.y+=f.vy*dt;f.x+=f.vx*dt;if(f.type!=='text'&&f.type!=='ring'&&f.type!=='bonus'&&f.type!=='whale')f.vy+=dt*(f.type==='gas'?196:600)}
  g.fx=g.fx.filter(f=>f.life>0);
- for(let [e,b] of g.events){
+ for(let [e,b,diving] of g.events){
   sfx(e,b);
   if(e==='fuse')fusionEffects(b);
+  if(e==='return'){
+   if(diving)g.fx.push({type:'whale',x:b.x,y:b.y,life:1.05,ttl:1.05,vx:0,vy:0,r:1,number:0,visitor:true});
+   else puff(clamp(b.x,-310,310),water-7,'foam',16,'#eaffff');
+   toast('고래 귀환!  하트는 그대로',1.12);
+   tone(466,190,.36,.09,'sine')
+  }
   if(e==='arrival'){
    spotted|=1<<b.id;save('spotted',spotted);tone(147,530,.33,.11,'triangle');tone(129,380,.3,.08,'triangle',.14);
    puff(0,-95,'star',14,Y);
@@ -814,7 +866,7 @@ function effectStep(){
   if(e==='away'){toast('보스 퇴장!',.97);tone(640,182,.23,.05)}
   if(e==='land'){
    puff(b.x,b.y+b.h-7,'dust',7,W);shake=Math.max(shake,b.k===2?6:1.5);
-   if(!(seen&(1<<b.k))){seen|=1<<b.k;save('seen',seen)}
+   discoverAnimal(b.k);
   }
   if(e==='skill'){
    if(b.k===4)puff(b.x,b.y,'gas',22,'#b6dc55');
@@ -876,7 +928,7 @@ function suspended(){
  pair(()=>{
   ctx.beginPath();ctx.moveTo(13,4);ctx.lineTo(coil,18);ctx.lineTo(coil+4,z.h*.35+14);sty(null,I,10);sty(null,'#8dabbe',4.6);
  });back();
- critter(k,x,y,sin(g.time*2.2)*.037,g.fusion?fuseScale(k):1,x>10?-1:1,blockedHere,k);
+ critter(k,x,y,sin(g.time*2.2)*.037,g.fusion?fuseScale(k):1,x>10?-1:1,blockedHere,k,0,false);
  if(blockedHere)numberTag(x,y+z.h*.5+27,'자리 부족',R)
 }
 function numberTag(x,y,txt,col,sz=21){
@@ -973,7 +1025,7 @@ function world(s,live){
   if(g.fail==='방주 전복'){tilt+=Math.sign(tilt)*.74*(1-cos(Math.min(1,post)*1.58));sink=post*post*172}
  }
  at(mid,deckY,0,scale);
- if(g.fusion)drawEffects(s,true);
+ drawEffects(s,true);
  threats(s);
  if(live&&!s.waiting)suspended();
  for(let b of s.animals){
@@ -989,7 +1041,7 @@ function world(s,live){
  drawEffects(s);
  for(let b of s.animals)if(b.talk>0&&!sink){
   let r=width/(2*scale)-104;
-  speech(clamp(b.x,-r,r),b.y-zoo[b.k].h/2-41,zoo[b.k].say,1.07,b.face)
+  speech(clamp(b.x,-r,r),b.y-zoo[b.k].h/2-(b.k===10?63:41),zoo[b.k].say,1.07,b.face)
  }
  back();back();
  if(live)hud(s)
@@ -1104,7 +1156,7 @@ function bossStep(q){
     b.vx+=((b.x>0?1:-1)*30+r.dir*21)*amp;
     b.spin+=r.dir*.5*amp
    }else if(id===1){
-    b.vx-=r.side*132*amp;b.vy-=51*amp;b.spin-=r.side*.49*amp
+    b.vx-=r.side*96*amp;b.vy-=46*amp;b.spin-=r.side*.49*amp
    }else if(id===2)b.vx+=r.dir*48*amp;
    else if(id===3){
     let force=clamp(1-abs(d)/149,0,1);
@@ -1116,12 +1168,12 @@ function bossStep(q){
   }
   q.events.push(['strike',r])
  }
- if(id===4&&r.age-r.imp<38){
+ if(id===4&&r.age-r.imp<46){
   let b=q.animals.find(o=>o.id===r.lock);
-  if(b&&b.hold<=0&&abs(b.x-r.mark)<95){
+  if(b&&b.hold<=0&&abs(b.x-r.mark)<136){
    let f=r.guard?.16:1;
-   b.vy=Math.max(-290,b.vy-f*1930*dt);
-   b.vx+=r.dir*195*f*dt;b.spin+=r.dir*.052*f;b.fright=1
+   b.vy=Math.max(-340,b.vy-f*2220*dt);
+   b.vx+=r.dir*479*f*dt;b.spin+=r.dir*.08*f;b.fright=1
   }
  }
 }
@@ -1253,30 +1305,36 @@ function card(w,h,title,close=true){
 function fixArea(){let b=hit[hit.length-1];b.x+=mid;b.y+=height/2}
 function localButton(...v){button(...v);fixArea()}
 function roundButtonLocal(...v){roundButton(...v);fixArea()}
+const bookOrder=[0,1,2,3,4,5,6,7,8,9,11,10];
+function discoverAnimal(id){
+ if(seen&(1<<id))return;
+ seen|=1<<id;save('seen',seen)
+}
 function viewBook(){
- let w=500,h=650;card(w,h,bookPage?'난입 보스 도감':'동물 도감');
+ card(500,bookPage?650:716,bookPage?'난입 보스 도감':'동물 도감');
  if(bookPage){bossBook();back();return}
- let z=zoo[detail];
- let count=zoo.slice(0,10).filter(v=>seen&(1<<v.id)).length;
- label('탑승한 동물  '+count+' / 10',0,-237,20,'#386c85');
- for(let i=0;i<10;i++){
-  let x=(i%5-2)*91,y=-162+Math.floor(i/5)*109;
-  let c=zoo[i],has=!!(seen&(1<<i));
-  let selected=i===detail;
-  rect(x-41,y-48,82,99,14,selected?'#ffe27c':hover==='z'+i?'#c8f3f2':'#e3f6ef',selected?I:'#9fcac6',selected?3.5:2);
-  critter(i,x,y-10,0,Math.min(59/c.h,60/c.w),1,false,11);
-  label(c.name,x,y+31,17,I,900);
-  if(has){dot(x+31,y-41,9,'#51db97',I,1.8);line(x+27,y-41,x+30,y-38,I,2);line(x+30,y-38,x+35,y-44,I,2)}
-  keyArea('z'+i,mid+x,height/2+y,84,102,()=>detail=i)
- }
- rect(-222,21,444,189,23,'#e2f2f2','#7dbabf',2.5);
- critter(z.id,-137,103,-.04,Math.min(116/z.h,113/z.w),1,true,15);
- label(z.name,-49,67,28,I,900,'left',I,.7);
- label(z.tag,-49,107,20,'#216481',900,'left');
- label('무게  '+z.m.toFixed(2).replace(/0$/,'')+' t',-49,142,20,I,800,'left');
- label(z.info,0,183,18,I,800,'center',null,0,420);
- localButton('bossBook',-104,257,204,58,'보스 도감','book',()=>{bookPage=1;detail=0},false,21);
- localButton('ok',111,257,174,58,'확인',null,closePanel,true,23);back()
+ const z=zoo[detail],count=bookOrder.filter(id=>seen&(1<<id)).length;
+ label('만난 동물  '+count+' / '+bookOrder.length,0,-270,20,'#386c85');
+ bookOrder.forEach((id,i)=>{
+  const x=(i%4-1.5)*113,y=-201+Math.floor(i/4)*96;
+  const c=zoo[id],has=!!(seen&(1<<id)),selected=id===detail;
+  rect(x-52,y-43,104,88,14,selected?'#ffe27c':hover==='z'+id?'#c8f3f2':'#e3f6ef',selected?I:'#9fcac6',selected?3.5:2);
+  critter(id,x,y-10+(id===10?5:1),0,Math.min(50/c.h,(id===10?61:68)/c.w),1,false,11);
+  label(c.name,x,y+28,17,I,900);
+  if(has){dot(x+41,y-33,8.5,'#51db97',I,1.8);line(x+37,y-33,x+40,y-30,I,2);line(x+40,y-30,x+45,y-36,I,2)}
+  keyArea('z'+id,mid+x,height/2+y,106,90,()=>detail=id)
+ });
+ rect(-222,52,444,179,23,'#e2f2f2','#7dbabf',2.5);
+ critter(z.id,-140,detail===10?130:117,-.04,Math.min(107/z.h,119/z.w),1,true,15);
+ label(z.name,-52,91,27,I,900,'left',I,.7);
+ label(z.tag,-52,127,20,'#216481',900,'left');
+ label((detail===11?'합성 전용  ·  ':'무게  ')+z.m.toFixed(2).replace(/0$/,'')+' t',-52,157,18,I,800,'left');
+ if(detail===10){
+  label('균형  ·  한 턴 뒤 귀환해요. 하트는 그대로!',0,188,17,I,800);
+  label('합성  ·  고래를 만들면 하트 1개 회복!',0,211,17,'#13756f',800)
+ }else label(z.info,0,201,18,I,800,'center',null,0,420);
+ localButton('bossBook',-104,282,204,58,'보스 도감','book',()=>{bookPage=1;detail=0},false,21);
+ localButton('ok',111,282,174,58,'확인',null,closePanel,true,23);back()
 }
 function viewHelp(){
  if(g?.fusion||panel==='evolve'){mergeGuide();return}
@@ -1286,15 +1344,17 @@ function viewHelp(){
  ['배의 균형 잡기','24°를 넘겨 계속 기울면 전복돼요.','무거운 동물은 가운데가 안전해요.'],
  ['세 마리 빠지면 끝!','동시에 태운 가장 많은 동물 수가','이번 항해의 기록이 돼요.'],
  ['다섯 마리마다 보스 난입','최다 탑승이 5, 10, 15마리가 될 때마다','랜덤 보스가 공격하고 떠나요.'],
+ ['고래는 한 턴만 탑승','다음 동물이 자리 잡으면 떠나요.','고래가 물에 들어가도 하트는 그대로!'],
  ['비상 닻으로 버티기','3.6초간 균형을 잡고 공격을 약하게 해요.','다섯 마리를 더 태우면 다시 쓸 수 있어요.']
  ];
- for(let i=0;i<5;i++){
-  let y=-215+i*104;
+ for(let i=0;i<rows.length;i++){
+  let y=-225+i*84;
   if(i===0)critter(0,-173,y+1,-.12,.83);
   if(i===1)boat(-174,y-2,-.24,.163);
   if(i===2)icon('heart',-174,y,1.64,R);
   if(i===3)crown(-174,y+19,1.38);
-  if(i===4)icon('anchor',-174,y,1.41,'#117d96');
+  if(i===4)critter(10,-175,y+7,0,.58);
+  if(i===5)icon('anchor',-174,y,1.41,'#117d96');
   label(rows[i][0],-108,y-26,23,I,900,'left',I,.5);
   for(let j=0;j<2;j++)label(rows[i][1+j],-108,y+5+j*24,18,'#36506b',700,'left',null,0,331);
  }
@@ -1375,6 +1435,8 @@ const ladder=[11,1,7,0,6,4,5,2,10], sizeByRank=[1,.79,.89,.92,1.065,1.13,1.33,1.
 const heft=[.34,.54,.72,.89,1.08,1.4,1.8,2.4], rewards=[0,5,10,25,50,100,200,400,1000];
 let fuseBest=+loaded('fusion.score')||0, made=+loaded('fusion.tide.made')||((+loaded('fusion.made')||0)<<1);
 let whaleBest=+loaded('fusion.whales')||0;
+// Legacy versions recorded a completed whale only in the fusion collection.
+if(whaleBest>0||(made&(1<<(ladder.length-1))))discoverAnimal(10);
 const fuseScale=k=>sizeByRank[ladder.indexOf(k)];
 function fuseSpec(k){
  const z=zoo[k],s=fuseScale(k);
@@ -1468,7 +1530,7 @@ function fusionEffects(b){
  reportScore?.(g.points)
  let flag=1<<b.rank;
  if(!(made&flag)){made|=flag;save('fusion.tide.made',made)}
- if(b.k!==10&&!(seen&(1<<b.k))){seen|=1<<b.k;save('seen',seen)}
+ discoverAnimal(b.k);
  let pitch=317+54*b.rank+65*Math.min(b.combo,5);
  tone(pitch*.62,pitch,.14,.095,'triangle');tone(pitch,pitch*1.5,.22,.068,'sine',.068);
  let big=b.k===10,combo=b.combo>1;
@@ -1497,7 +1559,7 @@ function matchHalo(b){
  for(let j=-1;j<=1;j+=2)twinkle(j*(b.w+4),-b.h+2,.8+.22*sin(t*7),Y);
  back()
 }
-function whale(x,y,a=0,s=1){
+function whale(x,y,a=0,s=1,spout=true){
  at(x,y,a,s);
  at(-55,6,.15+.12*sin(t*6));
  shape('M11 18Q-27 27 -48 -12Q-74 -16 -75 -46Q-49 -46 -39 -27Q-36 -54 -9 -54Q-8 -27 -32 -12Q-19 2 10 -8Z','#4d9bff',I,4);back();
@@ -1507,6 +1569,7 @@ function whale(x,y,a=0,s=1){
  oval(-35,-44,18,6,'#dcf9ff',null,0,-.4);dot(-57,-28,4,'#dcf9ff');
  at(17,-8);eyes(0,-6,19,20,48,false,1.06);blush(41,8);
  shape('M-12 11Q2 25 14 10',null,I,4);back();
+ if(!spout){back();return}
  at(-7,-65);
  pair(()=>{shape('M-4 0Q-5 -48 29 -46C54 -45 49 -14 32 -22Q22 -36 5 -1Z','#7ef4ff',I,3);dot(52,-12+sin(t*5)*3,5,'#97fbff',I,2.4)});
  back();back()
@@ -1551,7 +1614,7 @@ function showFusionFx(f,p){
     back()
    }
   }
-  let sc=.64+.45*sin(p*PI);
+  let sc=f.visitor?.60+.16*sin(p*PI):.64+.45*sin(p*PI);
   at(x,y,0,dir,1);
   if(f.number>=3){
    for(let j=0;j<10;j++){
