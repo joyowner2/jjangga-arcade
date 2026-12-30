@@ -195,7 +195,7 @@ kbd{font:800 .91em/1.1 system-ui;letter-spacing:0;background:white;color:#172746
  <div class="topscore"><div id="phase"></div><span id="clock"></span><div id="count"></div></div>
  <button class="tool" id="pause" aria-label="일시정지"></button>
  <div id="note" hidden></div><div id="warning" hidden></div>
- <div class="life"><div id="status"></div><div class="hp"><svg viewBox="0 0 20 18"><path fill="#ff5a63" d="M2 1H8V3H12V1H18V3H20V9H18V11H16V13H14V15H12V17H8V15H6V13H4V11H2V9H0V3H2Z"/><path fill="white" d="M3 3H7V5H5V7H3Z"/></svg><strong id="health">100</strong><div class="meter"><i id="fill"></i></div></div></div>
+ <div class="life"><div id="status"></div><div class="hp" id="vital"><svg viewBox="0 0 20 18"><path fill="#ff5a63" d="M2 1H8V3H12V1H18V3H20V9H18V11H16V13H14V15H12V17H8V15H6V13H4V11H2V9H0V3H2Z"/><path fill="white" d="M3 3H7V5H5V7H3Z"/></svg><strong id="health">100</strong><div class="meter"><i id="fill"></i></div></div></div>
  <div class="mobileTools"><button id="quick" hidden>준비 끝</button><button id="watchBtn" hidden>관전 전환</button><button id="homeBtn" hidden>내 시점</button></div><div id="hints"></div><div id="joystick"><div id="stick"><span id="nub"></span></div></div>
  <div id="pad"><div><button id="actQ">회전</button><button id="actF">고정</button></div><div><button id="actE">변신</button><button id="actS">질주</button></div><div><button id="actG">도발</button><button id="actM" class="main">점프</button></div></div>
 </section>
@@ -2157,13 +2157,15 @@ function html(id,t){if(cache[id]!==t){$(id).innerHTML=t;cache[id]=t}}
 function hudUpdate(){
  let hide=role==='hide',secs=Math.ceil(left+prep-.000001),alive=roster.filter(p=>p.alive).length,turn=left<=SWITCH_AT&&left>REHIDE_END;
  txt('clock',floor(secs/60)+':'+('0'+secs%60).slice(-2));$('clock').style.color=burning?'#e34733':'';
- html('phase',prep?(hide?'숨기 ':'암기 ')+Math.ceil(prep)+'초':burning?'버닝 타임':turn?'2차 변신':hide?'생존 중':'수색 중');
+ let out=online()&&hide&&!player.alive;
+ html('phase',out?'관전 중':prep?(hide?'숨기 ':'암기 ')+Math.ceil(prep)+'초':burning?'버닝 타임':turn?'2차 변신':hide?'생존 중':'수색 중');
  html('count',boxIcon+alive+' / 5');
  $('note').hidden=clock>noticeEnd||!!roll;txt('note',notice);$('note').className=noticeType;
- let dd=dist(player,hunter),warn=hide&&!prep?(hunter.aim===player?'내 사물이 조준당했어!':danger>.54?'술래가 의심 중이야':dd<5?'내 근처에 술래 · '+Math.ceil(dd)+'m':''):'';
+ let dd=dist(player,hunter),warn=hide&&!out&&!prep?(hunter.aim===player?'내 사물이 조준당했어!':danger>.54?'술래가 의심 중이야':dd<5?'내 근처에 술래 · '+Math.ceil(dd)+'m':''):'';
  $('warning').hidden=!warn;txt('warning',warn);txt('health',player.hp);$('fill').style.width=player.hp+'%';$('fill').style.background=player.hp<=34?'#ff6265':'#4be8a2';
  let phase=prep?'준비 중':scanCD>0?Math.ceil(scanCD)+'초':'사용 가능';
- html('status',hide?boxIcon+(roll&&!roll.done?'변신 중':kinds[player.t][0])+(locked?airborne(player)?' · 공중 고정':' · 고정됨':''):targetIcon+'폭죽 힌트 · '+phase);
+ $('vital').hidden=out;
+ html('status',out?boxIcon+'탈락 · '+alive+'명 생존':hide?boxIcon+(roll&&!roll.done?'변신 중':kinds[player.t][0])+(locked?airborne(player)?' · 공중 고정':' · 고정됨':''):targetIcon+'폭죽 힌트 · '+phase);
  let kb=(k,s)=>'<span><kbd>'+k+'</kbd>'+s+'</span>',cd=t=>t>0?' '+Math.ceil(t)+'초':'';
  let choosing=hide&&roll&&!roll.done,canRetry=hide&&prep&&rerolls&&!roll;
  let hints=choosing?kb('1 / 2','사물 선택')+(rerolls&&prep?kb('X','다시 돌리기'):''):

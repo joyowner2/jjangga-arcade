@@ -475,8 +475,8 @@ GAMES.club={title:'코인클럽',tile:'#clubTile',url:'coin-club.html?v=1'}
 GAMES.mallow={title:'말랑로얄',tile:'#mallowTile',url:'Mallow-Royale.html?v=3'}
 $('#mallowTile').onclick=()=>openGame('mallow')
 const hideCode=new URLSearchParams(location.search).get('hide')||''
-GAMES.hide={title:'꼭꼭 숨어라!',tile:'#hideTile',url:'Prop-Town.html?v=4'+(location.hash==='#hide'&&/^[A-HJ-NP-Z2-9]{8}$/.test(hideCode)?'&room='+hideCode:'')}
-$('#hideTile').onclick=()=>{GAMES.hide.url='Prop-Town.html?v=4';openGame('hide')}
+GAMES.hide={title:'꼭꼭 숨어라!',tile:'#hideTile',url:'Prop-Town.html?v=5'+(location.hash==='#hide'&&/^[A-HJ-NP-Z2-9]{8}$/.test(hideCode)?'&room='+hideCode:'')}
+$('#hideTile').onclick=()=>{GAMES.hide.url='Prop-Town.html?v=5';openGame('hide')}
 let current=''
 // Keep old bookmarks and room invitations usable after the move.
 function routeOf(){
