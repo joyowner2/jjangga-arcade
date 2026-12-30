@@ -55,6 +55,25 @@ dialog{padding:25px 26px;border:4px solid var(--ink);background:#fffcf0;color:va
 .pill.acct span{max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #acctModal form,#acctInfo{display:grid;gap:10px}#acctModal [hidden]{display:none!important}#acctModal input{font:inherit;font-size:17px;padding:11px 13px;border:3px solid var(--ink);border-radius:14px;background:#fff;color:var(--ink)}
 .am-desc{margin:0;font-size:15px}.am-err{margin:0;min-height:1.2em;color:#d23c3c;font-weight:700;font-size:14px}.am-note{margin:0;font-size:12px;opacity:.7}
+#acctModal,#recovery{width:min(430px,93vw);max-height:90dvh;overscroll-behavior:contain;padding:22px clamp(15px,5vw,24px)}
+#acctModal h2,#recovery h2{margin:4px 30px 18px}
+#acctModal input{min-width:0;width:100%}
+.account-x{position:absolute;right:12px;top:12px;width:34px;height:34px;border:2px solid var(--ink);border-radius:50%;background:#fff;font:24px/1 sans-serif}
+.account-links{display:flex;align-items:center;justify-content:center;gap:10px;padding-top:7px}
+.account-links button{font-size:16px;min-height:40px;color:#254a99}
+.account-links button+button:before{content:"";border-left:2px solid #d8d8cc;margin-right:10px}
+.account-links button:hover{text-decoration:underline;text-underline-offset:4px}
+#recovery [hidden]{display:none!important}
+#recovery form,#rcResult{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+#recovery label{display:grid;gap:4px;font-size:15px;text-align:left}
+#recovery input{font:inherit;font-size:16px;padding:10px 12px;color:var(--ink);border:var(--rim);border-radius:12px;min-width:0;width:100%;background:white}
+#recovery input:read-only{background:#eef3fc}
+#recovery .am-desc{background:#e5f4ff;padding:11px 12px;border:2px solid var(--ink);border-radius:14px;font-size:14px;line-height:1.5}
+#recovery .am-note{font-size:13px;opacity:1;color:#4e5884}
+#recovery .am-err:empty{display:none}
+#recovery button:disabled{opacity:.55;cursor:wait}
+#rcKey{user-select:all;-webkit-user-select:all;overflow-wrap:anywhere;background:#fff;border:2px dashed var(--ink);border-radius:12px;padding:12px;font:bold 17px/1.6 monospace}
+#rcBack{margin-top:8px;min-height:42px;padding:6px 10px 0;font-size:16px}
 .am-me{display:flex;align-items:center;gap:14px;justify-content:center}.am-me svg{width:54px;height:54px;padding:8px;border:3px solid var(--ink);border-radius:50%;background:#ffe353}.am-me b{font-size:24px}.am-coins{font-size:20px;font-weight:800;margin-top:2px}
 .am-rank{text-align:left;background:#fff;border:3px solid var(--ink);border-radius:14px;padding:9px 14px}.am-rank ol{margin:6px 0 0;padding-left:22px}.am-rank li{margin:2px 0}.am-rank li.me{font-weight:800;color:#d2662c}
 dialog::backdrop{background:#1026549c;backdrop-filter:blur(4px)}dialog h2{font-size:27px;margin-top:10px}
@@ -334,15 +353,44 @@ main{width:min(1450px,96%)}
 </main>
 <footer>★ &nbsp; JJANGGA ARCADE &nbsp; ★</footer>
 <dialog id="modal" aria-labelledby="modalTitle"><div id="art"></div><h2 id="modalTitle"></h2><p id="message"></p><button id="ok" class="action">확인</button><button id="cancel" class="secondary">닫기</button></dialog>
-<dialog id="acctModal" aria-labelledby="acctTitle"><h2 id="acctTitle">로그인</h2>
-<form id="acctForm" autocomplete="on"><p class="am-desc">코인클럽·윷놀이 한마당·뻥카클럽에서 같은 지갑을 써요. 로그인하면 원모어웨일과 토스트홉의 최고 기록이 아이디와 함께 랭킹에 올라가요.</p>
+<dialog id="acctModal" aria-labelledby="acctTitle"><h2 id="acctTitle">로그인</h2><button type="button" class="account-x" id="acctDismiss" aria-label="닫기">×</button>
+<form id="acctForm" autocomplete="on" method="dialog"><p class="am-desc">코인클럽·윷놀이 한마당·뻥카클럽에서 같은 지갑을 써요. 로그인하면 원모어웨일과 토스트홉의 최고 기록이 아이디와 함께 랭킹에 올라가요.</p>
 <input id="acctName" name="username" maxlength="12" placeholder="아이디 (2~12자, 한글·영어·숫자)" autocomplete="username">
 <input id="acctPw" name="password" type="password" maxlength="64" placeholder="비밀번호 (4자 이상)" autocomplete="current-password">
-<p id="acctErr" class="am-err"></p><button class="action" id="acctLogin" type="submit">로그인</button><button class="secondary" id="acctSignup" type="button">처음이에요 · 회원가입</button>
-<p class="am-note">이메일 복구가 없어요. 다른 사이트 비밀번호는 쓰지 마세요.</p></form>
+<p id="acctErr" class="am-err" role="alert"></p><button class="action" id="acctLogin" type="submit">로그인</button>
+<div class="account-links"><button id="acctSignup" type="button">회원가입</button><button id="acctForgot" type="button">비밀번호 찾기</button></div>
+<p class="am-note">가입 후 내 정보에서 예비 코드를 받아 보관해 주세요.</p></form>
 <div id="acctInfo" hidden><div class="am-me"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4.2"/><path d="M3.5 21c.8-4.6 4.2-7 8.5-7s7.7 2.4 8.5 7Z"/></svg><div><b id="acctMe"></b><div class="am-coins">💰 <span id="acctCoins"></span></div></div></div>
 <p class="am-desc" id="acctHint">코인클럽·윷놀이 한마당·뻥카클럽에서 같이 쓰는 가상 머니예요.</p><div class="am-rank"><b>돈 순위</b><ol id="acctRank"><li>불러오는 중…</li></ol></div>
+<div class="account-links"><button id="acctReset" type="button">비밀번호 재설정</button><button id="acctBackup" type="button">예비 코드 발급</button></div>
 <button class="action" id="acctClose" type="button">닫기</button><button class="secondary" id="acctOut" type="button">로그아웃</button></div></dialog>
+<dialog id="recovery" aria-labelledby="rcTitle">
+  <h2 id="rcTitle">비밀번호 찾기</h2>
+  <button class="account-x" type="button" id="rcClose" aria-label="닫기">×</button>
+  <form id="rcForm" method="dialog">
+    <p class="am-desc">보관해 둔 예비 코드를 입력해 주세요.<br>없다면 오락실 운영자에게 본인 확인 후<br>15분 동안 쓸 수 있는 복구 코드를 받으세요.</p>
+    <label>아이디<input id="rcName" name="username" autocomplete="username" maxlength="12" autocapitalize="none" spellcheck="false" required></label>
+    <label>복구 코드 또는 예비 코드<input id="rcCode" type="password" autocomplete="one-time-code" placeholder="코드를 붙여 넣어 주세요" maxlength="80" spellcheck="false" required></label>
+    <label>새 비밀번호<input id="rcNew" type="password" autocomplete="new-password" placeholder="8~64자 · 한글만 쓰면 최대 24자" maxlength="64" required></label>
+    <label>새 비밀번호 확인<input id="rcConfirm" type="password" autocomplete="new-password" placeholder="한 번 더 입력해 주세요" maxlength="64" required></label>
+    <p class="am-note">변경하면 모든 기기에서 로그아웃돼요.<br>코인과 게임 기록은 그대로 남아요.</p>
+    <p class="am-err" role="alert" id="rcError"></p>
+    <button class="action" type="submit">비밀번호 재설정</button>
+  </form>
+  <form id="rcBackup" method="dialog" hidden>
+    <p class="am-desc">비밀번호를 잊었을 때 혼자서 계정을 복구할 수 있어요. 새로 발급하면 이전 예비 코드는 만료돼요.</p>
+    <label>아이디<input id="rcOwner" autocomplete="username" readonly></label>
+    <label>현재 비밀번호<input id="rcCurrent" type="password" autocomplete="current-password" maxlength="64" required></label>
+    <p class="am-err" role="alert" id="rcBackupError"></p>
+    <button class="action" type="submit">예비 코드 발급</button>
+  </form>
+  <div id="rcResult" role="status" hidden>
+    <p class="am-desc" id="rcMessage"></p>
+    <code id="rcKey" hidden></code>
+    <button class="action" id="rcCopy" type="button" hidden>예비 코드 복사</button>
+  </div>
+  <button class="secondary" id="rcBack" type="button">로그인으로 돌아가기</button>
+</dialog>
 <dialog id="rankModal" aria-labelledby="rankTitle">
   <div class="rankHeading">
     <svg viewBox="0 0 32 32" aria-hidden="true"><use href="#cup"/></svg>
@@ -436,7 +484,7 @@ addEventListener('hashchange',()=>sync())
 const SB_RPC='https://dnhhhpmumelbwptltllw.supabase.co/rest/v1/rpc/',SB_KEY='sb_publishable_VmwEduQvyQUW2clqeUURtQ_kWEz2Gcc'
 const AERR={bad_name:'아이디는 2~12자, 한글·영어·숫자·_ 만 쓸 수 있어요',bad_pw:'비밀번호는 4자 이상이어야 해요',name_taken:'이미 있는 아이디예요. 다른 걸로 해 주세요',bad_login:'아이디나 비밀번호가 틀렸어요',too_many:'비밀번호를 여러 번 틀렸어요. 1분 뒤에 다시 해 주세요',no_session:'로그인이 풀렸어요. 다시 로그인해 주세요'}
 const aerr=m=>AERR[m]||(/[가-힣]/.test(m||'')?m:'연결이 불안정해요. 잠시 뒤 다시 해 주세요')
-async function arpc(fn,args,keepalive=false){const r=await fetch(SB_RPC+fn,{method:'POST',keepalive,headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json'},body:JSON.stringify(args||{})})
+async function arpc(fn,args,keepalive=false,signal){const r=await fetch(SB_RPC+fn,{signal,method:'POST',keepalive,headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json'},body:JSON.stringify(args||{})})
  const t=await r.text();let d=null;try{d=JSON.parse(t)}catch{};if(!r.ok)throw Error((d&&d.message)||'net');if(d&&d.error)throw Error(d.error);return d}
 const getAcct=()=>{try{const a=JSON.parse(localStorage.getItem('yut.acct')||'null');return a&&a.token&&a.id?a:null}catch{return null}}
 const setAcct=a=>{try{localStorage.setItem('yut.acct',a?JSON.stringify(a):'')}catch{}}
@@ -457,13 +505,15 @@ function acctView(){const a=getAcct();$('#acctForm').hidden=!!a;$('#acctInfo').h
  if(a){$('#acctMe').textContent=a.name;$('#acctCoins').textContent=won(a.coins);$('#acctHint').textContent=a.coins<100?'코인클럽의 무료 도전으로 참가비를 모을 수 있어요.':'코인클럽·윷놀이 한마당·뻥카클럽에서 같이 쓰는 가상 머니예요.'}}
 async function acctAuth(fn){const name=$('#acctName').value.trim(),pw=$('#acctPw').value,err=$('#acctErr')
  if(!name||!pw){err.textContent='아이디와 비밀번호를 넣어 주세요';return}
- err.textContent='';$('#acctLogin').disabled=$('#acctSignup').disabled=true
+ err.textContent='';$('#acctLogin').disabled=$('#acctSignup').disabled=$('#acctForgot').disabled=true
  try{const d=await arpc(fn,{p_name:name,p_pw:pw});setAcct({token:d.token,id:d.id,name:d.name,coins:d.coins});$('#acctPw').value='';acctPaint();acctView();acctRank();ding(700);if(window.arcadeRanks?.loginDone())amodal.close()}
- catch(e){err.textContent=aerr(e.message)}finally{$('#acctLogin').disabled=$('#acctSignup').disabled=false}}
+ catch(e){err.textContent=aerr(e.message)}finally{$('#acctLogin').disabled=$('#acctSignup').disabled=$('#acctForgot').disabled=false}}
 $('#acct').onclick=()=>{$('#acctErr').textContent='';acctView();amodal.showModal();ding(512);if(getAcct()){acctRank();acctRefresh()}else $('#acctName').focus()}
 $('#acctForm').onsubmit=e=>{e.preventDefault();acctAuth('yut_login')}
 $('#acctSignup').onclick=()=>acctAuth('yut_signup')
 $('#acctClose').onclick=()=>amodal.close()
+$('#acctDismiss').onclick=()=>amodal.close()
+amodal.addEventListener('close',()=>{$('#acctPw').value=''})
 $('#acctOut').onclick=async()=>{const a=getAcct();setAcct(null);acctPaint();acctView();if(a)try{await arpc('yut_logout',{p_token:a.token})}catch{}}
 amodal.addEventListener('click',e=>{if(e.target===amodal)amodal.close()})
 addEventListener('storage',e=>{if(e.key==='yut.acct')acctPaint()})
@@ -471,6 +521,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)acctRefres
 matchMedia('(max-width:760px)').addEventListener('change',acctPaint)
 acctRefresh()
 </script>
+<script src="recovery.js?v=1"></script>
 <script src="rankings.js?v=1"></script>
 <script>
 // Coin Club is an iframe on the same origin. Only the arcade handles the account token.
