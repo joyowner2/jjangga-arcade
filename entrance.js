@@ -4,7 +4,14 @@ window.entryUI=(()=>{
  const login=$('#acctLogin'),join=$('#acctSignup'),pw=$('#acctPw'),intro=$('#acctForm .am-desc'),original=intro.textContent;
  let verified=null,owner=null,signup=false,fromGate=false,seq=0,opening='',loadTimer;
  const message=t=>{status.textContent=t||'';status.hidden=!t};
+ let shortcut=null;
+ function checkShortcut(){
+  if(shortcut&&shortcut.id!==String(getAcct()?.id||''))shortcut=null;
+  $('#backGate').textContent=shortcut?(shortcut.source==='tv'?'‹ 집으로':'‹ 내 마을로'):'‹ 첫 화면';
+  return shortcut
+ }
  function paint(){
+  checkShortcut();
   const a=getAcct();
   $('#visitLabel').textContent=a?'마을 시작':'로그인';
   $('#enrollLabel').textContent=a?'내 계정':'회원가입';
@@ -52,7 +59,7 @@ window.entryUI=(()=>{
   if(amodal.open)amodal.close();
   if($('#rankModal').open)$('#rankModal').close();
   hideTown();message('');gate.hidden=true;town.hidden=false;$('#townLoading').hidden=false;
-  owner={id:a?String(a.id):'',name:a?.name||''};
+  owner={id:a?String(a.id):'',name:a?.name||'',resume:!!checkShortcut()&&shortcut.id===String(a?.id||'')};shortcut=null;
   $('#townAccount').textContent=a?a.name+' · 짱가마을':'짱가마을 · 이 기기에서 체험';
   opening=String(++seq);
   village.onerror=()=>{if(!town.hidden){go('title',true);message('마을을 열지 못했어요. 다시 시도해 주세요.')}};
@@ -62,13 +69,23 @@ window.entryUI=(()=>{
    if(window.packedTown){
     const background='url('+JSON.stringify($('#villageView').src)+')';
     village.srcdoc=dec(window.packedTown).replace('url("meadow.png")',()=>background);
-   }else village.src='village.html?v=9';
+   }else village.src='village.html?v=10';
   }catch{village.onerror()}
  }
- window.openVillageArcade=sender=>{if(sender===village.contentWindow&&!town.hidden&&owner)go('games')};
+ window.openVillageArcade=(sender,source)=>{
+  if(sender!==village.contentWindow||town.hidden||!owner)return;
+  shortcut=['tv','cabinet'].includes(source)?{id:owner.id,source}:null;
+  checkShortcut();go('games')
+ };
  window.arcadeVisitor=sender=>{
   if(sender!==village.contentWindow||town.hidden||!owner)return null;
-  return {id:owner.id,name:owner.name,run:opening}
+  return {id:owner.id,name:owner.name,run:opening,resume:owner.resume}
+ };
+ window.villagePost=async(sender,action,data={})=>{
+  if(sender!==village.contentWindow||town.hidden||!owner?.id)throw Error('no_session');
+  const a=getAcct();if(!a||String(a.id)!==owner.id||a.token!==verified)throw Error('no_session');
+  if(!['list','send','claim'].includes(action))throw Error('invalid_action');
+  return arpc('arcade_village_post',{p_token:a.token,p_action:action,p_data:data})
  };
  window.plazaConnection=sender=>{
   if(sender!==village.contentWindow||town.hidden||!owner?.id)return null;
@@ -95,7 +112,7 @@ window.entryUI=(()=>{
   if(!town.hidden&&((owner?.id&&key==='village')||(!owner?.id&&key==='guest')))return;
   hideTown();gate.hidden=false;paint();
   if(key==='guest'){launch(null);return}
-  if(key==='title')verified=null;
+  if(key==='title'){verified=null;shortcut=null}
   const a=getAcct();
   if(a&&(!key||key==='village')){
    if(a.token!==verified){
@@ -116,7 +133,8 @@ window.entryUI=(()=>{
  $('#enroll').onclick=()=>getAcct()?$('#acct').click():showAuth(true);
  $('#dayVisit').onclick=()=>go('guest');
  $('#gamesGate').onclick=$('#toGames').onclick=()=>go('games');
- $('#backGate').onclick=$('#toTitle').onclick=()=>go('title');
+ $('#backGate').onclick=()=>{const last=checkShortcut();if(last)go(last.id?'village':'guest',true);else go('title')};
+ $('#toTitle').onclick=()=>go('title');
  $('#gateRank').onclick=()=>$('#rankOpen').click();
  $('#gateSound').onclick=()=>{ $('#sound').click();updateAudio() };
  function updateAudio(){
