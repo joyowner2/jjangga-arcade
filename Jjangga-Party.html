@@ -1014,6 +1014,100 @@ aside{display:flex;flex-direction:column;gap:10px;min-width:0}.standings{display
  .sticks .padGroup.onlyKeys:not(:only-child) .moveKey{min-width:0;padding:2px;overflow:hidden}
  .sticks .padGroup.onlyKeys:not(:only-child):not(:has(.k1)) .k0{grid-column:1/-1;max-width:none}
 }
+.botBar,.botTotal,.botStepper{display:flex;align-items:center;gap:10px}
+.botBar{justify-content:space-between;background:#e4eefb;border-radius:18px;padding:5px 7px 5px 10px;color:#173867;font-weight:900;line-height:1.12;white-space:nowrap;font-size:16px;font-variant-numeric:tabular-nums}
+.botTotal b{display:inline-flex;align-items:center;background:#173a6d;color:#fff8da;border-radius:30px;padding:7px 11px}
+.botTotal span{color:#335a84;font-size:.92em}
+.botStepper strong{min-width:3.1em;text-align:center;color:#13386c}
+.botStepper .stepBot{display:grid;place-content:center;min-height:0;width:39px;height:36px;font-size:25px;font-weight:1000;line-height:1;border-radius:13px;border:1px solid #a4bdd9;background:#fff;color:#185193;box-shadow:0 2px #95b0cf;padding:0;touch-action:manipulation}
+.botStepper .addBot{background:#ffdf54;border-color:#efae23;color:#643a02;box-shadow:0 2px #c8820e}
+.botStepper button:active:not(:disabled){transform:translateY(2px);box-shadow:none}
+.botStepper button:disabled{background:#d7e2ef;border-color:#c9d7ea;color:#7c92ac;opacity:1;box-shadow:none}
+.botBar button:focus-visible,.botSeat button:focus-visible{outline:3px solid #0a92e1;outline-offset:2px}
+.home .botBar{margin-top:10px}
+.botRoster{display:grid;min-width:0;gap:10px}
+.partySeats .botSeat{background:#ebe4fc;border-color:#d5c9ee;color:#4d3883}
+.partySeats .botSeat small{color:#764db1;font-weight:900}
+.partySeats .botSeat .botBye{background:#614499;display:grid;place-items:center;border:2px solid #fff;width:24px;height:24px;line-height:1;top:-6px;right:-4px;min-height:0;padding:0}
+.partySeats .botSeat .botBye:before{content:"";position:absolute;inset:-6px}
+.partySeats .botSeat:has(.botBye){padding-right:10px}
+.partySeats .botSeat b{font-size:clamp(12px,1.71vmin,17px)}
+@media(max-width:680px){
+ .botBar{padding:4px 6px;gap:5px;font-size:14px;border-radius:14px}
+ .botTotal,.botStepper{gap:6px}
+ .botStepper .stepBot{width:37px;height:35px;border-radius:11px}
+ .botTotal b{padding:7px 9px}
+ .botRoster{gap:9px}
+ .pickPanel:has(.botRoster){gap:10px}
+ .pickPanel:has(.botRoster) .postcard{height:clamp(112px,19.5dvh,202px)}
+ .pickPanel:has(.botRoster) .mapRail img{max-height:8dvh}
+ .pickPanel:has(.botRoster) .partySeats{row-gap:8px}
+ .pickPanel:has(.botRoster) .partySeats .portrait{max-height:35px}
+ .pickPanel:has(.botRoster) .roleInput{gap:6px}
+ .home:has(.botBar) .starPod{max-height:15dvh}
+ .home:has(.walkChoice) .starPod{max-height:12dvh}
+ .home:has(.botBar) .setup .actions button{padding:6px 3px}
+}
+@media(max-height:730px) and (orientation:portrait){
+ .home:has(.botBar) .setup{padding-block:12px}
+ .home:has(.botBar) .setup :is(.actions,.botBar,.walkChoice,.field){margin-top:6px}
+ .home:has(.botBar) .starPod{display:none}
+ .home:has(.botBar) .sceneTitle h1{font-size:31px}
+ .pickPanel:has(.botRoster){gap:7px;padding-block:10px}
+ .pickPanel:has(.botRoster) .chooseFace{gap:5px}
+ .pickPanel:has(.botRoster) .film .puppet{width:12dvh}
+}
+@media(max-height:550px) and (orientation:landscape){
+ .botBar{padding:2px 5px;font-size:13px;border-radius:11px}
+ .botTotal b{padding:5px 8px}
+ .botStepper .stepBot{width:33px;height:26px;font-size:20px;border-radius:9px}
+ .botRoster{gap:6px}
+ .home .botBar{margin-top:4px}
+ .home:has(.botBar) .setup .nameField #nickname{height:28px}
+ .home:has(.botBar) .setup .between small{font-size:10px}
+ .pickPanel:has(.botRoster){gap:4px;padding-block:5px}
+ .pickPanel:has(.botRoster) .mapRail img{max-height:12dvh;object-fit:cover}
+ .pickPanel:has(.botRoster) .partySeats .portrait{max-height:8dvh}
+ .pickPanel:has(.botRoster) .setupBottom{gap:4px}
+ .pickPanel:has(.botRoster) .setupBottom .btn{padding-inline:6px}
+ .pickPanel:has(.botRoster) .setupBottom .primary{min-width:82px}
+ .pickPanel:has(.botRoster) .fireUp{gap:5px}
+}
+/* Seven characters plus a draw, and one editor shared by the human and bot seats. */
+.castingDesk .roles button:nth-child(5){grid-column:span 2}
+.castingDesk .roles button{position:relative}
+.castingDesk .roles .randomFace{background:linear-gradient(148deg,#305ec3,#493391);border-color:#766ade;color:#fff9d5;position:relative;isolation:isolate}
+.randomFace:before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-conic-gradient(from 20deg,#c6f3ff1a 0 12deg,transparent 12deg 35deg)}
+.randomDie{display:grid;place-items:center;height:clamp(44px,9dvh,86px);font-size:clamp(32px,6.5dvh,65px);font-weight:1000;line-height:1;color:#ffe34a;text-shadow:0 .06em #a44e08,0 .1em #172755;transform:rotate(10deg)}
+.randomFace:hover .randomDie{animation:botWiggle .48s ease-in-out}
+@keyframes botWiggle{40%{transform:rotate(-16deg) scale(1.12)}}
+.castingDesk .roles .picked .portrait{animation:castBounce .25s ease-out}
+@keyframes castBounce{0%{transform:translateY(5%) scale(.85)}65%{transform:translateY(-7%) scale(1.06)}}
+.partySeats .botSeat:has(.editBot){padding:0}
+.partySeats .editBot{width:100%;height:100%;min-width:0;padding:4px 3px;display:flex;align-items:center;background:transparent;box-shadow:none;text-align:left;color:inherit;line-height:1.22;border-radius:12px}
+.partySeats .botSeat:has(.botBye) .editBot{padding-right:11px}
+.partySeats .editBot:hover{background:#d4c1ff}
+.partySeats .botSeat.mine,.partySeats .botSeat.mine .editBot{background:#ffeb93;border-color:#f8a419;color:#593302}
+.botSeat.mine small{color:#724500}
+.castLinks{display:flex;align-items:center;gap:7px;justify-content:center}
+.castLinks button{padding:7px 16px;background:#e5eefc;color:#154474;border-radius:13px;font-size:15px;min-height:34px}
+.castLinks .allBots{background:#6454ba;color:white}
+.home:has(.botBar) .botTotal b{color:white}
+@media(max-width:740px) and (orientation:portrait){
+ .randomDie{height:min(8dvh,16vw);font-size:min(6.5dvh,14vw)}
+ .home:has(.botBar) .starPod{width:min(12dvh,24vw)}
+ .home:has(.walkChoice) .starPod{width:min(9.5dvh,20vw)}
+ .pickPanel .partySeats .editBot{padding-block:2px}
+ .pickPanel .chooseFace>small{font-size:12px}
+ .pickPanel .roles small{font-size:11px}
+ .pickPanel .castLinks button{font-size:13px;padding-inline:9px}
+}
+@media(max-height:540px) and (orientation:landscape){
+ .randomDie{height:11dvh;font-size:9dvh}
+ .partySeats .editBot{padding-block:1px}
+ .castLinks button{font-size:12px;padding:3px 6px;min-height:25px}
+}
+@media(prefers-reduced-motion:reduce){.castingDesk .roles .picked .portrait,.randomFace:hover .randomDie{animation:none}}
 </style></head><body><div id="root"></div><div id="network" hidden role="status"></div><div id="overlay"></div><div id="toast" role="status"></div><script>'use strict';
 const people=['깅과장','셩차장','쏘사원','코대리','짱부장','호사장','삐인턴'],colors=['#179788','#ea4148','#9555c5','#496de7','#efa511','#fb7222','#169cd4'];
 // One More Whale – six equiprobable faces, total 21 on every die.
@@ -1082,7 +1176,7 @@ const rules=[
  '초록 원에서 탈출 버튼을 꾹! 네 번 합쳐 18명이 탈출하면 성공.',
  '우리 색 원으로 금고를 끌어. 노란 장애물은 둘이 함께 뛰어넘어!',
  '사장님은 도장을 찍어! 직원은 찍히기 직전 방패로 튕겨내!',
- '초록불에 Z를 꾹! 노란불에 손을 떼. 빨간불에 움직이면 뒤로 밀려!',
+ '초록엔 Z 꾹, 노랑엔 손 떼! 빨강에 달리면 −6m. 60m 먼저 도착하면 승리!',
  '반짝이는 사람이 Z로 노를 저어! 둘이 번갈아 저으면 배가 빨라져.',
  'Z, X를 번갈아 눌러 줄을 당겨! 가운데 깃발을 우리 쪽으로 당겨 와.',
  '공격은 위아래로 겨냥해 슛! 골키퍼는 움직여서 막고 Z로 두 팔을 쫙!',
@@ -1094,6 +1188,7 @@ const rules=[
  '보안실은 위·아래 빔을 발사! 직원은 낮은 빔을 넘고 높은 빔에 숙여.',
  'Z를 누른 만큼 멀리 가! 힘을 맞춰 손을 떼고 표적 안에 멈춰 봐.'
 ];
+const exitMetres=60;
 const miniSeconds=miniNames.map(()=>18);
 const format=k=>k<8?k%4:[4,2,3,1,0,4,1,2,0,4,2,3,1,4,0,4][k-8];
 const games=()=>ids(miniNames.length);
@@ -1284,8 +1379,9 @@ const actor=g=>g.order[g.turn%g.p.length];
 function random(g,n){g.seed=(Math.imul(1664525,g.seed)+1013904223)>>>0;return Math.floor(n*(g.seed/4294967296))}
 function shuffle(g,a){a=a.slice();for(let i=a.length-1;i>0;i--){let j=random(g,i+1);[a[j],a[i]]=[a[i],a[j]]}return a}
 const die=g=>1+random(g,6);
-function makeGame(labels,n,total,seed,choice=4,practice=-1,map=0){
- const count=n===1?6:n;
+function makeGame(labels,n,total,seed,choice=4,practice=-1,map=0,botCount=Math.max(0,2-n)){
+ if(!Number.isInteger(n)||n<1||!Number.isInteger(botCount)||botCount<0||n+botCount<2||n+botCount>6)throw RangeError('사람과 봇을 합쳐 2~6명이어야 해.');
+ const count=n+botCount;
  useBoard(map);let g={version:10,map,n,total,turn:0,phase:'tour',seed,order:ids(count),throws:[],faces:[],p:[],quote:20,change:0,saleRound:0,deck:[],star:5,starsBought:0,roll:0,left:0,msg:'',motion:null,mini:null,practice,miniList:[],log:[]};
  let used=new Set(),preferred=Array.isArray(choice)?choice:[choice],faces=ids().map(()=>-1);
  for(let i=0;i<n;i++){
@@ -1669,13 +1765,18 @@ function payout(g,state){
  m.totals=state.score.slice();m.scores=state.person.map(p=>p.pts);
  const f=format(k);
  m.winners=f===3?(m.totals[0]>=(coopGoal(k,g.p.length))?[0]:[]):ids(m.groups.length).filter(j=>m.totals[j]===Math.max(...m.totals));
+ if(k===13){
+  m.finish=state.finish?.slice()||m.groups.map(()=>0);
+  const first=Math.min(...m.finish.filter(Boolean));
+  if(Number.isFinite(first))m.winners=ids(m.groups.length).filter(j=>m.finish[j]===first)
+ }
  m.pay=g.p.map((p,j)=>{
   let ok=m.winners.includes(team(m,j)),reward=m.flash?(ok?4:0):(ok?5:1);
   if(ok)p.wins++;p.earned+=reward;p.cash+=reward;return reward
  });
  m.sale=f===3&&!!m.winners.length&&round(g)<g.total&&g.practice<0;
  if(m.sale)g.saleRound=round(g)+1;
- g.miniList.push({round:round(g),flash:m.flash,kind:k,groups:m.groups,totals:m.totals,won:m.winners,bonus:m.pay});
+ g.miniList.push({round:round(g),flash:m.flash,kind:k,groups:m.groups,totals:m.totals,...(m.finish?{finish:m.finish}:{}),won:m.winners,bonus:m.pay});
  g.phase='reward';return true
 }
 function step(g){
@@ -1728,9 +1829,13 @@ function validState(d){
  if(!d.members.every(m=>m&&typeof m.id==='string'&&m.id.length===88&&typeof m.name==='string'&&m.name.length<=24)||new Set(d.members.map(m=>m.id)).size!==d.members.length)return false;
  const g=d.game;
  if(!d.members.every(m=>facesAll().includes(m.face))||new Set(d.members.map(m=>m.face)).size!==d.members.length)return false;
+ const bots=d.options.bots??0;
+ if(!Number.isInteger(bots)||bots<0||d.members.length+bots>6)return false;
+ const pins=d.options.botPins;
+ if(pins!==undefined&&(!Array.isArray(pins)||pins.length>bots||new Set(pins).size!==pins.length||!pins.every(f=>d.options.roster.slice(0,bots).includes(f))))return false;
  if(!g)return g===null;
  if(d.options.stage!=='cast'||d.options.map!==g.map)return false;
- const seats=g.p?.length;if(!Array.isArray(g.p)||seats!==g.n&&seats!==6||seats<2)return false;
+ const seats=g.p?.length;if(!Array.isArray(g.p)||seats!==d.members.length+bots||seats<2)return false;
  if(g.version!==10||!Number.isInteger(g.map)||!plans[g.map]||!stages.includes(g.phase)||g.n!==d.members.length||g.total!==d.options.rounds||!Number.isInteger(g.turn)||g.turn<0||g.turn>=seats*g.total||!targets.includes(g.star))return false;
  if(g.finalFee!==undefined&&(!finalFees.includes(g.finalFee)||round(g)!==g.total))return false;
  if(!Number.isInteger(g.quote)||g.quote<16||g.quote>26||!Number.isSafeInteger(g.saleRound))return false;
@@ -2125,7 +2230,7 @@ function cellIndex(p){return floor((p.x+10.2)/1.7)+12*floor((p.z+6)/1.5)}
 // Eleven more events. The host uses the same 60 Hz clock, controls and seed for all seats.
 function setupExtra(s){
  const k=s.k;
- if(k===13){s.light=0;s.greenAt=0;s.until=1.65;s.caught=0}
+ if(k===13){s.finish=s.groups.map(()=>0);s.light=0;s.greenAt=0;s.until=1.65;s.caught=0}
  if(k===14)s.boats=s.groups.map(a=>({who:a[0],delay:.12,v:0,n:0,lock:0,wait:0}));
  if(k===15)s.rope=0;
  if(k===19)for(let j=0;j<5;j++)makeFlame(s);
@@ -2135,7 +2240,7 @@ function setupExtra(s){
  for(let p of s.person){
   const j=s.groups[p.g].indexOf(p.i),g=p.g,i=p.i;
   p.j=j;p.clock=0;p.val=0;p.botLag=.34+rnd(s)*.22;
-  if([13,17,23].includes(k)){p.x=k===13?-8.6:k===17?-5.6:-8.84;p.z=(i-2.5)*1.93}
+  if([13,17,23].includes(k)){p.x=k===13?-8.6:k===17?-5.6:-8.84;p.z=laneOffset(i,k===13?s.person.length:6)*1.93}
   if(k===14){p.x=-8;p.z=laneOffset(g,s.groups.length)*3.91+(j-.5)*1.58}
   if(k===15){p.x=(g?1:-1)*(2.8+2.49*j);p.z=(g?1:-1)*.76;p.need=1}
   if(k===16){p.x=g?7.9:-8.55;p.z=g?(j-(s.groups[g].length-1)/2)*2.21:0;p.skill=g?j*.56+.36:0;p.aim=p.z;p.goal=p.z}
@@ -2217,9 +2322,17 @@ function extraTick(s,input){
   const cmd=input[p.i]||extraBot(s,p),g=p.g,b=cmd[2]||0,a=(cmd[3]||0)|(b&~(p.past||0));p.past=b;
   const tap=a===1,alt=a===2,side=g?1:-1;
   if(k===13){
-   if(s.light===2&&b&1&&!p.foul){p.foul=true;p.cd=.64;p.val=max(0,p.val-8);burst(s,p,g,0)}
-   p.vx=s.light!==2&&!p.cd&&b&1?6.75:0;p.val+=p.vx*dt;
-   p.x=-8.6+p.val*.18;s.score[g]=p.pts=floor(p.val)
+   if(p.finishTick){
+    p.x=min(8.84,p.x+4.8*dt);p.vx=0;continue
+   }
+   if(s.light===2&&(b&1)&&!p.foul){p.foul=true;p.cd=.64;p.val=max(0,p.val-6);burst(s,p,g,0)}
+   p.vx=s.light!==2&&!p.cd&&(b&1)?6.75:0;
+   p.val=min(exitMetres,p.val+p.vx*dt);
+   p.x=-8.6+(8+8.6)*p.val/exitMetres;s.score[g]=p.pts=floor(p.val);
+   if(p.val>=exitMetres){
+     p.finishTick=s.finish[g]=max(1,round(t/dt));
+     p.flash=.54;p.leap=.37;p.foul=false;burst(s,p,g)
+   }
   }
   if(k===14){
    const o=s.boats[g];
@@ -3927,7 +4040,7 @@ function base(k,count){
   link([0,.823,.866],[0,.823,1.11],.412,butter,.41,18);
   block(0,.817,1.136,.114,.381,.094,ink)
  }
- if(k===13||k===17||k===23)for(let i=1;i<6;i++)block(0,.026,(i-3)*1.93,20.59,.022,.056,milk);
+ if(k===17||k===23)for(let i=1;i<6;i++)block(0,.026,(i-3)*1.93,20.59,.022,.056,milk);
  if(k===13)for(let j=-10;j<=10;j++)block(8,.036,j*.55,.47,.033,.55,j%2?ink:milk);
  if(k===14)for(let i of [-1,1])for(let j=-10;j<=10;j++)ell(j,.059,i*1.96,.18,.17,.19,j%2?red:milk);
  if(k===15||k===18)for(let i of [-1,1]){block(i*(k===15?3:1),.03,0,.173,.046,11.97,pal[+(i===1)])}
@@ -3956,7 +4069,12 @@ function frame(s,g,cam,time){
   if(k===13){
    const signal=['0cc473','ffb417','f3463e'][s.light];
    for(let n=0;n<3;n++)sphere(-2.34+n*2.34,.97,-5.38,n===s.light?signal:ink,n===s.light?.77:.43);
-   for(let p of A){let c=pal[p.g];ring(p.x,p.z,1,p.foul?red:signal,.155);if(p.foul)use(star,p.x,2.11,p.z,.57,t*5)}
+   for(let p of A){
+    use(build('finishLane',()=>block(0,0,0,20.59,.022,.056,milk)),0,.026,p.z-.965);
+    ring(p.x,p.z,1,p.finishTick?butter:p.foul?red:signal,.155);
+    if(p.finishTick)use(star,p.x,2.26,p.z,.49,t*4)
+   }
+   use(build('finishLane',()=>block(0,0,0,20.59,.022,.056,milk)),0,.026,A[A.length-1].z+.965)
   }
   if(k===14){
    for(let [j,o] of s.boats.entries()){
@@ -4724,7 +4842,7 @@ function stageLine(g,winning=[],opts={}){
   let ctl=opts.order&&i<g.n&&!d&&(!net||me===i)&&!net?.pending;
   let label=opts.sorted?(j+1)+'번째':opts.order?(d?d.join(' + ')+' = '+sum(d):ctl?'쳐 봐!':'준비 중'):ok?'★':'';
   let card='<div class="slotHead">'+label+'</div>'+(opts.order?'<div class="overhead '+(d?'settled':'')+'">'+(d||[1,4]).map(v=>cube(v)).join('')+'</div>':'')+
-    puppet(p.face,ok?'cheer':opts.order&&!d?'ready':'idle')+'<b class="ribbon">'+nm(i)+'</b>';
+    puppet(p.face,ok?'cheer':opts.order&&!d?'ready':'idle')+'<b class="ribbon">'+nm(i)+(i>=g.n?' · 봇':'')+'</b>';
   let cls='slot '+(turn||ok?'popUp ':'')+(opts.dim&&!ok?'sigh ':'')+(ctl?'hitMe':'');
   return '<div class="sleeve" style="--co:'+colors[p.face]+';--j:'+j+'">'+(ctl?B('orderHit',card,cls,i,false,p.name+' 주사위 치기'):'<div class="'+cls+'">'+card+'</div>')+'</div>'
  }).join('')+'</div>'
@@ -4907,24 +5025,61 @@ const isTurn=()=>game&&(!net||net.live&&!net.pending)&&actor(game)<game.n&&(!net
 const rand=()=>crypto.getRandomValues(new Uint32Array(1))[0];
 const saveName=()=>{keepNames();setLocal('party.nick',settings.names[0]);setLocal('party.face',settings.face)};
 let codeDraft='',rehearsal=false;
+// Humans occupy the first seats. Only they have controllers, ready flags and connections.
+const roomCount=s=>s.members.length+(s.options.bots??0);
+const roomReady=s=>s.options.stage==='cast'&&roomCount(s)>=2&&roomCount(s)<=6&&s.members.every(m=>m.here&&m.ready);
+const localHumans=()=>onlineMode?1:settings.n;
+function localBots(){
+ const n=localHumans(),v=onlineMode?settings.quickBots:settings.bots;
+ return Number.isInteger(v)?clampNum(v,Math.max(2-n,0),6-n):Math.max(2-n,0)
+}
+function botBar(s,n){
+ const amount=s?s.options.bots??0:localBots(),total=n+amount;
+ const can=!s||s.host;
+ const less=B('botLess','−','stepBot',0,total<=2&&!s||!amount,'봇 제거');
+ const more=B('botMore','+','stepBot addBot',0,total>=6,'봇 추가');
+ return '<div class="botBar"><div class="botTotal" aria-live="polite"><b>총 '+total+'명</b><span>사람 '+n+'명</span></div>'+
+  '<div class="botStepper">'+(can?less:'')+'<strong>봇 '+amount+'명</strong>'+(can?more:'')+'</div></div>'
+}
+function editBots(cmd,face){
+ const s=net;
+ if(game||overlayType||s&&(!s.host||!s.live)||!s&&onlineMode&&!localStep)return;
+ const n=s?s.members.length:localHumans(),cur=s?s.options.bots??0:localBots();
+ const next=cur+(cmd==='botMore'?1:-1);
+ if(next<(s?0:Math.max(2-n,0))||n+next>6)return;
+ if(!s){if(localStep)keepNames();else saveName()}
+ if(cmd==='dropBot'){
+   const free=s?botRoster(s):settings.faces?.slice(n);
+   if(!free?.slice(0,cur).includes(face))return;
+   const list=s?s.options.roster:settings.faces;
+   const j=list.indexOf(face),last=list.indexOf(free[cur-1]);
+   [list[j],list[last]]=[list[last],list[j]]
+ }
+ botEdit=-1;
+ if(s){s.options.bots=next;s.options.botPins=pinnedBots(s);commitLobby(s);return}
+ if(onlineMode)settings.quickBots=next;else settings.bots=next;
+ if(localStep){settings.botPins=pinnedBots(null);pickScreen()}else home()
+}
+
 function home(){
+ botEdit=-1;
  rehearsal=false;
  localStep='';
  stopMotion();cancelMini();closePop();lastCam=null;Object.assign(lens,{over:false,zoom:1,yaw:0});game=null;phaseView='home';setBanner('');
  const s=settings,old=recent(),saved=offlineSave()?.game;
  let login='<div class="tabs">'+B('mode','한 기기로',onlineMode?'':'selected',0)+B('mode','온라인 방',onlineMode?'selected':'',1)+'</div>';
- let local='<div class="field"><div class="between"><b>사람 몇 명?</b><small>'+(s.n===1?'혼자 하면 AI 5명과 대결!':s.n===2?'1P WASD + ZXCV · 2P 방향키 + UIOP':'키보드 하나면 자동 이동 추천!')+'</small></div>'+pills('humans',[1,2,3,4,5,6],['혼자','2명','3명','4명','5명','6명'],s.n)+'</div>';
+ let local='<div class="field"><div class="between"><b>사람 몇 명?</b><small>'+(s.n===1?'봇 1명부터 5명까지!':s.n===2?'1P WASD + ZXCV · 2P 방향키 + UIOP':'키보드 하나면 자동 이동 추천!')+'</small></div>'+pills('humans',[1,2,3,4,5,6],['혼자','2명','3명','4명','5명','6명'],s.n)+'</div>';
  let setup='<div class="field nameField"><div class="between"><b>내 이름</b><input data-slot="0" id="nickname" maxlength="8" aria-label="내 이름" value="'+esc(s.names[0])+'" placeholder="내 이름"></div></div>';
  let join='<div class="joinRow"><input id="code" value="'+esc(codeDraft)+'" maxlength="6" inputmode="numeric" aria-label="방 번호 6자리" placeholder="방 번호 6자리">'+btn('enterRoom','입장','navy')+'</div>';
  let option=onlineMode?(old?btn('resumeRoom','이전 방 돌아가기 · '+old.code,'plain'):''):(saved?.version===10&&saved.phase!=='end'&&saved.practice<0?btn('resume','이어하기 · '+round(saved)+'라운드','plain'):'');
- root.innerHTML='<main class="home"><div class="sceneTitle"><div class="badge">짱가오락실　★　2~6인 파티</div><h1>망해라<br><em>주식회사</em></h1><p>쌀 때 찜하고, 먼저 달려가서 스타를 사자!</p><div class="starPod">'+puppet(s.face,'pick')+'<b>'+people[s.face]+'</b></div></div><section class="card setup">'+login+setup+(onlineMode?'':local)+(!onlineMode&&s.n>=3?'<div class="between walkChoice"><b>미니게임</b>'+pills('steering',[1,0],['자동 이동','직접 이동'],+(s.autoWalk!==false))+'</div>'+btn('mode','각자 폰으로 · 방 번호로 모이기 ›','phoneLink',1):'')+
+ root.innerHTML='<main class="home"><div class="sceneTitle"><div class="badge">짱가오락실　★　2~6인 파티</div><h1>망해라<br><em>주식회사</em></h1><p>쌀 때 찜하고, 먼저 달려가서 스타를 사자!</p><div class="starPod">'+puppet(s.face,'pick')+'<b>'+people[s.face]+'</b></div></div><section class="card setup">'+login+setup+(onlineMode?'':local+botBar(null,s.n))+(!onlineMode&&s.n>=3?'<div class="between walkChoice"><b>미니게임</b>'+pills('steering',[1,0],['자동 이동','직접 이동'],+(s.autoWalk!==false))+'</div>'+btn('mode','각자 폰으로 · 방 번호로 모이기 ›','phoneLink',1):'')+
  btn(onlineMode?'createRoom':'start',onlineMode?'방 만들기':'맵 고르기 ›','primary major')+(onlineMode?join:'')+option+
  '<div class="actions">'+btn('practice','미니게임만 하기','soft')+btn('book','주사위 도감','soft',0)+btn('help','게임 방법','soft')+'</div></section></main>';stageCast()
 }
 let localStep='';
 function beginLocal(practice=-1){
  const s=settings;
- s.practice=practice;s.edit=0;
+ botEdit=-1;s.botPins=[];s.practice=practice;s.edit=0;
  const front=onlineMode?1:s.n;
  const lineup=[s.face,...facesAll().filter(f=>f!==s.face)];
  s.faces=[...lineup.slice(0,front),...shuffle({seed:rand()},lineup.slice(front))];
@@ -4933,15 +5088,15 @@ function beginLocal(practice=-1){
 }
 function startLocal(){
  const s=settings;saveName();localStep='';closePop();
- const next=makeGame(s.names,onlineMode?1:s.n,s.rounds,rand(),s.faces,s.practice,s.map);
+ const next=makeGame(s.names,onlineMode?1:s.n,s.rounds,rand(),s.faces,s.practice,s.map,localBots());
  if(next.n>=3)next.autoWalk=s.autoWalk!==false;
  accept(next,true)
 }
 function changeSeat(cmd,k){
  if(net||localStep!=='cast')return;
  const s=settings;keepNames();
- if(cmd==='pickSeat'&&k>=0&&k<(onlineMode?1:s.n))s.edit=k;
- if(cmd==='pickFace'&&facesAll().includes(k)){
+ if(cmd==='pickSeat'&&k>=0&&k<localHumans()){botEdit=-1;s.edit=k}
+ if(cmd==='pickFace'&&botEdit<0&&facesAll().includes(k)&&!pinnedBots(null).includes(k)){
   const i=s.edit,j=s.faces.indexOf(k);
   [s.faces[i],s.faces[j]]=[s.faces[j],s.faces[i]];
   for(let a of [i,j])if(a<6&&people.includes(s.names[a]))s.names[a]=people[s.faces[a]];
@@ -4969,26 +5124,85 @@ function sceneChooser(o,can){
  return '<div class="chooseMap"><div class="postcard"><img src="'+mapCards[k]+'" alt="'+islands[k]+' 전경"><div><h2>'+islands[k]+'</h2><p>'+mapHints[k]+'</p></div></div><div class="mapRail">'+islands.map((name,i)=>B('mapChoice','<img alt="" src="'+mapCards[i]+'"><b>'+(i===k?'✓ ':'')+name+'</b>',i===k?'picked':'',i,!can,name)).join('')+'</div></div>'+
  '<div class="roundPick"><b>몇 라운드 할까?</b>'+(can?pills('roundChoice',packs,packs.map(v=>v+'라운드'),o.rounds):'<b>'+o.rounds+'라운드</b>')+'</div>'
 }
+let botEdit=-1;
+const humanFaces=s=>s?s.members.map(a=>a.face):settings.faces.slice(0,localHumans());
+const activeBots=s=>s?botRoster(s).slice(0,s.options.bots??0):settings.faces.slice(localHumans(),localHumans()+localBots());
+function pinnedBots(s){
+ const list=(s?s.options:settings).botPins||[];
+ return activeBots(s).filter(f=>list.includes(f))
+}
+function swapFaces(list,x,y){
+ const i=list.indexOf(x),j=list.indexOf(y);
+ if(i>=0&&j>=0)[list[i],list[j]]=[list[j],list[i]]
+}
+function castAction(cmd,k){
+ const s=net,online=!!s;
+ if(game||overlayType||(s?s.options.stage:localStep)!=='cast'||s&&!s.live)return;
+ const bots=activeBots(s),human=humanFaces(s),o=s?s.options:settings;
+ const can=!s||s.host;
+ if(!s)keepNames();
+ if(cmd==='pickBot'||cmd==='myCast'){
+   if(!can||cmd==='pickBot'&&!ids(bots.length).includes(k))return;
+   botEdit=cmd==='pickBot'?k:-1;
+   return pickScreen()
+ }
+ const editing=botEdit>=0;
+ if(editing&&(!can||!ids(bots.length).includes(botEdit)))return;
+ const pins=pinnedBots(s);
+ const old=editing?bots[botEdit]:human[s?me:settings.edit];
+ if(cmd==='randomFace'){
+   const free=facesAll().filter(v=>v!==old&&!human.includes(v)&&!pins.includes(v));
+   if(!free.length)return;
+   k=shuffle({seed:rand()},free)[0];
+   if(!editing)return online?selectOnline(k):changeSeat('pickFace',k);
+   cmd='botFace'
+ }
+ if(!can||!editing)return;
+ const list=s?o.roster:o.faces;
+ if(cmd==='allBotsRandom'){
+   const pool=facesAll().filter(v=>!human.includes(v));
+   const roll=shuffle({seed:rand()},pool);
+   // At least one face is always spare, even at six seats.
+   for(let i=0;i<bots.length;i++)if(roll[i]===bots[i])[roll[i],roll[bots.length]]=[roll[bots.length],roll[i]];
+   if(s)o.roster=roll.concat(human);else o.faces=human.concat(roll);
+   o.botPins=roll.slice(0,bots.length)
+ }else if(cmd==='botFace'&&facesAll().includes(k)&&!human.includes(k)&&(!pins.includes(k)||k===old)){
+   swapFaces(list,old,k);
+   o.botPins=pins.filter(f=>f!==old).concat(k)
+ }else return;
+ if(s)commitLobby(s);else pickScreen()
+}
 function chooseCast(f,s,n){
- const taken=s?s.members.filter((a,i)=>a.picked||i&&a.ready).map(a=>a.face):[];
- const title=s?'내 캐릭터':(settings.edit+1)+'P 캐릭터';
+ const editing=botEdit>=0,bots=activeBots(s),picked=pinnedBots(s);
+ const locked=editing?humanFaces(s):s?s.members.filter((a,i)=>a.picked||i&&a.ready).map(a=>a.face):[];
+ const title=editing?'봇 '+(botEdit+1)+' 캐릭터':s?'내 캐릭터':(settings.edit+1)+'P 캐릭터';
  const deck=facesAll().map(i=>{
-  const used=taken.includes(i)&&i!==f;
-  return B(s?'roomFace':'pickFace',avatar(i)+'<b>'+people[i]+'</b>'+(used?'<small>선택됨</small>':''),i===f?'picked':'',i,used||i===f&&(!s||taken.includes(i)),people[i])
- }).join('');
- let name=s?'':'<label class="roleInput">'+(settings.edit+1)+'P 이름<input data-slot="'+settings.edit+'" maxlength="8" aria-label="'+(settings.edit+1)+'번 이름" value="'+esc(settings.names[settings.edit])+'"></label>';
- return '<div class="castingDesk"><div class="film" style="--cast:'+colors[f]+'">'+puppet(f,'pick')+'<div><small>'+title+'</small><h2>'+people[f]+'</h2><b>캐릭터 주사위</b>'+rowDie(playerDice[f])+'</div></div><div class="chooseFace"><div class="roles">'+deck+'</div>'+name+'<small>'+(s?'먼저 고른 캐릭터는 잠겨. 다른 얼굴을 눌러 바꿀 수 있어.':n===1?'빈자리는 AI가 맡아.':'아래에서 바꿀 사람을 누른 뒤 캐릭터를 골라.')+'</small></div></div>'
+  const used=i!==f&&(locked.includes(i)||picked.includes(i));
+  const selected=i===f&&(editing||!s||locked.includes(f));
+  return B(editing?'botFace':s?'roomFace':'pickFace',avatar(i)+'<b>'+people[i]+'</b>'+(used?'<small>'+(picked.includes(i)?'봇 선택':'선택됨')+'</small>':''),i===f?'picked':'',i,used||selected,people[i])
+ }).join('')+B('randomFace','<span class="randomDie" aria-hidden="true">?</span><b>랜덤</b>','randomFace',0,false,'랜덤');
+ const links=editing?'<div class="castLinks">'+B('myCast',s?'내 캐릭터로':'사람 선택으로','castBack')+(bots.length>1?B('allBotsRandom','봇 전체 랜덤','allBots'):'')+'</div>':s?'':'<label class="roleInput">'+(settings.edit+1)+'P 이름<input data-slot="'+settings.edit+'" maxlength="8" aria-label="'+(settings.edit+1)+'번 이름" value="'+esc(settings.names[settings.edit])+'"></label>';
+ const hint=editing?'봇 '+(botEdit+1)+'의 캐릭터를 고르는 중이야.':s&&!s.host?'내 캐릭터를 고른 뒤 준비 완료를 눌러.':bots.length?'아래 봇을 누르면 캐릭터를 바꿀 수 있어.':s?'친구를 기다리거나 봇을 추가해 봐.':'아래에서 바꿀 사람을 누른 뒤 캐릭터를 골라.';
+ return '<div class="castingDesk"><div class="film" style="--cast:'+colors[f]+'">'+puppet(f,'pick')+'<div><small>'+title+'</small><h2>'+people[f]+'</h2><b>캐릭터 주사위</b>'+rowDie(playerDice[f])+'</div></div><div class="chooseFace"><div class="roles">'+deck+'</div>'+links+'<small>'+hint+'</small></div></div>'
 }
 function seatsMarkup(s,n,stage){
  let free=s?botRoster(s):[];
- const count=s?6:n===1?6:n;
+ const total=s?roomCount(s):n+localBots();
+ const count=s?6:total;
+ const names=uniqueNames(ids(total).map(i=>i<n?(s?s.members[i].name:settings.names[i]):people[s?free[i-n]:settings.faces[i]]));
  return '<div class="partySeats" style="--seats:'+count+'">'+ids(count).map(i=>{
-   if(s&&i>=n)return '<div class="openSeat">+ 빈자리</div>';
+   if(s&&i>=total)return '<div class="openSeat">+ 빈자리</div>';
    const a=s?.members[i],f=s?a?.face??free[i-n]:settings.faces[i],bot=i>=n;
-   const my=s?a?.id===s.id:i===settings.edit;
-   const label=bot?'AI':s?!a.here?'연결 끊김':!i?'방장':stage==='map'?'참가':a.ready?'준비 완료':'선택 중':(i+1)+'P';
-   const name=bot?people[f]:s?a.name:settings.names[i];
+   const my=!bot&&botEdit<0&&(s?a?.id===s.id:i===settings.edit);
+   const label=bot?'봇 '+(i-n+1):s?!a.here?'연결 끊김':!i?'방장':stage==='map'?'참가':a.ready?'준비 완료':'선택 중':(i+1)+'P';
+   const name=names[i];
    let inside=avatar(f)+'<span><small>'+label+(s&&my?' · 나':'')+'</small><b>'+esc(name)+'</b></span>';
+   if(bot){
+     const editable=stage==='cast'&&(!s||s.host),active=editable&&botEdit===i-n;
+     const remove=(s?s.host:total>2)?B('dropBot','×','bye botBye',f,false,name+' 봇 제거'):'';
+     return '<div class="botSeat '+(active?'mine':'')+'">'+(editable?B('pickBot',inside,'editBot',i-n,false,'봇 '+(i-n+1)+' 캐릭터 선택'):inside)+remove+'</div>'
+   }
+   if(s?.host&&stage==='cast'&&i===0)return B('myCast',inside,my?'mine':'',0,false,'내 캐릭터 선택');
    if(!s&&!bot)return B('pickSeat',inside,my?'mine':'',i,false,(i+1)+'번 캐릭터 선택');
    return '<div class="'+(my?'mine':a?.ready?'ok':'')+'">'+inside+(s?.host&&a&&i?B('kick','×','bye',i,false,a.name+' 내보내기'):'')+'</div>'
  }).join('')+'</div>'
@@ -4998,23 +5212,24 @@ function pickScreen(){
  const map=stage==='map',can=!s||s.host,n=s?s.members.length:onlineMode?1:o.n,practice=!s&&o.practice>=0;
  const my=s?s.members.find(m=>m.id===s.id):null;
  if(s&&!my)return;
- const launch=s&&n>1&&s.members.every(m=>m.here&&m.ready);
- const f=s?my.face:settings.faces[settings.edit];
+ const launch=s&&roomReady(s);
+ if(map||!can||botEdit>=activeBots(s).length)botEdit=-1;
+ const f=botEdit>=0?activeBots(s)[botEdit]:s?my.face:settings.faces[settings.edit];
  const title=map?'맵 고르기':'캐릭터 고르기';
  const status=s?'<div class="shareTop"><b>방 번호 '+s.code+'</b>'+btn('share',joinLink()?'초대 링크 복사':'방 번호 복사','soft tiny')+'</div>':'<b class="capsule">'+(practice?miniNames[o.practice]:'한 기기로 · '+n+'명')+'</b>';
  const top='<div class="setupTop"><h2>'+(practice?'':'<em>'+(map?1:2)+'</em>')+title+'</h2>'+status+'</div>';
  let action=map?can?btn('goCast','이 맵으로 결정!','primary'): '<b class="waitingText">방장이 맵을 고르고 있어.</b>':
  !s?(!practice&&offlineSave()?.game?.phase&&offlineSave().game.phase!=='end'?btn('localGo','저장 없이 연습','soft',1):'')+btn('localGo',practice?'연습 시작!':'출발!','primary'):
  !can?btn('ready',my.ready?'준비 취소':'준비 완료',my.ready?'soft':'primary'):
- btn('pickRoom','미니게임만','soft','',!launch)+btn('roomStart',n===1?'친구를 기다려요':launch?'게임 시작':'준비를 기다려요','primary','',!launch);
+ btn('pickRoom','미니게임만','soft','',!launch)+btn('roomStart',roomCount(s)<2?'친구나 봇이 필요해':launch?'게임 시작':'준비를 기다려요','primary','',!launch);
  const prev=can&&!map&&!practice?btn('backMap','‹ 맵 변경','soft'):'';
  const quit=s?btn('quitRoom',s.host?'방 닫기':'나가기','plain'):map||practice?btn('leave','‹ 처음으로','soft'):'';
  const chosen=map||practice?'':'<b class="islandLabel">'+islands[o.map]+' · '+o.rounds+'R</b>';
- root.innerHTML='<main class="selectWrap"><section class="pickPanel card">'+top+(map?sceneChooser(o,can):chooseCast(f,s,n))+(!map||s?seatsMarkup(s,n,stage):'')+'<div class="setupBottom">'+quit+prev+chosen+'<div class="fireUp">'+action+'</div></div></section></main>';
+ root.innerHTML='<main class="selectWrap"><section class="pickPanel card">'+top+(map?sceneChooser(o,can):chooseCast(f,s,n))+(!map||s?'<div class="botRoster">'+botBar(s,n)+seatsMarkup(s,n,stage)+'</div>':'')+'<div class="setupBottom">'+quit+prev+chosen+'<div class="fireUp">'+action+'</div></div></section></main>';
  stageCast()
 }
 function help(){
- pop('스타를 제일 많이 모으면 우승!','<div class="guide"><b>① 캐릭터를 눌러 순서 정하기</b><p>순서는 모두 기본 주사위 2개(1~6)로 정해. 합이 크면 먼저 출발해. 내 차례에 기본 주사위(숫자키 1)나 캐릭터 주사위(숫자키 2)를 골라. 화면이나 스페이스바로 쳐! 말판에 표시된 도착 칸을 보고 갈림길에서 같은 번호를 골라. 상단 얼굴을 누르면 최근 주사위 결과를 볼 수 있어. 분홍 발바닥 칸에 딱 멈추면 동료 뽑기! 최대 두 마리와 함께 다니고, 동료 주사위를 빌릴 수도 있어. 한 마리당 매번 +1~2칸! 순서 정하기와 숫자를 고르는 조작 주사위는 예외야.</p><b>② 가방은 두 칸, 한 번에 하나!</b><p>줄무늬 매점을 지나면 살 수 있어. 다음 내 차례부터 주사위를 꺼내기 전에 써. 지도에서 섬 전체를 볼 수 있고, 급행섬은 보라색 문으로 건너뛸 수도 있어.</p><b>③ 스타가 쌀 때 무료로 찜!</b><p>차례가 넘어올 때 스타 기본값이 16~26코인 안에서 바뀌어. 주사위를 쳐도 그 값 그대로야. 찜한 가격과 지금 가격 중 싼 쪽으로 사. 누가 스타를 사면 모두의 찜이 풀리고 다음 차례에 최대 2코인 올라. 시세 아이템은 바로 적용돼. 마지막 3라운드에 스타가 없으면 내 차례에 출장 스타를 최대 10코인에 살 수 있어. 마지막 라운드에는 모자라면 가진 코인만 내도 돼. 최소 1코인이 필요해.</p><b>④ 2~6명이 함께!</b><p>혼자 시작하면 AI 5명과 겨뤄. 두 명부터는 참가한 사람끼리만 돌아가며 주사위를 쳐. 미니게임은 짝이 모자랄 때만 AI가 잠깐 도와줘. 파랑 +3, 빨강 −3, 초록 +6, 노랑은 깜짝 사건! 검정 칸에서는 감사팀장이 내 코인 5개를 다른 친구에게 줘. 회식비 청구서로 고른 친구의 코인을 5~10개 가져올 수 있어. 복사기는 친구의 아이템을 복사하고 원본을 남겨. 보라색 ⇄ 칸에서는 무작위로 자리를 바꿔. 한 판에서 24종 중 같은 종목은 한 번만 나와. 매 라운드 18초 미니게임에서 이기면 5코인, 지면 1코인. 1 대 다수에서는 1등이 혼자 도전해. 협동 성공 시 다음 라운드에 모두 3코인 할인! 노랑 칸에서 열리는 돌발 경기는 승리 팀만 4코인이야.</p><b>⑤ 마지막 3라운드는 파랑·빨강 두 배!</b><p>꼴찌는 막차 택시를 받아. 가방에서 30코인을 내고 고른 친구의 스타 1개를 가져올 수 있어. 한 판에 한 번이고 그 차례의 아이템 사용을 대신해. 스타를 뺏긴 사람은 그 라운드 동안 보호돼. 마지막 라운드는 룰렛으로 모두의 인수 가격을 정해! 검정 칸은 감사 룰렛으로 변해. 벌금, 스타 이사, 가격 상승, 꼴찌에게 스타 1개 전달 중 하나야. 보낼 수 없을 때는 구제금 6코인이 나와. 연말 주주총회에서 두 부문을 뽑아 각각 스타 하나를 더 줘. 스타가 같으면 남은 코인으로 정해.</p></div>'+btn('close','알겠어!','primary major'))
+ pop('스타를 제일 많이 모으면 우승!','<div class="guide"><b>① 캐릭터를 눌러 순서 정하기</b><p>순서는 모두 기본 주사위 2개(1~6)로 정해. 합이 크면 먼저 출발해. 내 차례에 기본 주사위(숫자키 1)나 캐릭터 주사위(숫자키 2)를 골라. 화면이나 스페이스바로 쳐! 말판에 표시된 도착 칸을 보고 갈림길에서 같은 번호를 골라. 상단 얼굴을 누르면 최근 주사위 결과를 볼 수 있어. 분홍 발바닥 칸에 딱 멈추면 동료 뽑기! 최대 두 마리와 함께 다니고, 동료 주사위를 빌릴 수도 있어. 한 마리당 매번 +1~2칸! 순서 정하기와 숫자를 고르는 조작 주사위는 예외야.</p><b>② 가방은 두 칸, 한 번에 하나!</b><p>줄무늬 매점을 지나면 살 수 있어. 다음 내 차례부터 주사위를 꺼내기 전에 써. 지도에서 섬 전체를 볼 수 있고, 급행섬은 보라색 문으로 건너뛸 수도 있어.</p><b>③ 스타가 쌀 때 무료로 찜!</b><p>차례가 넘어올 때 스타 기본값이 16~26코인 안에서 바뀌어. 주사위를 쳐도 그 값 그대로야. 찜한 가격과 지금 가격 중 싼 쪽으로 사. 누가 스타를 사면 모두의 찜이 풀리고 다음 차례에 최대 2코인 올라. 시세 아이템은 바로 적용돼. 마지막 3라운드에 스타가 없으면 내 차례에 출장 스타를 최대 10코인에 살 수 있어. 마지막 라운드에는 모자라면 가진 코인만 내도 돼. 최소 1코인이 필요해.</p><b>④ 2~6명이 함께!</b><p>시작 전에 −와 +로 봇 수를 골라. 혼자라면 봇 1명과 맞붙을 수 있어. 온라인 방에서는 방장이 정해. 사람과 봇을 합쳐 2~6명이야. 짝이 모자란 팀 미니게임에만 도우미가 잠깐 나와. 파랑 +3, 빨강 −3, 초록 +6, 노랑은 깜짝 사건! 검정 칸에서는 감사팀장이 내 코인 5개를 다른 친구에게 줘. 회식비 청구서로 고른 친구의 코인을 5~10개 가져올 수 있어. 복사기는 친구의 아이템을 복사하고 원본을 남겨. 보라색 ⇄ 칸에서는 무작위로 자리를 바꿔. 한 판에서 24종 중 같은 종목은 한 번만 나와. 매 라운드 18초 미니게임에서 이기면 5코인, 지면 1코인. 1 대 다수에서는 1등이 혼자 도전해. 협동 성공 시 다음 라운드에 모두 3코인 할인! 노랑 칸에서 열리는 돌발 경기는 승리 팀만 4코인이야.</p><b>⑤ 마지막 3라운드는 파랑·빨강 두 배!</b><p>꼴찌는 막차 택시를 받아. 가방에서 30코인을 내고 고른 친구의 스타 1개를 가져올 수 있어. 한 판에 한 번이고 그 차례의 아이템 사용을 대신해. 스타를 뺏긴 사람은 그 라운드 동안 보호돼. 마지막 라운드는 룰렛으로 모두의 인수 가격을 정해! 검정 칸은 감사 룰렛으로 변해. 벌금, 스타 이사, 가격 상승, 꼴찌에게 스타 1개 전달 중 하나야. 보낼 수 없을 때는 구제금 6코인이 나와. 연말 주주총회에서 두 부문을 뽑아 각각 스타 하나를 더 줘. 스타가 같으면 남은 코인으로 정해.</p></div>'+btn('close','알겠어!','primary major'))
 }
 function menu(){
  if(net)return onlineMenu();
@@ -5022,11 +5237,11 @@ function menu(){
  '<p>'+(game.practice<0&&!rehearsal?'이 기기에 자동으로 저장돼. 미니게임 중 나가면 현재 도전을 다시 시작해.':'연습은 저장되지 않아.')+'</p>'+act(btn('leave','처음으로'),btn('close','계속하기','primary')),'menu')
 }
 function gameShelf(cmd){
- const count=net?net.members.length:onlineMode||settings.n===1?6:settings.n;
+ const count=net?roomCount(net):localHumans()+localBots();
  return '<div class="gameShelf">'+ids(5).map(f=>'<section><h3>'+modeName(f,count)+'</h3>'+games().filter(k=>format(k)===f).map(k=>btn(cmd,miniNames[k],'practiceRow',k)).join('')+'</section>').join('')+'</div>'
 }
 function practiceMenu(){
- pop('미니게임 고르기 · '+games().length+'종','<p>'+(onlineMode?'혼자서 AI 5명과 연습해. 친구들과 하려면 온라인 방을 만들고 대기실에서 미니게임을 골라.':settings.n===1?'AI 5명과 연습해.':settings.n+'명이 함께해. 짝이 모자라면 AI가 도와줘.')+'</p>'+gameShelf('quick'),'practice')
+ pop('미니게임 고르기 · '+games().length+'종','<p>'+('사람 '+localHumans()+'명 · 봇 '+localBots()+'명으로 연습해. 다음 화면에서 봇 수를 바꿀 수 있어.')+'</p>'+gameShelf('quick'),'practice')
 }
 function toolbar(g,title=''){
  return '<header><b class="logo" data-island="'+islands[g.map]+'">★ <span>망해라 주식회사</span></b><b class="round">'+(title||('라운드 '+round(g)+' / '+g.total))+'</b><div class="tool">'+(net?btn('who',net.code,'sub'):btn('fast',speed===1?'1배속':'2배속','sub'))+btn('menu','메뉴','sub')+'</div></header>'
@@ -5034,7 +5249,7 @@ function toolbar(g,title=''){
 function hostButton(text){return host()?btn('next',text,'primary major'):'<p>방장이 다음으로 넘어가면 시작해.</p>'}
 function standings(g){
  return '<div class="standings" style="--seats:'+g.p.length+'">'+g.order.map(i=>{
-  let p=g.p[i];return B('details','<span class="ava">'+pic(i)+'</span><b>'+nm(i)+(net&&me===i?' <small>나</small>':'')+'</b><span class="stars">★ '+p.stars+'</span><span class="wallet"><i></i>'+(busy&&actor(g)===i&&g.motion?.coins?g.motion.coins.before:p.cash)+'</span>',(actor(g)===i?'current ':'')+'seat',i)
+  let p=g.p[i];return B('details','<span class="ava">'+pic(i)+'</span><b>'+nm(i)+(i>=g.n?' <small>봇</small>':'')+(net&&me===i?' <small>나</small>':'')+'</b><span class="stars">★ '+p.stars+'</span><span class="wallet"><i></i>'+(busy&&actor(g)===i&&g.motion?.coins?g.motion.coins.before:p.cash)+'</span>',(actor(g)===i?'current ':'')+'seat',i)
  }).join('')+'</div>'
 }
 function choices(g){
@@ -5057,7 +5272,7 @@ function choices(g){
  const report='<span id="castReport" aria-live="polite">'+esc(label)+'</span>';
  const left=!busy&&g.left>0?'<span class="remaining">남은 이동 '+g.left+'칸</span>':'';
  let commands='';
- if(!active)commands='<b class="watch">'+(busy?(g.motion?.join!=null?'동료 뽑기':'이동 중…'):net?.pending?'보내는 중…':p.id>=g.n?'AI가 플레이 중이야':'친구 차례야')+'</b>';
+ if(!active)commands='<b class="watch">'+(busy?(g.motion?.join!=null?'동료 뽑기':'이동 중…'):net?.pending?'보내는 중…':p.id>=g.n?'봇이 플레이 중이야':'친구 차례야')+'</b>';
  else if(g.phase==='roll')commands=rollControls(g,i);
  else if(g.phase==='recruit')commands=btn('recruit','멈춰!','primary big');
  else if(g.phase==='hit')commands=(g.fixed?'':btn('lower','다시 고르기','soft'))+btn('roll',rollText(g)+'!','primary big');
@@ -5088,7 +5303,7 @@ function finalView(g){
  '<p>스타가 같을 땐 남은 코인이 많은 순이야.</p>'+act(btn('scores','라운드 기록','soft'),net?(host()?btn('again','대기실로','primary'):btn('quitRoom','나가기','primary')):btn('leave','처음으로','soft')+btn('again','한 판 더','primary'))+'</section>'
 }
 function historyBox(){
- pop('라운드별 기록',game.miniList.map((m,i)=>'<div class="history"><b>'+m.round+'R '+(m.flash?'돌발 ':'')+miniNames[m.kind]+'</b><p>'+m.groups.map((t,k)=>(m.won.includes(k)?'★ ':'')+t.map(nm).join(' · ')+'　'+scoreLabel(m.kind,k,m.totals[k])).join('<br>')+'</p></div>').join('')+btn('close','확인','primary major'))
+ pop('라운드별 기록',game.miniList.map((m,i)=>'<div class="history"><b>'+m.round+'R '+(m.flash?'돌발 ':'')+miniNames[m.kind]+'</b><p>'+m.groups.map((t,k)=>(m.won.includes(k)?'★ ':'')+t.map(nm).join(' · ')+'　'+scoreLabel(m.kind,k,m.totals[k],m.finish)).join('<br>')+'</p></div>').join('')+btn('close','확인','primary major'))
 }
 function stopMotion(){
  stopBoard();
@@ -5126,7 +5341,7 @@ function accept(next,initial=false){
  useBoard(next.map);
  const prev=game,keep=next.phase==='mini'&&prev?.phase==='mini'&&trialKey(prev)===trialKey(next);
  if(!keep){cancelMini();closePop()}
- stopMotion();game=next;
+ stopMotion();botEdit=-1;game=next;
  if(!prev||prev.turn!==next.turn||next.phase==='hit'||next.motion||next.phase==='tour'){lens.over=false;lens.yaw=0;lens.zoom=1}
  if(next.phase==='tour'){introSeen=false;lastCam=null;lens.over=false;lens.yaw=0;lens.zoom=1}
  if(!net&&game.practice<0&&!rehearsal)saveGame();
@@ -5156,6 +5371,8 @@ function submit(a){
  commit(next)
 }
 function handle(cmd,i=0){
+ if(['randomFace','botFace','pickBot','myCast','allBotsRandom'].includes(cmd))return castAction(cmd,i);
+ if(['botLess','botMore','dropBot'].includes(cmd))return editBots(cmd,i);
  if(cmd==='pickSeat'||cmd==='pickFace'){changeSeat(cmd,i);return}
  if(['mapChoice','roundChoice','backMap','goCast'].includes(cmd))return chooseSetup(cmd,i);
  if(cmd==='book'&&!game&&!net){book(i);return}
@@ -5175,17 +5392,17 @@ function handle(cmd,i=0){
    const a=[...facesAll().filter(v=>v!==i)];for(let j=1;j<6;j++)set.names[j]=people[a[j-1]];
    setLocal('party.face',i)
   }
-  if(cmd==='steering')set.autoWalk=i===1;if(cmd==='humans')set.n=i;if(cmd==='length')set.rounds=i;
+  if(cmd==='steering')set.autoWalk=i===1;if(cmd==='humans'&&Number.isInteger(i)&&i>=1&&i<=6){set.n=i;if(set.bots!=null)set.bots=localBots()}if(cmd==='length')set.rounds=i;
   if(cmd==='start'){beginLocal();return}
   if(cmd==='quick'){beginLocal(i);return}
   if(cmd==='localGo'&&localStep==='cast'){rehearsal=i===1;startLocal();return}
   if(cmd==='practice'){practiceMenu();return}
-  if(cmd==='resume'){let s=offlineSave();if(s?.game?.version===10){settings=s.settings;accept(s.game,true)}return}
+  if(cmd==='resume'){let s=offlineSave();if(s?.game?.version===10){settings=s.settings;settings.n=s.game.n;if(settings.bots==null&&s.game.p.length>Math.max(2,s.game.n))settings.bots=s.game.p.length-s.game.n;accept(s.game,true)}return}
   home();return
  }
  if(net&&['pickRoom','miniRoom','rematch','roomStart','exitNow','quitRoom','kick','who','force','share','retryNet','ready','again'].includes(cmd)){if(!trial||trial.warm)netCommand(cmd,i);return}
  if(!game)return;
- if(cmd==='again'&&!net){const next=makeGame(game.p.map(p=>p.name),game.n,game.total,rand(),game.p.map(p=>p.face),game.practice,game.map);next.autoWalk=!!game.autoWalk;accept(next,true);return}
+ if(cmd==='again'&&!net){const next=makeGame(game.p.map(p=>p.name),game.n,game.total,rand(),game.p.map(p=>p.face),game.practice,game.map,game.p.length-game.n);next.autoWalk=!!game.autoWalk;accept(next,true);return}
  if(cmd==='orderHit'&&game.phase==='order'&&i>=0&&i<game.n&&(!net||me===i)){
    if(game.throws[i]||net?.pending)return;
    const id=game.stamp,ack=()=>{if(game?.phase==='order'&&game.stamp===id&&!game.throws[i])submit({kind:cmd,k:i,stamp:id})};
@@ -5285,7 +5502,12 @@ function extraDraw(t,s,tr){
  const a=s.person,solo=t.local.length===1,k=s.k,p=a[t.local[0]],b=$('extraStrip');
  if(!b)return;
  let say='',lit=false;
- if(k===13){say=[solo?'달려! Z 꾹':'달리기 꾹!','손 떼!','멈춰!'][s.light];lit=!s.light}
+ if(k===13){
+   const done=s.finish?.filter(Boolean).length||0;
+   if(solo&&p.finishTick){say='퇴근 성공! · '+(1+s.finish.filter(tick=>tick&&tick<p.finishTick).length)+'등';lit=true}
+   else if(done===a.length){say='전원 퇴근 성공!';lit=true}
+   else {say=[solo?'달려! Z 꾹':'달리기 꾹!','손 떼!','멈춰!'][s.light]+' · '+(solo?Math.ceil(exitMetres-p.val)+'m 남음':'60m 퇴근길');lit=!s.light}
+ }
  if(k===14&&solo){lit=s.boats[p.g].who===p.i;say=lit?'내 차례 · Z':'짝꿍 차례'}
  if(k===15)say='깃발을 당겨!　깃발 3점 · 끝날 때 우세 +1점';
  if(k===16&&solo)say=p.g?'↑ ↓ 조준　·　Z 슛':'막으면 1점　·　Z 넓게';
@@ -5301,6 +5523,7 @@ function extraDraw(t,s,tr){
   let label='',bright=false,red=false;
   let x=q.x,z=q.z,y=2.34,local=t.local.includes(q.i);
   const key=j=>local?keyName(t.local.indexOf(q.i),j):'';
+  if(k===13&&q.foul&&q.cd>0){label='−6m';red=true;y=.4;x+=1.33}
   if(k===14&&s.boats[q.g].who===q.i){x+=x>6?-2.78:2.78;y=0;label=key(0)||'!';bright=true}
   if(k===15){label=key(q.need===1?0:1);y=0;z=q.g?2.69:-3.08;bright=q.need===1}
   if(k===16&&q.g&&local){x=-6.74;z=q.aim;y=.4;label=solo?'◎':q.i+1+'P';bright=!q.skill}
@@ -5426,6 +5649,7 @@ function readKeys(t,s){
     let o=s.orders[p.g];if(o.to===i){if(!j)label='받기';el.hidden=!!j}else el.hidden=false;
    }
    if(s.k===10&&p.escaped)label='탈출!';
+   if(s.k===13&&p.finishTick)label='퇴근!'
    if(label!==a.last){a.label.textContent=label;a.last=label}
   }
  }
@@ -5442,7 +5666,7 @@ const padNames=['방향키','W A S D','I J K L','T F G H','숫자패드 8456','�
 const teamPaint=['#1269d5','#db235b','#048958','#7042ce','#ac6100','#107288'];
 const controllerSeats=g=>net?[me]:ids(g.n);
 const ruleFor=(k,n=game.p.length)=>rules[k].replace('5명이 맞히면',syncGoal(n)+'명이 맞히면').replace('작은 채 5명','작은 채 '+(n-1)+'명').replace('18명이 탈출하면','누적 '+coopGoal(10,n)+'회 탈출하면').replace('20개를 꺼',coopGoal(19,n)+'개를 꺼').replace('친구가 앞에 있으면 패스해.',n===2?'직접 공을 몰고 가!':'친구가 앞에 있으면 패스해.');
-const scoreLabel=(k,j,v)=>k===19?'진화 '+v+' / '+coopGoal(k,game.p.length):k===13||k===14?v+'m':k===10?'탈출 '+v+' / '+coopGoal(k,game.p.length):k===7?'금고 ♥ '+v:k===3?'방어 '+v+' / 4':v+(['','','칸','','','','골'][k]||'점');
+const scoreLabel=(k,j,v,finish)=>k===13&&finish?.[j]?(finish[j]/60).toFixed(2)+'초':k===19?'진화 '+v+' / '+coopGoal(k,game.p.length):k===13||k===14?v+'m':k===10?'탈출 '+v+' / '+coopGoal(k,game.p.length):k===7?'금고 ♥ '+v:k===3?'방어 '+v+' / 4':v+(['','','칸','','','','골'][k]||'점');
 function mission(k,g){
  if(k===16)return g?'위아래로 조준하고 Z로 슛! 공이 차면 또 쏠 수 있어.':'위아래로 움직여 공을 막아! Z로 잠깐 팔을 넓게 펼쳐.';
  if(k===22)return g?'낮은 노란 선에는 점프! 높은 보라 선에는 꾹 숙여.':'Z로 낮게, X로 높게! 닿은 직원마다 2점이야.';
@@ -5464,7 +5688,7 @@ function reel(g){
 }
 function warmMarkup(g){
  const m=g.mini,k=m.kind,f=format(k),locals=controllerSeats(g);
- const roster=m.groups.map((t,j)=>'<div style="--side:'+teamPaint[j]+'">'+(f!==4?'<b>'+teamTitle(k,j)+'</b>':'')+t.map(i=>'<span>'+pic(i)+nm(i)+(i>=g.n?' <i>AI</i>':net?(m.submitted[i]?' ✔':i===me?' (나)':''):'')+'</span>').join('')+'</div>').join('');
+ const roster=m.groups.map((t,j)=>'<div style="--side:'+teamPaint[j]+'">'+(f!==4?'<b>'+teamTitle(k,j)+'</b>':'')+t.map(i=>'<span>'+pic(i)+nm(i)+(i>=g.p.length?' <i>도우미</i>':i>=g.n?' <i>봇</i>':net?(m.submitted[i]?' ✔':i===me?' (나)':''):'')+'</span>').join('')+'</div>').join('');
  const chips=actionBar(g,locals);
  const indicators=locals.map(i=>'<b class="marker mine" id="mark'+i+'">'+(locals.length===1?'나':(i+1)+'P')+'</b>').join('');
  const hud=m.groups.map((t,j)=>'<span><b>'+warmScore(k,j)+'</b> <b id="teampts'+j+'"></b></span>').join('');
@@ -5498,10 +5722,11 @@ function miniView(g){
  if(done){
    title=f===3?(m.winners.length?'다 같이 성공!':'아깝다! 다음엔 꼭!'):m.winners.length>1?'공동 1등!':warmScore(k,m.winners[0])+' 승리!';
    line=m.sale?'다음 라운드에 모두 스타 3코인 할인!':m.flash?'돌발 경기 · 승리 +4코인':g.practice>=0?(net?'한 판 끝! 같은 방에서 다시 도전할 수 있어.':'연습 결과야. 실제 판에는 반영되지 않아.'):'승리 +5코인 · 나머지 +1코인';
+   if(k===13)line=(m.finish?.some(Boolean)?'최고 기록 '+(Math.min(...m.finish.filter(Boolean))/60).toFixed(2)+'초! ':'완주한 사람이 없어 거리로 정했어. ')+line;
    controls=g.practice>=0&&net?(host()?act(btn('again','대기실로','soft'),btn('rematch','한 번 더','primary')):'<p>방장이 다음 경기를 고르고 있어.</p>'):g.practice>=0?act(btn('next','다른 게임','soft'),btn('again','한 번 더','primary')):hostButton(m.flash?'말판으로 돌아가기':round(g)===g.total?'주주총회 시작':'다음 라운드')
  }
  const winners=m.winners.flatMap(j=>m.groups[j]);
- return '<section class="card challenge payoutCard">'+(winners.length?sparks():'')+'<span class="badge">'+modeName(f,g.p.length)+' · '+miniNames[k]+'</span><h2>'+title+'</h2>'+stageLine(g,winners,{dim:true})+'<p class="rule">'+line+'</p><div class="bonusGrid">'+m.groups.map((t,j)=>'<div style="--side:'+teamPaint[j]+'"><b>'+warmScore(k,j)+' · '+scoreLabel(k,j,m.totals[j])+'</b><span>+'+m.pay[t[0]]+'코인</span></div>').join('')+'</div>'+controls+'</section>'
+ return '<section class="card challenge payoutCard">'+(winners.length?sparks():'')+'<span class="badge">'+modeName(f,g.p.length)+' · '+miniNames[k]+'</span><h2>'+title+'</h2>'+stageLine(g,winners,{dim:true})+'<p class="rule">'+line+'</p><div class="bonusGrid">'+m.groups.map((t,j)=>'<div style="--side:'+teamPaint[j]+'"><b>'+warmScore(k,j)+' · '+scoreLabel(k,j,m.totals[j],m.finish)+'</b><span>+'+m.pay[t[0]]+'코인</span></div>').join('')+'</div>'+controls+'</section>'
 }
 // A crowded keyboard needs room only for the action keys. Steering never writes a button bit.
 function sharedSteering(s,i){
@@ -5632,8 +5857,13 @@ function pitchDraw(t,s,now){
  if(!t.warm&&s.t<.51&&t.lastCall!==Math.ceil(-s.t)){sfx(s.t>=0?3:0);t.lastCall=Math.ceil(-s.t)}
  s.score.forEach((n,j)=>{
   let el=$('teampts'+j);if(!el)return;
-  el.textContent=scoreLabel(s.k,j,n)
+  el.textContent=scoreLabel(s.k,j,n,s.finish)
  });
+ if(s.k===13){
+  const finished=t.local.filter(i=>s.person[i].finishTick).length;
+  if(finished>(t.crossed??0))sfx(3);
+  t.crossed=finished
+ }
  readKeys(t,s);
  let cue=[2,13,14,21].includes(s.k)?null:s.k===1||s.k===5||s.k===6||s.k===7||s.k===3||s.k>=13?s.score.join('-'):s.score[0];
  if(t.cue!==undefined&&t.cue!==cue)sfx(s.k===7?2:1);
@@ -5744,7 +5974,7 @@ function recent(){
 }
 function joinLink(){
  if(!net||!/^https?:$/.test(location.protocol))return '';
- const url=new URL(location.href);url.search='';url.hash='';url.searchParams.set('v','13');url.searchParams.set('room',net.code);return url.href
+ const url=new URL(location.href);url.search='';url.hash='';url.searchParams.set('v','14');url.searchParams.set('room',net.code);return url.href
 }
 async function copyInvite(){
  const url=joinLink(),value=url||net.code;
@@ -5766,6 +5996,7 @@ function paintRoom(){
 function roomInfo(){
  if(!net)return;
  let a=net.members.map((m,i)=>'<div class="dataRow">'+avatar(game?.p[i]?.face??m.face??i)+'<b class="grow ellipsis">'+esc(m.name)+'</b><span class="tag">'+(i===me?'나':m.here?'접속 중':'연결 끊김')+'</span></div>').join('');
+ if(game)a+=game.p.slice(game.n).map(p=>'<div class="dataRow">'+avatar(p.face)+'<b class="grow ellipsis">'+nm(p.id)+'</b><span class="tag">봇</span></div>').join('');
  pop('방 번호 '+net.code,a+act(btn('share','초대 복사','soft'),btn('close','확인','primary')),'onlineInfo')
 }
 function onlineMenu(){
@@ -5819,6 +6050,7 @@ function boot(){
 function botRoster(s){return s.options.roster.filter(f=>!s.members.some(m=>m.face===f))}
 function pickInLobby(s,j,k){
  if(s.options.stage!=='cast'||game||!s.members[j]||!facesAll().includes(k))return;
+ if(pinnedBots(s).includes(k))return issueState(s,s.members[j].id);
  const m=s.members[j],other=s.members.findIndex(a=>a.face===k);
  if(other>=0&&other!==j&&(s.members[other].picked||other>0&&s.members[other].ready))return issueState(s,m.id);
  function assign(a,f){
@@ -5827,6 +6059,7 @@ function pickInLobby(s,j,k){
    if(a===s.members[0]){s.face=f;s.name=a.name;rememberRole(a)}
  }
  if(other>=0&&other!==j)assign(s.members[other],m.face);
+ else if(activeBots(s).includes(k))swapFaces(s.options.roster,m.face,k);
  assign(m,k);m.picked=true;if(j)m.ready=false;
  commitLobby(s)
 }
@@ -5888,7 +6121,7 @@ async function openRoom(code,create,name){
  const prev=!create&&stored&&Date.now()-stored.at<ttl?stored:null;
  const isHost=create||!!(prev&&prev.id===prev.owner);
  stopMotion();closePop();game=null;me=0;
- const s=net={code,host:isHost,owner:prev?.owner||'',members:[],options:prev?.options||{rounds:settings.rounds,map:settings.map||0,face:settings.face,stage:'map',epoch:0,roster:shuffle({seed:rand()},facesAll())},name:nick(prev?.name||name),face:prev?.face??settings.face,
+ const s=net={code,host:isHost,owner:prev?.owner||'',members:[],options:prev?.options||{bots:0,rounds:settings.rounds,map:settings.map||0,face:settings.face,stage:'map',epoch:0,roster:shuffle({seed:rand()},facesAll())},name:nick(prev?.name||name),face:prev?.face??settings.face,
  topic:'realtime:'+protocolName+':'+code,ver:isHost?(prev?.ver||0):-1,changed:prev?.changed||Date.now(),live:false,ready:false,
  pending:null,writing:false,problem:'',status:'온라인 방에 연결하고 있어요…',checks:new Map(),seen:new Map(),
  inbox:Promise.resolve(),outbox:Promise.resolve(),start:Date.now(),lastBeat:0,lastPing:0,lastHello:0,lastSync:0,tries:0,started:false,instance:newNumber()+newNumber(),revived:prev?.game||null};
@@ -5976,7 +6209,7 @@ function send(s,kind,data={},to=''){
  return s.outbox
 }
 function hello(s){
- s.lastHello=Date.now();send(s,'hello',{name:s.name,face:s.face},s.owner)
+ s.lastHello=Date.now();send(s,'hello',{name:s.name,face:s.face,botSeats:true},s.owner)
 }
 function issueState(s,to=''){
  if(!s.live||!s.host)return;
@@ -5997,6 +6230,8 @@ function startHost(s){
  s.started=true;saveSeat(s);issueState(s);pulse(s);showLinkState()
 }
 function commitLobby(s){
+ // Keep bot order when a player gives up a seat or picks a different character.
+ s.options.roster=botRoster(s).concat(s.members.map(m=>m.face));
  s.ver++;s.changed=Date.now();saveSeat(s);paintRoom();issueState(s)
 }
 function commitGame(s,next){
@@ -6033,10 +6268,11 @@ function takeAction(s,id,i,data){
 function hostReceive(s,kind,d,id){
  const i=s.members.findIndex(m=>m.id===id);
  if(kind==='hello'&&i<0){
- if(game||s.members.length>=6){send(s,'deny',{msg:game?'이미 시작한 게임이에요.':'이미 여섯 명이 모였어요.'},id);return}
+ if(game||roomCount(s)>=6){send(s,'deny',{msg:game?'이미 시작한 게임이에요.':s.options.bots?'방이 꽉 찼어. 방장이 봇을 빼면 들어갈 수 있어.':'이미 여섯 명이 모였어요.'},id);return}
+ if(!d.botSeats){send(s,'deny',{msg:'오락실을 새로고침하고 다시 들어와 줘.'},id);return}
  const name=nick(d.name);
  if(!name)return;
- const busyFaces=s.members.map(v=>v.face);
+ const busyFaces=s.members.map(v=>v.face).concat(activeBots(s));
  const f=facesAll().includes(d.face)&&!busyFaces.includes(d.face)?d.face:facesAll().find(x=>!busyFaces.includes(x));
  const n=uniqueNames([...s.members.map(m=>m.name),name===people[d.face]?people[f]:name]).at(-1);
  s.members.push({id,name:n,face:f,here:true,ready:false});s.seen.set(id,Date.now());commitLobby(s);return
@@ -6171,7 +6407,7 @@ async function exitOnline(){
 function netCommand(cmd,i){
  const s=net;if(!s)return;
  if(cmd==='quitRoom'||cmd==='leave'){
- if(s.live&&s.host&&s.members.length>1&&game?.phase!=='end'){
+ if(s.live&&s.host&&(s.members.length>1||game?.practice<0)&&game?.phase!=='end'){
  pop('방을 닫을까요?','<p>참가자 모두가 나가고 진행 중인 게임은 끝나요.</p>'+act(btn('close','취소'),btn('exitNow','방 닫기','primary')),'confirm');return
  }
  exitOnline();return
@@ -6191,15 +6427,15 @@ function netCommand(cmd,i){
  if(cmd==='kick'&&i>0&&s.members[i]&&!game){
  send(s,'exit',{},s.members[i].id);removeSeat(s,i);return
  }
- if(cmd==='pickRoom'&&!game&&s.options.stage==='cast'){
-  pop('미니게임 한 판','<p>'+s.members.length+'명이 함께해. 짝이 모자라면 AI가 도와줘.</p>'+gameShelf('miniRoom'),'miniRoom');return
+ if(cmd==='pickRoom'&&!game&&roomReady(s)){
+  pop('미니게임 한 판','<p>'+roomCount(s)+'명이 함께해. 짝이 모자란 종목에만 도우미가 나와.</p>'+gameShelf('miniRoom'),'miniRoom');return
  }
  if(cmd==='rematch'&&game?.phase==='reward'&&game.practice>=0){
-  commitGame(s,makeGame(game.p.map(p=>p.name),game.n,game.total,rand(),game.p.map(p=>p.face),game.practice,game.map));return
+  commitGame(s,makeGame(game.p.map(p=>p.name),game.n,game.total,rand(),game.p.map(p=>p.face),game.practice,game.map,game.p.length-game.n));return
  }
- if((cmd==='roomStart'||cmd==='miniRoom'&&games().includes(i))&&!game&&s.options.stage==='cast'&&s.members.length>1&&s.members.every(a=>a.ready&&a.here)){
+ if((cmd==='roomStart'||cmd==='miniRoom'&&games().includes(i))&&!game&&roomReady(s)){
  const names=uniqueNames(ids().map(i=>s.members[i]?.name||people[i]));
- commitGame(s,makeGame(names,s.members.length,s.options.rounds,crypto.getRandomValues(new Uint32Array(1))[0],[...s.members.map(m=>m.face),...botRoster(s)],cmd==='miniRoom'?i:-1,s.options.map||0))
+ commitGame(s,makeGame(names,s.members.length,s.options.rounds,crypto.getRandomValues(new Uint32Array(1))[0],[...s.members.map(m=>m.face),...botRoster(s)],cmd==='miniRoom'?i:-1,s.options.map||0,s.options.bots??0))
  }
  if(cmd==='force'&&game&&Date.now()-s.changed>=45000){
  const next=clone(game);closePop();
