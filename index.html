@@ -467,7 +467,7 @@ GAMES.toast={title:'토스트홉',tile:'#toastTile',url:'toast-hop.html?rank=1'}
 const bustRoom=new URLSearchParams(location.search).get('bust')||''
 GAMES.bust={title:'망해라 주식회사',tile:'#bustTile',url:location.hash==='#bust'&&/^[0-9]{6}$/.test(bustRoom)?'Bust-Inc.html?arcade=1&room='+bustRoom:'Jjangga-Party.html?arcade=1&v=15'}
 GAMES.club={title:'코인클럽',tile:'#clubTile',url:'coin-club.html?v=1'}
-GAMES.mallow={title:'말랑로얄',tile:'#mallowTile',url:'Mallow-Royale.html'}
+GAMES.mallow={title:'말랑로얄',tile:'#mallowTile',url:'Mallow-Royale.html?v=2'}
 $('#mallowTile').onclick=()=>openGame('mallow')
 let current=''
 // Keep old bookmarks and room invitations usable after the move.
