@@ -69,7 +69,7 @@ window.entryUI=(()=>{
    if(window.packedTown){
     const background='url('+JSON.stringify($('#villageView').src)+')';
     village.srcdoc=dec(window.packedTown).replace('url("meadow.png")',()=>background);
-   }else village.src='village.html?v=11';
+   }else village.src='village.html?v=12';
   }catch{village.onerror()}
  }
  window.openVillageArcade=(sender,source)=>{
@@ -80,6 +80,13 @@ window.entryUI=(()=>{
  window.arcadeVisitor=sender=>{
   if(sender!==village.contentWindow||town.hidden||!owner)return null;
   return {id:owner.id,name:owner.name,run:opening,resume:owner.resume}
+ };
+ // Only expose the verified account's display balance. Local saves cannot credit arcade money.
+ window.arcadeWallet=sender=>{
+  if(sender!==village.contentWindow||town.hidden||!owner?.id)return null;
+  const a=getAcct();
+  if(!a||String(a.id)!==owner.id||a.token!==verified||!Number.isSafeInteger(a.coins)||a.coins<0)return null;
+  return {id:owner.id,won:a.coins}
  };
  window.villagePost=async(sender,action,data={})=>{
   if(sender!==village.contentWindow||town.hidden||!owner?.id)throw Error('no_session');
