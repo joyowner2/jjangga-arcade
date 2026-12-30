@@ -70,7 +70,7 @@ window.entryUI=(()=>{
    if(window.packedTown){
     const background='url('+JSON.stringify($('#villageView').src)+')';
     village.srcdoc=dec(window.packedTown).replace('url("meadow.png")',()=>background);
-   }else village.src='village.html?v=22';
+   }else village.src='village.html?v=23';
   }catch{village.onerror()}
  }
  window.openVillageArcade=(sender,source)=>{
