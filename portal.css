@@ -49,3 +49,14 @@ body.landing #acctModal h2{margin:6px 0 14px}
 @media(max-width:720px){#miniTitle .brand{display:none}#backGate{font-size:14px;padding:7px 10px}.townBar{padding:5px}.townBar strong,.townBar button{font-size:13px}.townBar button{padding:4px 8px}}
 @media(max-height:530px) and (orientation:landscape){#welcomeSign{margin-top:3svh;width:min(60vw,111svh)}.gateCenter{margin-top:4svh}.wood{height:68px;gap:2px;width:102px;font-size:18px}.wood svg{height:28px}.skyTools{top:10px;right:10px}.skyTools button{height:34px;width:34px}.skyTools svg{width:21px}#dayVisit,#gateGreeting{font-size:14px;padding:4px 12px}.townBar{padding:2px 7px}.townBar button,.townBar strong{font-size:13px;padding:2px 9px}}
 @media(prefers-reduced-motion:reduce){#welcomeSign,.pollen i{animation:none}}
+#backGate[hidden]{display:none!important}
+.farm13{--c:#9be3a7;--edge:#51b786}
+#welcomeSign b{display:block;width:max-content;max-width:98%;margin:0 auto;color:#ffe88e;background:#a6572b;padding:.26em .55em .32em;font:clamp(44px,8vw,105px)/1.12 B,sans-serif;text-shadow:0 .06em #642418;letter-spacing:.025em;border:.06em solid #59221a;box-shadow:inset 0 0 0 .045em #ffc876,inset 0 0 0 .09em #da8533;border-radius:.24em}
+@media(min-width:1100px){
+ main{width:min(1440px,94%)}
+ .cards{grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(14px,1.68vw,26px)}
+ .cards .desc{font-size:clamp(15px,1.22vw,18px)}
+}
+@media(min-width:761px) and (max-width:1099px){
+ .cards .tile.farm13{grid-column:1/-1;justify-self:center;width:calc((100% - clamp(16px,2.3vw,32px))/2)}
+}

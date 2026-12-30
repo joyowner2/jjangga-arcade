@@ -7,6 +7,7 @@ window.entryUI=(()=>{
  let shortcut=null;
  function checkShortcut(){
   if(shortcut&&shortcut.id!==String(getAcct()?.id||''))shortcut=null;
+  $('#backGate').hidden=!shortcut;
   $('#backGate').textContent=shortcut?(shortcut.source==='tv'?'‹ 집으로':shortcut.source==='hall'?'‹ 광장으로':'‹ 내 마을로'):'‹ 첫 화면';
   return shortcut
  }
@@ -69,7 +70,7 @@ window.entryUI=(()=>{
    if(window.packedTown){
     const background='url('+JSON.stringify($('#villageView').src)+')';
     village.srcdoc=dec(window.packedTown).replace('url("meadow.png")',()=>background);
-   }else village.src='village.html?v=12';
+   }else village.src='village.html?v=13';
   }catch{village.onerror()}
  }
  window.openVillageArcade=(sender,source)=>{
@@ -107,11 +108,11 @@ window.entryUI=(()=>{
  async function route(){
   const step=++seq,key=location.hash.slice(1);
   if(['raid','never','chess'].includes(key)){routeOf();return}
-  const game=routeOf(),isArcade=key==='games'||!!game;
+  const game=routeOf(),isArcade=!['title','guest','village'].includes(key);
   document.body.classList.toggle('landing',!isArcade);
   if(isArcade){
    hideTown();gate.hidden=true;sync(game);
-   if(!game){$('#backGate').focus({preventScroll:true});acctRefresh()}else acctPaint()
+   if(!game){if(checkShortcut())$('#backGate').focus({preventScroll:true});acctRefresh()}else acctPaint()
    return
   }
   sync('');message('');
@@ -121,7 +122,7 @@ window.entryUI=(()=>{
   if(key==='guest'){launch(null);return}
   if(key==='title'){verified=null;shortcut=null}
   const a=getAcct();
-  if(a&&(!key||key==='village')){
+  if(a&&key==='village'){
    if(a.token!==verified){
     message('로그인 정보를 확인하고 있어요…');
     const user=await acctRefresh();
@@ -132,10 +133,10 @@ window.entryUI=(()=>{
     }
     verified=user.token
    }
-   if(!key){go('village',true);return}
    launch(getAcct())
   }else if(key==='village'&&!a){showAuth(false)}
  }
+ $('#farmTile').onclick=()=>{const last=checkShortcut();go(last?last.id?'village':'guest':getAcct()?'village':'title')};
  $('#visitTown').onclick=()=>getAcct()?go('village'):showAuth(false);
  $('#enroll').onclick=()=>getAcct()?$('#acct').click():showAuth(true);
  $('#dayVisit').onclick=()=>go('guest');
