@@ -9,7 +9,7 @@ html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#53cff7;ove
 body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 canvas{display:block;width:100%;height:100%;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none}
 </style></head><body>
-<canvas aria-label="원모어웨일 동물 도감 12종. 1키 균형 모드, 2키 12단계 합성 모드. 합성 6회마다 첫 고래를 위한 기린 지원. 클릭하거나 드래그해서 동물을 태우세요. 방향키로 움직이고 스페이스바로 떨어뜨리기, A로 비상 닻, P로 일시 정지, M으로 음소거."></canvas>
+<canvas aria-label="원모어웨일 동물 도감 12종. 1키 균형 모드, 2키 넓은 배에서 12단계 합성 모드. 사자부터는 직접 합쳐서 만드세요. 클릭하거나 드래그해서 동물을 태우세요. 방향키로 움직이고 스페이스바로 떨어뜨리기, A로 비상 닻, P로 일시 정지, M으로 음소거."></canvas>
 <script>
 'use strict';
 // Positions are in deck units, positive y points down. Fixed-step rigid bodies.
@@ -89,14 +89,14 @@ function solve(cs){
 }
 function game(fusion=false){
  let deck=body(0,28,-1,-1);
- if(fusion)deck.w=330;
+ if(fusion)deck.w=365;
  const reach=deck.w-12;
  let rails=fusion?[-1,1].map(side=>{
   let r=body(0,0,-1,-2);
   r.w=8;r.h=12;r.side=side;
   return r
  }):[];
- return {deck,rails,reach,fusion,points:0,merges:0,support:0,streak:0,comboBest:0,lastFuse:-5,whales:0,lastWhale:-99,returns:0,highest:0,visits:0,escapes:0,raid:null,bag:[],previous:-1,rest:0,lastImpact:-10,lastVisitor:-1,animals:[],time:0,turn:0,seq:[],lastDraw:-1,drawRun:0,lives:3,landings:0,score:0,peak:0,aim:0,ready:0,last:0,charge:5,anchor:0,angle:0,speed:0,bob:0,heave:0,over:0,fail:'',culprit:0,latest:0,incident:'',when:-10,events:[],record:[],fx:[],flash:0,chain:0,maxTilt:0,waiting:false};
+ return {deck,rails,reach,fusion,points:0,merges:0,streak:0,comboBest:0,lastFuse:-5,whales:0,lastWhale:-99,returns:0,highest:0,visits:0,escapes:0,raid:null,bag:[],previous:-1,rest:0,lastImpact:-10,lastVisitor:-1,animals:[],time:0,turn:0,seq:[],lastDraw:-1,drawRun:0,lives:3,landings:0,score:0,peak:0,aim:0,ready:0,last:0,charge:5,anchor:0,angle:0,speed:0,bob:0,heave:0,over:0,fail:'',culprit:0,latest:0,incident:'',when:-10,events:[],record:[],fx:[],flash:0,chain:0,maxTilt:0,waiting:false};
 }
 // Pig, penguin, elephant, giraffe, cow, lion, kangaroo, monkey, deer, sloth.
 // All ten can appear immediately. Ease in disruptive abilities over ten drops.
@@ -850,7 +850,6 @@ function effectStep(){
  for(let [e,b,diving] of g.events){
   sfx(e,b);
   if(e==='fuse')fusionEffects(b);
-  if(e==='support'){g.supportUntil=g.time+1.1;g.award=b}
   if(e==='return'){
    if(diving)g.fx.push({type:'whale',x:b.x,y:b.y,life:1.05,ttl:1.05,vx:0,vy:0,r:1,number:0,visitor:true});
    else puff(clamp(b.x,-310,310),water-7,'foam',16,'#eaffff');
@@ -1456,18 +1455,8 @@ function fuseSpec(k){
 }
 function spawnBag(q){
   if(q.turn<12)return [11,11,1,1,7,7,0,0,6,6];
-  return [11,11,1,1,7,7,0,0,6,6,4,4]
-}
-// Each merge fills one slot. Keep both visible animals in place.
-const supportGoal=q=>q.whales===0?6:10;
-const supportAnimal=q=>q.whales<2?3:5;
-function earnSupport(q){
- const cost=supportGoal(q);
- if(++q.support<cost)return;
- q.support-=cost;
- const k=supportAnimal(q);
- q.seq.splice(2,0,k);
- q.events.push(['support',k])
+  // After the opening bag, four of the fourteen draws are cows.
+  return [11,11,1,1,7,7,0,0,6,6,4,4,4,4]
 }
 function nextFuse(q){
  if(q.seq.length<2){
@@ -1487,11 +1476,12 @@ function fuseBody(x,y,k,id){
  b.fr=.62;b.done=true;b.fused=true;
  return b
 }
+const mergeMargin=7;
 function almostTouch(a,b){
  for(let v of [a,b]){
   let x=b.x-a.x,y=b.y-a.y;
-  if(abs(x*v.c+y*v.s)>v.w+span(v===a?b:a,v.c,v.s)+3.4)return false;
-  if(abs(y*v.c-x*v.s)>v.h+span(v===a?b:a,-v.s,v.c)+3.4)return false
+  if(abs(x*v.c+y*v.s)>v.w+span(v===a?b:a,v.c,v.s)+mergeMargin)return false;
+  if(abs(y*v.c-x*v.s)>v.h+span(v===a?b:a,-v.s,v.c)+mergeMargin)return false
  }
  return true
 }
@@ -1522,7 +1512,6 @@ function fuseContacts(q,contacts){
   q.lastFuse=q.time;
   const bonus=rewards[rank]*Math.min(q.streak,5);
   q.points+=bonus;
-  earnSupport(q);
   let healed=false;
   if(k===10){
    q.whales++;
@@ -1704,14 +1693,10 @@ function evolutionRow(y,w,k){
 }
 function fusionHUD(s){
  let pad=portrait?19:31;
- const award=g.time<g.supportUntil,goal=supportGoal(g);
- const animal=zoo[award?g.award:supportAnimal(g)].name;
- badge(pad+72,53,144,80,award?'#fff0a0':W,award?'#ffa149':'#69c4c2',I,21);
- for(let j=0;j<3;j++)icon('heart',pad+31+j*41,36,.93,j<s.lives?'#ff535c':'#c6d1d9');
- label(award?animal+' 지원 확정!':animal+' 지원  '+g.support+'/'+goal,pad+72,62,16,award?'#9b4f13':'#10676a',900,'center',null,0,124);
- let step=116/goal;
- for(let i=0;i<goal;i++)rect(pad+14+i*step,74,step-2,6,3,award?'#ff9128':i<g.support?'#12aa95':'#c9e3e2');
- keyArea('supportGuide',pad+72,53,144,80,()=>openPanel('evolve'));
+ badge(pad+72,53,144,80,W,'#69c4c2',I,21);
+ for(let j=0;j<3;j++)icon('heart',pad+31+j*41,37,.95,j<s.lives?'#ff535c':'#c6d1d9');
+ label('합성 '+g.merges+'회',pad+72,66,17,'#10676a',900,'center',null,0,128);
+ keyArea('mergeCount',pad+72,53,144,80,()=>openPanel('evolve'));
  roundButton('sound',width-pad-91,50,muted?'mute':'sound',toggle);
  roundButton('pause',width-pad-26,50,'pause',pause);
  badge(mid,57,188,83,W,'#69c4c2',I,25,3.8);
@@ -1801,8 +1786,8 @@ function mergeGuide(){
   label(j+'마리',x,94,16,active?'#865011':'#336586');
   label(whaleTitle(j),x,120,20,I);
  }
- label('첫 고래까지 6회 합성마다 기린이 와요!',0,169,20,'#106d6e',900,'center',null,0,454);
- label('고래 1마리부터 10회마다 기린, 2마리부터는 사자!',0,199,17,I,800,'center',null,0,452);
+ label('사자부터는 직접 합쳐서 만들어요!',0,169,20,'#106d6e',900,'center',null,0,454);
+ label('초반이 지나면 젖소가 더 자주 나와요.',0,199,17,I,800,'center',null,0,452);
  label('고래 완성 시 하트 +1  ·  연쇄 점수 최대 5배',0,230,18,'#b84039',900);
  label('5마리마다 닻 충전  ·  하트 소진 또는 전복 시 종료',0,257,16,'#44708a',800);
  if(screen==='home')localButton('classicHelp',-106,311,206,60,'균형 모드','book',()=>panel='help',false,22);
