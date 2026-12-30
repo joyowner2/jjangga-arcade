@@ -35,10 +35,10 @@ window.entryUI=(()=>{
  function showAuth(register){
   fromGate=true;acctView();form(register);pw.value='';amodal.showModal();$('#acctName').focus();ding(520)
  }
- amodal.addEventListener('close',()=>{fromGate=false;pw.value='';if(!getAcct())form(false);else signup=false});
- $('#accountExit').onclick=()=>amodal.close();
- $('#acctForm').onsubmit=e=>{e.preventDefault();if(!login.disabled)acctAuth(signup?'yut_signup':'yut_login')};
- join.onclick=()=>{pw.value='';form(!signup);$('#acctName').focus()};
+ amodal.addEventListener('close',()=>{fromGate=false;pw.value='';signup=false;join.textContent=defaultJoin;login.textContent='로그인';intro.textContent=original;pw.autocomplete='current-password'});
+ const arcadeSignup=join.onclick,arcadeSubmit=$('#acctForm').onsubmit,defaultJoin=join.textContent;
+ $('#acctForm').onsubmit=e=>{if(!fromGate)return arcadeSubmit(e);e.preventDefault();if(!login.disabled)acctAuth(signup?'yut_signup':'yut_login')};
+ join.onclick=()=>{if(!fromGate)return arcadeSignup();pw.value='';form(!signup);$('#acctName').focus()};
  function signed(){
   verified=getAcct()?.token;
   if(!fromGate||!amodal.open)return false;
@@ -111,8 +111,10 @@ window.entryUI=(()=>{
   const game=routeOf(),isArcade=!['title','guest','village'].includes(key);
   document.body.classList.toggle('landing',!isArcade);
   if(isArcade){
+   const leavingGame=current&&!game;
    hideTown();gate.hidden=true;sync(game);
-   if(!game){if(checkShortcut())$('#backGate').focus({preventScroll:true});acctRefresh()}else acctPaint()
+   if(!game&&checkShortcut())$('#backGate').focus({preventScroll:true});
+   if(!leavingGame)acctRefresh()
    return
   }
   sync('');message('');
@@ -150,7 +152,6 @@ window.entryUI=(()=>{
   $('#gateWave').setAttribute('d',$('#wave').getAttribute('d'))
  }
  $('#sound').addEventListener('click',updateAudio);
- $('#return').onclick=()=>go('games',true);
  addEventListener('hashchange',route);
  addEventListener('pageshow',e=>{if(e.persisted){paint();acctRefresh()}});
  addEventListener('storage',e=>{if(e.key==='yut.acct'||e.key===null){paint();if(!getAcct())verified=null}});
