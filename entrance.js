@@ -62,13 +62,18 @@ window.entryUI=(()=>{
    if(window.packedTown){
     const background='url('+JSON.stringify($('#villageView').src)+')';
     village.srcdoc=dec(window.packedTown).replace('url("meadow.png")',()=>background);
-   }else village.src='village.html?v=5';
+   }else village.src='village.html?v=6';
   }catch{village.onerror()}
  }
  window.openVillageArcade=sender=>{if(sender===village.contentWindow&&!town.hidden&&owner)go('games')};
  window.arcadeVisitor=sender=>{
   if(sender!==village.contentWindow||town.hidden||!owner)return null;
   return {id:owner.id,name:owner.name,run:opening}
+ };
+ window.plazaConnection=sender=>{
+  if(sender!==village.contentWindow||town.hidden||!owner?.id)return null;
+  const a=getAcct();if(!a||String(a.id)!==owner.id||a.token!==verified)return null;
+  return 'wss://'+new URL(SB_RPC).host+'/realtime/v1/websocket?apikey='+encodeURIComponent(SB_KEY)+'&vsn=1.0.0'
  };
  window.villageLoaded=(sender,run,error)=>{
   if(town.hidden||sender!==village.contentWindow||opening!==run)return;
