@@ -9,7 +9,7 @@ html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#53cff7;ove
 body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 canvas{display:block;width:100%;height:100%;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none}
 </style></head><body>
-<canvas aria-label="원모어웨일 동물 도감 12종. 1키 균형 모드, 2키 합성 모드. 클릭하거나 드래그해서 동물을 태우세요. 방향키로 움직이고 스페이스바로 떨어뜨리기, A로 비상 닻, P로 일시 정지, M으로 음소거."></canvas>
+<canvas aria-label="원모어웨일 동물 도감 12종. 1키 균형 모드, 2키 12단계 합성 모드. 합성 6회마다 첫 고래를 위한 기린 지원. 클릭하거나 드래그해서 동물을 태우세요. 방향키로 움직이고 스페이스바로 떨어뜨리기, A로 비상 닻, P로 일시 정지, M으로 음소거."></canvas>
 <script>
 'use strict';
 // Positions are in deck units, positive y points down. Fixed-step rigid bodies.
@@ -28,9 +28,12 @@ const zoo=[
  ['고래','한 턴만 탈게','다음 동물이 안착하면 바다로 돌아가요.',126,78,2.4,.6,'#68c7ff','한 턴만 탈게!'],
  ['병아리','첫 승객','두 마리가 모이면 펭귄이 돼요.',43,44,.34,.62,'#ffde44','삐약!']
 ].map(([name,tag,info,w,h,m,fr,color,say],id)=>({id,name,tag,info,w,h,m,fr,color,say}));
+// Scale playfield art and hitboxes together. Menu and collection art stay full size.
+const passengerScale=.84;
+const balanceZoo=zoo.map(z=>({...z,w:z.w*passengerScale,h:z.h*passengerScale}));
 const edge=264, dt=1/100, water=78;
-function body(x,y,k,id){
- let z=zoo[k],w=z?z.w/2:edge,h=z?z.h/2:28,m=z?z.m:0;
+function body(x,y,k,id,specs=zoo){
+ let z=specs[k],w=z?z.w/2:edge,h=z?z.h/2:28,m=z?z.m:0;
  return {x,y,k,id,w,h,m,inv:m?1/m:0,ii:m?2.25/(m*(w*w+h*h)):0,vx:0,vy:0,spin:0,a:0,c:1,s:0,fr:z?z.fr:.76,age:0,land:-1,done:false,face:x<0?1:-1,fright:0,talk:0,squash:0,hold:0};
 }
 function axes(b){b.c=cos(b.a);b.s=sin(b.a)}
@@ -93,7 +96,7 @@ function game(fusion=false){
   r.w=8;r.h=12;r.side=side;
   return r
  }):[];
- return {deck,rails,reach,fusion,points:0,merges:0,streak:0,comboBest:0,lastFuse:-5,whales:0,lastWhale:-99,returns:0,highest:0,visits:0,escapes:0,raid:null,bag:[],previous:-1,rest:0,lastImpact:-10,lastVisitor:-1,animals:[],time:0,turn:0,seq:[],lastDraw:-1,drawRun:0,lives:3,landings:0,score:0,peak:0,aim:0,ready:0,last:0,charge:5,anchor:0,angle:0,speed:0,bob:0,heave:0,over:0,fail:'',culprit:0,latest:0,incident:'',when:-10,events:[],record:[],fx:[],flash:0,chain:0,maxTilt:0,waiting:false};
+ return {deck,rails,reach,fusion,points:0,merges:0,support:0,streak:0,comboBest:0,lastFuse:-5,whales:0,lastWhale:-99,returns:0,highest:0,visits:0,escapes:0,raid:null,bag:[],previous:-1,rest:0,lastImpact:-10,lastVisitor:-1,animals:[],time:0,turn:0,seq:[],lastDraw:-1,drawRun:0,lives:3,landings:0,score:0,peak:0,aim:0,ready:0,last:0,charge:5,anchor:0,angle:0,speed:0,bob:0,heave:0,over:0,fail:'',culprit:0,latest:0,incident:'',when:-10,events:[],record:[],fx:[],flash:0,chain:0,maxTilt:0,waiting:false};
 }
 // Pig, penguin, elephant, giraffe, cow, lion, kangaroo, monkey, deer, sloth.
 // All ten can appear immediately. Ease in disruptive abilities over ten drops.
@@ -130,12 +133,14 @@ function pick(g){
 }
 function spawnY(g){if(g.fusion)return -347;return -335-Math.max(0,Math.min(28,(g.turn-12)*4))}
 function blocked(g){
- let z=g.fusion?fuseSpec(pick(g)):zoo[pick(g)],y=spawnY(g);
+ let z=g.fusion?fuseSpec(pick(g)):balanceZoo[pick(g)],y=spawnY(g);
  return g.animals.some(b=>abs(b.x-g.aim)<z.w*.48+span(b,1,0)&&abs(b.y-y)<z.h*.5+span(b,0,1))
 }
 function drop(g){
  if(g.waiting||g.fail||blocked(g))return false;
- let b=(g.fusion?fuseBody:body)(g.aim,spawnY(g),pick(g),++g.turn);
+ const k=pick(g),y=spawnY(g);
+ g.turn++;
+ const b=g.fusion?fuseBody(g.aim,y,k,g.turn):body(g.aim,y,k,g.turn,balanceZoo);
  g.seq.shift();pick(g);g.animals.push(b);
  b.vy=75;b.face=g.aim>10?-1:1;
  g.waiting=true;g.last=g.time;g.latest=b.k;
@@ -845,6 +850,7 @@ function effectStep(){
  for(let [e,b,diving] of g.events){
   sfx(e,b);
   if(e==='fuse')fusionEffects(b);
+  if(e==='support'){g.supportUntil=g.time+1.1;g.award=b}
   if(e==='return'){
    if(diving)g.fx.push({type:'whale',x:b.x,y:b.y,life:1.05,ttl:1.05,vx:0,vy:0,r:1,number:0,visitor:true});
    else puff(clamp(b.x,-310,310),water-7,'foam',16,'#eaffff');
@@ -904,7 +910,7 @@ function frameAt(ti){
  return {...a,angle:mix(a.angle,b.angle),bob:mix(a.bob,b.bob),animals:a.animals.map(o=>interp(o,b.animals.find(p=>p.id===o.id)))}
 }
 function suspended(){
- let k=pick(g),z=g.fusion?fuseSpec(k):zoo[k],y=spawnY(g),x=g.aim,top=y-z.h/2;
+ let k=pick(g),z=g.fusion?fuseSpec(k):balanceZoo[k],y=spawnY(g),x=g.aim,top=y-z.h/2;
  let blockedHere=blocked(g),match=null;
  let target=g.bob+x*Math.tan(g.angle)-5;
  for(let b of g.animals){
@@ -928,7 +934,7 @@ function suspended(){
  pair(()=>{
   ctx.beginPath();ctx.moveTo(13,4);ctx.lineTo(coil,18);ctx.lineTo(coil+4,z.h*.35+14);sty(null,I,10);sty(null,'#8dabbe',4.6);
  });back();
- critter(k,x,y,sin(g.time*2.2)*.037,g.fusion?fuseScale(k):1,x>10?-1:1,blockedHere,k,0,false);
+ critter(k,x,y,sin(g.time*2.2)*.037,g.fusion?fuseScale(k):passengerScale,x>10?-1:1,blockedHere,k,0,false);
  if(blockedHere)numberTag(x,y+z.h*.5+27,'자리 부족',R)
 }
 function numberTag(x,y,txt,col,sz=21){
@@ -1032,7 +1038,7 @@ function world(s,live){
   if(b.hold>0){at(b.x,b.y);oval(0,0,45,39,null,'#ffea80',5);back()}
   let pan=!!(b.fright>0||b.talk>0||abs(b.vy)>210||abs(b.a)>.43||abs(tilt)>.3||sink>0);
   let a=tilt-s.angle;
-  critter(b.k,b.x*cos(a)-b.y*sin(a),b.y*cos(a)+b.x*sin(a)+sink,b.a+a,g.fusion?fuseScale(b.k):1,b.face,pan,b.id,b.squash)
+  critter(b.k,b.x*cos(a)-b.y*sin(a),b.y*cos(a)+b.x*sin(a)+sink,b.a+a,g.fusion?fuseScale(b.k):passengerScale,b.face,pan,b.id,b.squash)
  }
  boat(0,s.bob+sink,tilt,1,!!s.anchor,g.deck.w);iceBoat(s,sink,tilt);
  back();
@@ -1041,7 +1047,7 @@ function world(s,live){
  drawEffects(s);
  for(let b of s.animals)if(b.talk>0&&!sink){
   let r=width/(2*scale)-104;
-  speech(clamp(b.x,-r,r),b.y-zoo[b.k].h/2-(b.k===10?63:41),zoo[b.k].say,1.07,b.face)
+  speech(clamp(b.x,-r,r),b.y-balanceZoo[b.k].h/2-(b.k===10?63:41),zoo[b.k].say,1.07,b.face)
  }
  back();back();
  if(live)hud(s)
@@ -1431,22 +1437,37 @@ function render(){
 }
 
 // A second ruleset. The voyage reuses the deck, contacts, fixed timestep and replay.
-const ladder=[11,1,7,0,6,4,5,2,10], sizeByRank=[1,.79,.89,.92,1.065,1.13,1.33,1.34,1];
-const heft=[.34,.54,.72,.89,1.08,1.4,1.8,2.4], rewards=[0,5,10,25,50,100,200,400,1000];
-let fuseBest=+loaded('fusion.score')||0, made=+loaded('fusion.tide.made')||((+loaded('fusion.made')||0)<<1);
+const ladder=[11,1,7,0,9,6,8,4,5,3,2,10], sizeByRank=[1,.79,.89,.92,1.045,1.065,1.12,1.13,1.33,1.37,1.34,1];
+const heft=[.34,.54,.72,.89,.98,1.08,1.24,1.4,1.8,2.08,2.4], rewards=[0,5,10,25,35,50,75,100,200,300,400,1000];
+let fuseBest=+loaded('fusion.score')||0;
 let whaleBest=+loaded('fusion.whales')||0;
-// Legacy versions recorded a completed whale only in the fusion collection.
-if(whaleBest>0||(made&(1<<(ladder.length-1))))discoverAnimal(10);
-const fuseScale=k=>sizeByRank[ladder.indexOf(k)];
+// Store discoveries by species so inserting new stages never shifts old stars.
+const oldLadder=[11,1,7,0,6,4,5,2,10];
+const oldStars=+loaded('fusion.tide.made')||((+loaded('fusion.made')||0)<<1);
+let made=+loaded('fusion.species')||0;
+for(const [rank,k] of oldLadder.entries())if(oldStars&(1<<rank))made|=1<<k;
+if(whaleBest>0)made|=1<<10;
+if(made&(1<<10))discoverAnimal(10);
+if(made!== (+loaded('fusion.species')||0))save('fusion.species',made);
+const fuseScale=k=>passengerScale*sizeByRank[ladder.indexOf(k)];
 function fuseSpec(k){
  const z=zoo[k],s=fuseScale(k);
  return {w:z.w*s,h:z.h*s}
 }
 function spawnBag(q){
   if(q.turn<12)return [11,11,1,1,7,7,0,0,6,6];
-  if(!q.whales)return [11,11,1,1,7,7,0,0,6,6,4,4];
-  if(q.whales===1)return [11,11,11,1,1,1,7,7,0,0,6,6,4];
-  return [11,11,11,11,1,1,1,7,7,7,0,0]
+  return [11,11,1,1,7,7,0,0,6,6,4,4]
+}
+// Each merge fills one slot. Keep both visible animals in place.
+const supportGoal=q=>q.whales===0?6:10;
+const supportAnimal=q=>q.whales<2?3:5;
+function earnSupport(q){
+ const cost=supportGoal(q);
+ if(++q.support<cost)return;
+ q.support-=cost;
+ const k=supportAnimal(q);
+ q.seq.splice(2,0,k);
+ q.events.push(['support',k])
 }
 function nextFuse(q){
  if(q.seq.length<2){
@@ -1501,6 +1522,7 @@ function fuseContacts(q,contacts){
   q.lastFuse=q.time;
   const bonus=rewards[rank]*Math.min(q.streak,5);
   q.points+=bonus;
+  earnSupport(q);
   let healed=false;
   if(k===10){
    q.whales++;
@@ -1528,8 +1550,8 @@ function fusionEffects(b){
  if(g.whales>whaleBest){whaleBest=g.whales;save("fusion.whales",whaleBest)}
  if(g.points>fuseBest){fuseBest=g.points;save('fusion.score',fuseBest)}
  reportScore?.(g.points)
- let flag=1<<b.rank;
- if(!(made&flag)){made|=flag;save('fusion.tide.made',made)}
+ let flag=1<<b.k;
+ if(!(made&flag)){made|=flag;save('fusion.species',made)}
  discoverAnimal(b.k);
  let pitch=317+54*b.rank+65*Math.min(b.combo,5);
  tone(pitch*.62,pitch,.14,.095,'triangle');tone(pitch,pitch*1.5,.22,.068,'sine',.068);
@@ -1669,21 +1691,27 @@ function evolutionRow(y,w,k){
  badge(mid,y,w,boxH,hovered?'#fff8cb':'#fffbe9','#77bed1',I,boxH*.44,3.2);
  keyArea('evolve',mid,y,w,boxH,()=>openPanel('evolve'));
  for(let j=0;j<ladder.length;j++){
-  let c=ladder[j],x=mid+dx*(j-4);
+  let c=ladder[j],x=mid+dx*(j-(ladder.length-1)/2);
   let focus=c===k;
-  if(focus)dot(x,y-2,boxH*.377,'#ffe454','#ffa92f',2.8);
+  if(focus)dot(x,y-2,Math.min(dx*.44,boxH*.377),'#ffe454','#ffa92f',2.8);
   if(j>0){
    at(x-dx*.5,y-2,0,dx*.013);
    shape('M-3 -5L3 0L-3 5',null,'#709ca8',3.6);
    back()
   }
-  portraitOf(c,x,y-1,c===10?boxH*.78:boxH*.60);
+  portraitOf(c,x,y-1,Math.min(c===10?boxH*.78:boxH*.60,dx*(c===10?.87:.65)));
  }
 }
 function fusionHUD(s){
  let pad=portrait?19:31;
- badge(pad+69,50,138,52);
- for(let j=0;j<3;j++)icon('heart',pad+28+j*41,48,.99,j<s.lives?'#ff535c':'#c6d1d9');
+ const award=g.time<g.supportUntil,goal=supportGoal(g);
+ const animal=zoo[award?g.award:supportAnimal(g)].name;
+ badge(pad+72,53,144,80,award?'#fff0a0':W,award?'#ffa149':'#69c4c2',I,21);
+ for(let j=0;j<3;j++)icon('heart',pad+31+j*41,36,.93,j<s.lives?'#ff535c':'#c6d1d9');
+ label(award?animal+' 지원 확정!':animal+' 지원  '+g.support+'/'+goal,pad+72,62,16,award?'#9b4f13':'#10676a',900,'center',null,0,124);
+ let step=116/goal;
+ for(let i=0;i<goal;i++)rect(pad+14+i*step,74,step-2,6,3,award?'#ff9128':i<g.support?'#12aa95':'#c9e3e2');
+ keyArea('supportGuide',pad+72,53,144,80,()=>openPanel('evolve'));
  roundButton('sound',width-pad-91,50,muted?'mute':'sound',toggle);
  roundButton('pause',width-pad-26,50,'pause',pause);
  badge(mid,57,188,83,W,'#69c4c2',I,25,3.8);
@@ -1704,7 +1732,7 @@ function fusionHUD(s){
  evolutionRow(row,wide,g.waiting?g.latest:z.id);
  if(width>955||height>940){
   let x=pad+70;
-  button('evolveHelp',x,125,140,51,'합성표','book',()=>openPanel('evolve'),false,21);
+  button('evolveHelp',x,133,140,51,'합성표','book',()=>openPanel('evolve'),false,21);
   whaleBadge(width-pad-75,125,s.whales)
  }
  let hintX=height<940&&abs(g.aim)<131&&!g.waiting?
@@ -1754,15 +1782,16 @@ function whaleSchool(s,scale){
 }
 function mergeGuide(){
  card(510,744,'합성 모드');
- label('같은 동물끼리 붙여서 고래까지!',0,-275,22,'#116971');
+ label('같은 동물끼리 합쳐서 12단계 고래까지!',0,-275,21,'#116971');
  rect(-231,-248,462,264,19,'#dff6ef','#85c8c6',2.5);
- for(let j=0;j<9;j++){
-  let c=j%3,r=Math.floor(j/3),x=(c-1)*150,y=-201+r*85,k=ladder[j];
-  if(c===0&&r)line(-214,y-44,214,y-44,'#badbd5',1.6);
-  portraitOf(k,x-37,y-2,k===10?69:50);
+ const spacing=256/Math.ceil(ladder.length/3);
+ for(let j=0;j<ladder.length;j++){
+  let c=j%3,r=Math.floor(j/3),x=(c-1)*150,y=-244+(r+.5)*spacing,k=ladder[j];
+  if(c===0&&r)line(-214,y-spacing*.5,214,y-spacing*.5,'#badbd5',1.6);
+  portraitOf(k,x-37,y-2,k===10?63:Math.min(50,spacing*.67));
   label(zoo[k].name,x+28,y-14,18,I,900,'center',null,0,71);
   label(j?'+'+rewards[j]+'점':'시작',x+28,y+10,16,'#0d746c',800);
-  if(j>0&&made&(1<<j))twinkle(x-58,y-27,.66,'#ed9223');
+  if(j>0&&made&(1<<k))twinkle(x-59,y-19,.56,'#ed9223');
   if(c<2)label('›',x+74,y-6,26,'#629795');
  }
  label('한 판 최다 고래  '+whaleBest+'마리',0,48,21,I);
@@ -1772,10 +1801,10 @@ function mergeGuide(){
   label(j+'마리',x,94,16,active?'#865011':'#336586');
   label(whaleTitle(j),x,120,20,I);
  }
- label('고래가 떠나면 하트 1개 회복!',0,171,21,'#b84039');
- label('고래를 만들수록 작은 동물이 더 자주 나와요.',0,203,17,I,800);
- label('연쇄 점수 최대 5배  ·  5마리 탑승 시 닻 충전',0,231,17,I,800);
- label('하트가 다 닳거나 배가 뒤집히면 끝!',0,258,17,'#44708a',800);
+ label('첫 고래까지 6회 합성마다 기린이 와요!',0,169,20,'#106d6e',900,'center',null,0,454);
+ label('고래 1마리부터 10회마다 기린, 2마리부터는 사자!',0,199,17,I,800,'center',null,0,452);
+ label('고래 완성 시 하트 +1  ·  연쇄 점수 최대 5배',0,230,18,'#b84039',900);
+ label('5마리마다 닻 충전  ·  하트 소진 또는 전복 시 종료',0,257,16,'#44708a',800);
  if(screen==='home')localButton('classicHelp',-106,311,206,60,'균형 모드','book',()=>panel='help',false,22);
  localButton('ok',screen==='home'?109:0,311,screen==='home'?190:228,60,'알겠어!',null,closePanel,true,25);
  back()
