@@ -522,8 +522,8 @@ const hideCode=new URLSearchParams(location.search).get('hide')||''
 GAMES.hide={title:'꼭꼭 숨어라!',tile:'#hideTile',url:'Prop-Town.html?v=5'+(location.hash==='#hide'&&/^[A-HJ-NP-Z2-9]{8}$/.test(hideCode)?'&room='+hideCode:'')}
 $('#hideTile').onclick=()=>{GAMES.hide.url='Prop-Town.html?v=5';openGame('hide')}
 const raceCode=new URLSearchParams(location.search).get('race')||''
-GAMES.racing={title:'짱가 레이싱',tile:'#raceTile',url:'Jjangga-Racing.html?v=6'+(location.hash==='#racing'&&/^[A-HJ-NP-Z2-9]{8}$/.test(raceCode)?'&room='+raceCode:'')}
-$('#raceTile').onclick=()=>{GAMES.racing.url='Jjangga-Racing.html?v=6';openGame('racing')}
+GAMES.racing={title:'짱가 레이싱',tile:'#raceTile',url:'Jjangga-Racing.html?v=6.1'+(location.hash==='#racing'&&/^[A-HJ-NP-Z2-9]{8}$/.test(raceCode)?'&room='+raceCode:'')}
+$('#raceTile').onclick=()=>{GAMES.racing.url='Jjangga-Racing.html?v=6.1';openGame('racing')}
 let current=''
 // Keep old bookmarks and room invitations usable after the move.
 function routeOf(){

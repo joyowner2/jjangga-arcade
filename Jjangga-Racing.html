@@ -2154,8 +2154,8 @@ function useBoost(){if(online()&&!go)return;action('boost');nitro()}
 function recoverKart(){if(guest())action('reset');else backOnTrack()}
 function onlineMenu(on){
  if(on===netPaused)return;
- netPaused=on;clearInputs();$('pauseLayer').hidden=!on;$('hud').hidden=on;
- auto=!on&&hand;sendKeys(true);if(!on)save()
+ netPaused=on;auto=!on&&hand;clearInputs();$('pauseLayer').hidden=!on;$('hud').hidden=on;
+ sendKeys(true);if(!on)save()
 }
 // Only pads travel upstream. The host sends sequenced, complete race frames.
 // A direct channel carries fast frames. A single shared broadcast covers relay-only peers.
@@ -2224,7 +2224,7 @@ function predict(dt){
 const stockPad={brake:false};
 function hostStep(now){
  const r=party;
- let dt=sat((now-r.stepTime)*.001,0,.5);r.stepTime=now;
+ let dt=sat((now-r.stepTime)*.001,0,1.1);r.stepTime=now;
  if(netCount>0){
   netCount=max(0,netCount-dt);if(netCount>0)return;
   go=true;racers.forEach(c=>c.start=1);r.shared=r.sent=0
@@ -2286,7 +2286,7 @@ function paintRoom(){
  if(chips!==r.chips){$('seats').innerHTML=chips;r.chips=chips}
  $('roomGo').hidden=!r.host;$('speedRoom').disabled=$('itemRoom').disabled=$('roomLevel').disabled=!r.host;
  $('roomLevel').value=String(level);
- label('roomInfo',r.host?'빈자리 '+(6-r.people.length)+'개는 봇으로 채워져.':'방장이 출발하면 함께 시작해. 빈자리는 봇으로 채워져.');
+ label('roomInfo',r.people.length===6?'6명이 모두 모였어. 방장이 출발하면 함께 시작해.':r.host?'빈자리 '+(6-r.people.length)+'개는 봇으로 채워져.':'방장이 출발하면 함께 시작해. 빈자리는 봇으로 채워져.');
  label('roomExit',r.host?'방 닫기':'나가기')
 }
 async function copyInvite(codeOnly){
@@ -2407,8 +2407,9 @@ function handMode(on){
 }
 function clearInputs(){keys.clear();pressed.clear();lastTurn=0;car.shiftTap=car.gasTap=car.chain=0;car.gasDown=car.shiftDown=false;taps.forEach(e=>e.classList.remove('held'));controls()}
 function pause(to){
- if(paused===to||finished)return;
+ if(finished)return;
  if(online()){onlineMenu(to);return}
+ if(paused===to)return;
  paused=to;clearInputs();audioFrame(car,false);$('pauseLayer').hidden=!to;$('hud').hidden=to;
  if(!to){auto=hand&&!!car.start;frameT=0;accum=0;audioStart();save();document.activeElement?.blur()}
 }
@@ -2435,7 +2436,9 @@ window.addEventListener('keydown',e=>{
  if(hand&&!pressed.size&&['ArrowUp','KeyW'].includes(k))handMode(false);
  if(k==='ArrowLeft'||k==='KeyA')lastTurn=-1;
  if(k==='ArrowRight'||k==='KeyD')lastTurn=1;
- if(['ArrowUp','KeyW'].includes(k)&&!held('ArrowUp','KeyW'))tapGas();
+ if(['ArrowUp','KeyW'].includes(k)&&!held('ArrowUp','KeyW')){
+  tapGas();if(guest()&&(car.window||car.slide))action('tap')
+ }
  if(['ShiftLeft','ShiftRight','KeyZ'].includes(k)&&!held('ShiftLeft','ShiftRight','KeyZ')){
   const dir=Number(held('ArrowRight','KeyD'))-Number(held('ArrowLeft','KeyA'));
   tapDrift(dir);if(guest()&&dir)action(dir>0?'right':'left')
